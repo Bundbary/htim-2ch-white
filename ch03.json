@@ -1,0 +1,591 @@
+{
+  "schemaVersion": "0.1.0",
+  "chapterId": "ch03",
+  "title": "Michigan Made: Your Authentic Self Is the Differentiator",
+  "slug": "michigan-made-your-authentic-self-is-the-differentiator",
+  "navigation": {
+    "linear": true
+  },
+  "pages": [
+    {
+      "id": "michigan-made-your-authentic-self-is-the-differentiator--open",
+      "title": "Michigan Made: Your Authentic Self Is the Differentiator",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO21-RP01-b01",
+      "title": "She doesn't know, and she said so",
+      "templateId": "lh-s01",
+      "objective": "EO-2.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO21-RP01-b02",
+      "title": "The guest's question lands and you genuinely don't know the answer yet. What do you say first?",
+      "templateId": "lh-s01",
+      "objective": "EO-2.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO21-RP01-b03",
+      "title": "A guess is a promise you didn't check",
+      "templateId": "lh-s01",
+      "objective": "EO-2.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO21-RP01-b04",
+      "title": "Honest, with a next step attached",
+      "templateId": "lh-s01",
+      "objective": "EO-2.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO21-RP01-b05",
+      "title": "Grace's three-beat honest answer",
+      "templateId": "lh-s01",
+      "objective": "EO-2.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO21-RP01-b06-worked",
+      "title": "A guest asks whether your chili is made without beans. You're not sure how this batch was made today. What do you say?",
+      "templateId": "lh-s01",
+      "objective": "EO-2.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO21-RP01-b06-partial",
+      "title": "A guest asks whether you can split one entree onto two plates in the kitchen. You don't know if the line will do it tonight. Draft your first sentence.",
+      "templateId": "lh-s01",
+      "objective": "EO-2.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO21-RP01-b06-independent",
+      "title": "A guest asks if there's parking validation. You genuinely don't know the current policy. Write your full honest-with-follow-through response.",
+      "templateId": "lh-s01",
+      "objective": "EO-2.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO21-RP01-b07",
+      "title": "The reservation that isn't in the book",
+      "templateId": "lh-s01",
+      "objective": "EO-2.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO21-RP01-b09",
+      "title": "What is actually going on here, and what do you do about it?",
+      "templateId": "lh-s01",
+      "objective": "EO-2.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO21-RP01-b10",
+      "title": "When you don't know, here's what you'll do",
+      "templateId": "lh-s01",
+      "objective": "EO-2.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO22-RP02-b01",
+      "title": "Big smile, wrong moment",
+      "templateId": "lh-s01",
+      "objective": "EO-2.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO22-RP02-b02",
+      "title": "A weary couple slides into a quiet booth after a long day. How do you greet them?",
+      "templateId": "lh-s01",
+      "objective": "EO-2.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO22-RP02-b03",
+      "title": "The right warmth, in the wrong key",
+      "templateId": "lh-s01",
+      "objective": "EO-2.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO22-RP02-b04",
+      "title": "Read the table, then bring yourself",
+      "templateId": "lh-s01",
+      "objective": "EO-2.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO22-RP02-b05",
+      "title": "Grace's read-then-meet move",
+      "templateId": "lh-s01",
+      "objective": "EO-2.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO22-RP02-b06-worked",
+      "title": "You approach a table of six who are mid-laugh, clearly out celebrating. How do you bring your energy?",
+      "templateId": "lh-s01",
+      "objective": "EO-2.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO22-RP02-b06-partial",
+      "title": "You walk up to a single guest at the bar reading quietly, drink half-finished, clearly decompressing. How do you greet them?",
+      "templateId": "lh-s01",
+      "objective": "EO-2.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO22-RP02-b06-independent",
+      "title": "A family arrives with a fussy toddler and frazzled parents at the end of a long travel day. How do you meet their energy?",
+      "templateId": "lh-s01",
+      "objective": "EO-2.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO22-RP02-b07",
+      "title": "The table that went quiet",
+      "templateId": "lh-s01",
+      "objective": "EO-2.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO22-RP02-b09",
+      "title": "What is actually going on here, and what do you do about it?",
+      "templateId": "lh-s01",
+      "objective": "EO-2.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO22-RP02-b10",
+      "title": "When the room sets the tone, you'll match it",
+      "templateId": "lh-s01",
+      "objective": "EO-2.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO23-RP03-b01",
+      "title": "Perfect words, no warmth",
+      "templateId": "lh-s01",
+      "objective": "EO-2.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO23-RP03-b02",
+      "title": "Two greetings land the same words. Which builds trust faster?",
+      "templateId": "lh-s01",
+      "objective": "EO-2.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO23-RP03-b03",
+      "title": "Polish isn't the same as trust",
+      "templateId": "lh-s01",
+      "objective": "EO-2.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO23-RP03-b04",
+      "title": "Sincerity is the shortcut to trust",
+      "templateId": "lh-s01",
+      "objective": "EO-2.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO23-RP03-b05",
+      "title": "What makes care read as real",
+      "templateId": "lh-s01",
+      "objective": "EO-2.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO23-RP03-b06-worked",
+      "title": "Explain in one or two sentences why a sincere but slightly clumsy welcome can build more trust than a flawless, rehearsed one.",
+      "templateId": "lh-s01",
+      "objective": "EO-2.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO23-RP03-b06-partial",
+      "title": "A new teammate worries their greeting isn't smooth enough. In one sentence, tell them what actually matters more than smoothness.",
+      "templateId": "lh-s01",
+      "objective": "EO-2.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO23-RP03-b06-independent",
+      "title": "In your own words, finish this thought for a coworker: \"A perfect script can be copied anywhere, but sincerity...\"",
+      "templateId": "lh-s01",
+      "objective": "EO-2.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO23-RP03-b07",
+      "title": "The new server's first table",
+      "templateId": "lh-s01",
+      "objective": "EO-2.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO23-RP03-b09",
+      "title": "What is actually going on here, and what would you tell the manager about trust?",
+      "templateId": "lh-s01",
+      "objective": "EO-2.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO23-RP03-b10",
+      "title": "When you're tempted to recite, you'll be real",
+      "templateId": "lh-s01",
+      "objective": "EO-2.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO24-RP04-b01",
+      "title": "Bring your own, not a face",
+      "templateId": "lh-s01",
+      "objective": "EO-2.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO24-RP04-b02",
+      "title": "Grace asks: what's the one authentic strength you bring to a guest's experience?",
+      "templateId": "lh-s01",
+      "objective": "EO-2.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO24-RP04-b03",
+      "title": "The strength you never named, you never used on purpose",
+      "templateId": "lh-s01",
+      "objective": "EO-2.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO24-RP04-b04",
+      "title": "Know the thing that's yours",
+      "templateId": "lh-s01",
+      "objective": "EO-2.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO24-RP04-b05",
+      "title": "How to find your own strength",
+      "templateId": "lh-s01",
+      "objective": "EO-2.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO24-RP04-b06-worked",
+      "title": "A server says, 'Guests always tell me I made them feel relaxed and unhurried.' Name their authentic strength in one sentence.",
+      "templateId": "lh-s01",
+      "objective": "EO-2.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO24-RP04-b06-partial",
+      "title": "A teammate says, 'I always remember the regulars' usual orders and little details about them.' Name their strength in one sentence.",
+      "templateId": "lh-s01",
+      "objective": "EO-2.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO24-RP04-b06-independent",
+      "title": "Now name your own: write one plain sentence finishing \"I'm the one who...\" with the authentic strength you bring to guests.",
+      "templateId": "lh-s01",
+      "objective": "EO-2.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO24-RP04-b07",
+      "title": "The teammate who keeps copying someone else",
+      "templateId": "lh-s01",
+      "objective": "EO-2.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO24-RP04-b09",
+      "title": "What is actually going on here, and what authentic strength would you name for them?",
+      "templateId": "lh-s01",
+      "objective": "EO-2.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-EO24-RP04-b10",
+      "title": "When you step onto the floor, bring your own",
+      "templateId": "lh-s01",
+      "objective": "EO-2.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-TO2-RP05-b01",
+      "title": "Three skills, one table, no time",
+      "templateId": "lh-s01",
+      "objective": "TO-2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-TO2-RP05-b02",
+      "title": "Everything you've practiced lands in one table now. Which set is the whole move?",
+      "templateId": "lh-s01",
+      "objective": "TO-2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-TO2-RP05-b03",
+      "title": "The table you'll be remembered by",
+      "templateId": "lh-s01",
+      "objective": "TO-2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-TO2-RP05-b04",
+      "title": "Authentic care, matched to the guest",
+      "templateId": "lh-s01",
+      "objective": "TO-2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-TO2-RP05-b05",
+      "title": "The three skills, fused into one move",
+      "templateId": "lh-s01",
+      "objective": "TO-2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-TO2-RP05-b06-worked",
+      "title": "A first-time couple seems unsure about the menu and a little out of their element. Walk through how you'd bring authentic, matched care.",
+      "templateId": "lh-s01",
+      "objective": "TO-2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-TO2-RP05-b06-partial",
+      "title": "A loud, celebrating group of eight wants a great night out. Draft how you'd bring matched, authentic care.",
+      "templateId": "lh-s01",
+      "objective": "TO-2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-TO2-RP05-b06-independent",
+      "title": "A solo guest at the bar looks like they've had a rough day and clearly wants quiet. Write how you'd deliver authentic, matched care.",
+      "templateId": "lh-s01",
+      "objective": "TO-2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-TO2-RP05-b07",
+      "title": "The anniversary that almost slipped",
+      "templateId": "lh-s01",
+      "objective": "TO-2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-TO2-RP05-b09",
+      "title": "What is actually going on here, and how do you deliver authentic care matched to them?",
+      "templateId": "lh-s01",
+      "objective": "TO-2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MM-TO2-RP05-b10",
+      "title": "When you step to the table, bring it all",
+      "templateId": "lh-s01",
+      "objective": "TO-2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "michigan-made-your-authentic-self-is-the-differentiator--close",
+      "title": "Chapter 2 recap",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "bridge-2-3",
+      "title": "Own it across the lines",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    }
+  ]
+}

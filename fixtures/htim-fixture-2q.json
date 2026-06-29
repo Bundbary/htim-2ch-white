@@ -1,0 +1,27 @@
+{
+  "title": "HTIM Capstone — 2-Question Conformance Fixture",
+  "bank": [
+    {
+      "id": "q1",
+      "stem": "Choose the owner-led recovery.",
+      "itemType": "scenario_mcq",
+      "options": [
+        { "id": "a", "label": "Own it", "correct": true },
+        { "id": "b", "label": "Hand it off", "correct": false }
+      ]
+    },
+    {
+      "id": "q2",
+      "stem": "Choose the inclusive move.",
+      "itemType": "scenario_mcq",
+      "options": [
+        { "id": "a", "label": "Wait for request", "correct": false },
+        { "id": "b", "label": "Remove barrier first", "correct": true }
+      ]
+    }
+  ],
+  "scoring": { "masteryScorePct": 100, "partialCredit": true, "weighting": "equal" },
+  "gates": { "passGates": "completion", "retakesAllowed": true, "maxRetakes": 1, "firstTryTracked": true },
+  "randomize": false,
+  "drawCount": null
+}

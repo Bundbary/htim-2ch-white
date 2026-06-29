@@ -1,0 +1,221 @@
+/* ============================================================================
+   SKIN: RISO — risograph print, flat overprint inks, playful and tactile
+   Off-white paper, riso pink + riso blue. Everything FLAT (no soft shadows).
+   Faint dot grain over the hero/card; cards carry a hard "misregistration"
+   offset shadow in the opposite ink. Pink eyebrow, flat blue CTA.
+   ========================================================================== */
+
+body.skin-riso {
+  --lh-surface-strong: #f4f1e8;
+  --lh-text: #0078bf;
+  --lh-muted: #2a2a2a;
+  --lh-card: #f4f1e8;
+  --lh-border: #0078bf;
+  --htim-cta: #0078bf;
+  --riso-pink: #ff48b0;
+  --riso-blue: #0078bf;
+}
+
+/* chrome: flat paper, ink rule */
+body.skin-riso .lh-header {
+  background: #f4f1e8; backdrop-filter: none;
+  border-bottom: 3px solid var(--riso-blue);
+}
+body.skin-riso .lh-brand { font-weight: 700; color: var(--riso-blue); }
+body.skin-riso .lh-logo { --lh-logo-color: #ff48b0; }
+body.skin-riso .lh-progress { font-weight: 700; color: var(--riso-pink); }
+body.skin-riso .lh-menu {
+  background: var(--riso-pink); color: #fff;
+  border: none; border-radius: 0; font-weight: 700;
+  box-shadow: 3px 3px 0 var(--riso-blue);
+}
+
+/* hero: photo under a duotone-ish two-ink scrim + faint dot grain */
+body.skin-riso .lh-hero {
+  align-items: end; justify-items: start;
+  background-image:
+    repeating-radial-gradient(circle at 0 0, rgba(0,0,0,calc(.05 * var(--lh-tint,100)/100)) 0 1px, transparent 1px 4px),
+    linear-gradient(135deg, color-mix(in oklab, var(--riso-pink) calc(42% * var(--lh-tint,100)/100), transparent), color-mix(in oklab, var(--riso-blue) calc(52% * var(--lh-tint,100)/100), transparent)),
+    var(--lh-hero-bg-image);
+  background-size: 4px 4px, auto, var(--lh-hero-bg-size);
+  background-position: 0 0, center, var(--lh-hero-bg-pos);
+  background-repeat: repeat, no-repeat, no-repeat;
+}
+
+/* card: flat off-white, bold ink border, hard offset misregistration shadow */
+body.skin-riso {
+  --lh-card-base: #f4f1e8; --lh-card-opacity: 100%;
+  --lh-card-blur: none;
+  --lh-card-border: 3px solid var(--riso-blue);
+  --lh-card-shadow: 4px 4px 0 var(--riso-pink);
+}
+body.skin-riso .lh-card {
+  position: relative;
+  border-radius: 0;
+  padding: clamp(18px, min(3.6vw, 3.6vh), 42px);
+}
+/* faint dot grain overlay on the card */
+body.skin-riso .lh-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: repeating-radial-gradient(circle at 0 0, rgba(0,120,191,.06) 0 1px, transparent 1px 5px);
+  background-size: 5px 5px;
+}
+body.skin-riso .lh-eyebrow {
+  display: inline-block;
+  background: var(--riso-pink); color: #fff;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .14em;
+  font-size: .74rem; padding: .28rem .6rem; margin-bottom: .5rem;
+}
+body.skin-riso h1 {
+  font-family: 'Inter', system-ui, sans-serif; font-weight: 700;
+  color: var(--riso-blue);
+  font-size: clamp(1.7rem, min(5vw, 5.8vh), 3.7rem);
+  line-height: 1.04; letter-spacing: -.02em;
+}
+body.skin-riso .lh-body {
+  color: #2a2a2a; font-weight: 500;
+  font-size: clamp(.95rem, min(1.8vw, 2.2vh), 1.15rem);
+  max-width: 54ch; line-height: 1.5;
+}
+
+/* CTA: flat blue ink, hard pink offset */
+body.skin-riso .lh-cta {
+  background: var(--riso-blue); color: #fff;
+  border: none; border-radius: 0; font-weight: 700;
+  box-shadow: 4px 4px 0 var(--riso-pink);
+  padding: .7rem 1.4rem;
+  transition: transform .1s, box-shadow .1s;
+}
+body.skin-riso .lh-cta:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--riso-pink); }
+
+/* nav: flat paper, ink buttons with offset */
+body.skin-riso #lh-navbar {
+  background: #f4f1e8; backdrop-filter: none;
+  border-top: 3px solid var(--riso-pink);
+}
+body.skin-riso #lh-navbar button {
+  background: #f4f1e8; color: var(--riso-blue);
+  border: 2px solid var(--riso-blue); border-radius: 0; font-weight: 700;
+  box-shadow: 3px 3px 0 var(--riso-pink);
+}
+body.skin-riso #lh-navlabel { font-weight: 700; color: var(--riso-pink); }
+
+/* Skin-local theme variants — generated for layout-library exploration.
+   These do not modify the base htim-* themes; each selector is scoped to this skin. */
+body.skin-riso.theme-riso-sunprint {
+  --lh-surface-strong: #fff0c9;
+  --lh-text: #005f99;
+  --lh-muted: color-mix(in oklab, #005f99 72%, transparent);
+  --lh-card-base: #fff7df;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #fff7df 92%, transparent);
+  --lh-header: color-mix(in oklab, #fff7df 94%, transparent);
+  --lh-border: color-mix(in oklab, #ff3f8f 55%, transparent);
+  --lh-accent: #ff3f8f;
+  --htim-cta: #ff3f8f;
+  --lh-logo-color: #ff3f8f;
+  --skin-theme-accent-2: #ff9f1c;
+  background: #fff0c9;
+  color: #005f99;
+}
+body.skin-riso.theme-riso-sunprint .lh-header,
+body.skin-riso.theme-riso-sunprint #lh-navbar {
+  background: color-mix(in oklab, #fff7df 96%, transparent);
+  color: #005f99;
+  border-color: color-mix(in oklab, #ff3f8f 70%, transparent);
+}
+body.skin-riso.theme-riso-sunprint .lh-card,
+body.skin-riso.theme-riso-sunprint .card,
+body.skin-riso.theme-riso-sunprint .panel {
+  background: color-mix(in oklab, #fff7df 94%, transparent);
+  color: #005f99;
+  border-color: color-mix(in oklab, #ff3f8f 70%, transparent);
+}
+body.skin-riso.theme-riso-sunprint h1,
+body.skin-riso.theme-riso-sunprint .display,
+body.skin-riso.theme-riso-sunprint .lh-brand,
+body.skin-riso.theme-riso-sunprint #lh-navlabel { color: #005f99; }
+body.skin-riso.theme-riso-sunprint .lh-body,
+body.skin-riso.theme-riso-sunprint .body,
+body.skin-riso.theme-riso-sunprint .navtitle { color: color-mix(in oklab, #005f99 78%, transparent); }
+body.skin-riso.theme-riso-sunprint .lh-eyebrow,
+body.skin-riso.theme-riso-sunprint .eyebrow,
+body.skin-riso.theme-riso-sunprint .lh-progress { color: #ff3f8f; }
+body.skin-riso.theme-riso-sunprint .lh-cta,
+body.skin-riso.theme-riso-sunprint .cta,
+body.skin-riso.theme-riso-sunprint .pill,
+body.skin-riso.theme-riso-sunprint .choice,
+body.skin-riso.theme-riso-sunprint .option,
+body.skin-riso.theme-riso-sunprint #lh-navbar button {
+  color: #005f99;
+  background: color-mix(in oklab, #ff3f8f 16%, transparent);
+  border-color: color-mix(in oklab, #ff3f8f 70%, transparent);
+}
+body.skin-riso.theme-riso-sunprint .lh-cta,
+body.skin-riso.theme-riso-sunprint .cta {
+  color: #fff0c9;
+  background: #ff3f8f;
+}
+body.skin-riso.theme-riso-sunprint .mark {
+  background: linear-gradient(135deg, #ff3f8f, #ff9f1c);
+  color: #fff0c9;
+}
+
+body.skin-riso.theme-riso-nightprint {
+  --lh-surface-strong: #111827;
+  --lh-text: #e4fbff;
+  --lh-muted: color-mix(in oklab, #e4fbff 72%, transparent);
+  --lh-card-base: #1f2937;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #1f2937 92%, transparent);
+  --lh-header: color-mix(in oklab, #1f2937 94%, transparent);
+  --lh-border: color-mix(in oklab, #00a6d6 55%, transparent);
+  --lh-accent: #00a6d6;
+  --htim-cta: #00a6d6;
+  --lh-logo-color: #00a6d6;
+  --skin-theme-accent-2: #ff48b0;
+  background: #111827;
+  color: #e4fbff;
+}
+body.skin-riso.theme-riso-nightprint .lh-header,
+body.skin-riso.theme-riso-nightprint #lh-navbar {
+  background: color-mix(in oklab, #1f2937 96%, transparent);
+  color: #e4fbff;
+  border-color: color-mix(in oklab, #00a6d6 70%, transparent);
+}
+body.skin-riso.theme-riso-nightprint .lh-card,
+body.skin-riso.theme-riso-nightprint .card,
+body.skin-riso.theme-riso-nightprint .panel {
+  background: color-mix(in oklab, #1f2937 94%, transparent);
+  color: #e4fbff;
+  border-color: color-mix(in oklab, #00a6d6 70%, transparent);
+}
+body.skin-riso.theme-riso-nightprint h1,
+body.skin-riso.theme-riso-nightprint .display,
+body.skin-riso.theme-riso-nightprint .lh-brand,
+body.skin-riso.theme-riso-nightprint #lh-navlabel { color: #e4fbff; }
+body.skin-riso.theme-riso-nightprint .lh-body,
+body.skin-riso.theme-riso-nightprint .body,
+body.skin-riso.theme-riso-nightprint .navtitle { color: color-mix(in oklab, #e4fbff 78%, transparent); }
+body.skin-riso.theme-riso-nightprint .lh-eyebrow,
+body.skin-riso.theme-riso-nightprint .eyebrow,
+body.skin-riso.theme-riso-nightprint .lh-progress { color: #00a6d6; }
+body.skin-riso.theme-riso-nightprint .lh-cta,
+body.skin-riso.theme-riso-nightprint .cta,
+body.skin-riso.theme-riso-nightprint .pill,
+body.skin-riso.theme-riso-nightprint .choice,
+body.skin-riso.theme-riso-nightprint .option,
+body.skin-riso.theme-riso-nightprint #lh-navbar button {
+  color: #e4fbff;
+  background: color-mix(in oklab, #00a6d6 16%, transparent);
+  border-color: color-mix(in oklab, #00a6d6 70%, transparent);
+}
+body.skin-riso.theme-riso-nightprint .lh-cta,
+body.skin-riso.theme-riso-nightprint .cta {
+  color: #111827;
+  background: #00a6d6;
+}
+body.skin-riso.theme-riso-nightprint .mark {
+  background: linear-gradient(135deg, #00a6d6, #ff48b0);
+  color: #111827;
+}

@@ -1,0 +1,238 @@
+/* ============================================================================
+   SKIN: MANUSCRIPT — pure reading mode, accessibility-forward
+   Warm-white page, near-black serif at a generous measure and line-height,
+   one deep-blue AAA-ish accent for the CTA. Legibility over drama: the photo
+   sits under a strong wash, the card is solid paper, focus is unmistakable.
+   ========================================================================== */
+
+/* palette: high-contrast warm paper, near-black ink, single deep-blue accent */
+body.skin-manuscript {
+  --lh-surface-strong: #fffdf8;
+  --lh-text: #1a1a1a;
+  --lh-muted: #4a4a44;
+  --lh-card: #fffdf8;
+  --lh-header: #fffdf8;
+  --lh-border: #d8d2c4;
+  --htim-cta: #00449e;
+  --lh-text-guard: none;
+}
+
+/* chrome: calm, solid, fully opaque — no blur, no translucency */
+body.skin-manuscript .lh-header {
+  background: var(--lh-surface-strong);
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--lh-border);
+}
+body.skin-manuscript .lh-brand { font-size: .92rem; font-weight: 600; opacity: 1; }
+body.skin-manuscript .lh-chapter {
+  display: block;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: .9rem; opacity: .9;
+  padding-left: 14px; margin-left: 4px;
+  border-left: 1px solid var(--lh-border);
+}
+body.skin-manuscript .lh-progress { font-size: .85rem; opacity: .8; }
+body.skin-manuscript .lh-menu {
+  font-size: .9rem; padding: .6rem 1.05rem;   /* large tap target */
+  border-radius: 8px;
+  border-color: color-mix(in oklab, var(--lh-text) 30%, transparent);
+}
+
+/* hero: STRONG light wash — the text must be unmistakably legible */
+body.skin-manuscript .lh-hero {
+  align-items: center;
+  background-image:
+    linear-gradient(
+      color-mix(in oklab, var(--lh-surface-strong) calc(86% * var(--lh-tint,100)/100), transparent),
+      color-mix(in oklab, var(--lh-surface-strong) calc(92% * var(--lh-tint,100)/100), transparent)),
+    var(--lh-hero-bg-image);
+}
+
+/* content: solid paper card, generous padding, comfortable measure */
+body.skin-manuscript {
+  --lh-card-base: var(--lh-surface-strong); --lh-card-opacity: 100%;
+  --lh-card-blur: none;
+  --lh-card-border: 1px solid var(--lh-border);
+  --lh-card-shadow: 0 8px 30px rgba(0, 0, 0, .10);
+}
+body.skin-manuscript .lh-card {
+  border-radius: 6px;
+  width: min(720px, 100%);
+  padding: clamp(24px, min(4.5vw, 4.5vh), 56px);
+}
+body.skin-manuscript .lh-eyebrow {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--lh-muted); opacity: 1;
+}
+body.skin-manuscript h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.7rem, min(4.4vw, 5.4vh), 3.2rem);
+  line-height: 1.18; letter-spacing: -.005em;
+  color: var(--lh-text);
+}
+body.skin-manuscript .lh-body {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(1.05rem, min(2vw, 2.4vh), 1.3rem);  /* slightly larger base */
+  line-height: 1.6;            /* generous */
+  max-width: 62ch;             /* comfortable measure */
+  color: var(--lh-text);
+}
+
+/* CTA: large, solid deep blue, modest rounding, strong contrast */
+body.skin-manuscript .lh-cta {
+  background: var(--htim-cta);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: .85rem 1.7rem;
+  font-size: 1.05rem; font-weight: 600;
+}
+body.skin-manuscript .lh-cta:hover {
+  background: color-mix(in oklab, var(--htim-cta) 88%, #000);
+}
+/* unmistakable focus ring for keyboard users */
+body.skin-manuscript .lh-cta:focus-visible {
+  outline: 3px solid var(--htim-cta);
+  outline-offset: 2px;
+}
+
+/* nav: solid footer, large tap targets, visible focus throughout */
+body.skin-manuscript #lh-navbar {
+  background: var(--lh-surface-strong);
+  backdrop-filter: none;
+  border-top: 1px solid var(--lh-border);
+}
+body.skin-manuscript #lh-navbar button {
+  border-radius: 8px;
+  padding: .6rem 1.1rem;
+  font-size: .95rem;
+  border-color: color-mix(in oklab, var(--lh-text) 30%, transparent);
+}
+body.skin-manuscript #lh-navbar button:focus-visible,
+body.skin-manuscript .lh-menu:focus-visible {
+  outline: 3px solid var(--htim-cta);
+  outline-offset: 2px;
+}
+body.skin-manuscript #lh-navlabel { font-size: .9rem; opacity: .85; }
+
+/* Skin-local theme variants — generated for layout-library exploration.
+   These do not modify the base htim-* themes; each selector is scoped to this skin. */
+body.skin-manuscript.theme-manuscript-parchment {
+  --lh-surface-strong: #fbf1d5;
+  --lh-text: #24180f;
+  --lh-muted: color-mix(in oklab, #24180f 72%, transparent);
+  --lh-card-base: #fff8e6;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #fff8e6 92%, transparent);
+  --lh-header: color-mix(in oklab, #fff8e6 94%, transparent);
+  --lh-border: color-mix(in oklab, #8a5a24 55%, transparent);
+  --lh-accent: #8a5a24;
+  --htim-cta: #8a5a24;
+  --lh-logo-color: #8a5a24;
+  --skin-theme-accent-2: #5b7f45;
+  background: #fbf1d5;
+  color: #24180f;
+}
+body.skin-manuscript.theme-manuscript-parchment .lh-header,
+body.skin-manuscript.theme-manuscript-parchment #lh-navbar {
+  background: color-mix(in oklab, #fff8e6 96%, transparent);
+  color: #24180f;
+  border-color: color-mix(in oklab, #8a5a24 70%, transparent);
+}
+body.skin-manuscript.theme-manuscript-parchment .lh-card,
+body.skin-manuscript.theme-manuscript-parchment .card,
+body.skin-manuscript.theme-manuscript-parchment .panel {
+  background: color-mix(in oklab, #fff8e6 94%, transparent);
+  color: #24180f;
+  border-color: color-mix(in oklab, #8a5a24 70%, transparent);
+}
+body.skin-manuscript.theme-manuscript-parchment h1,
+body.skin-manuscript.theme-manuscript-parchment .display,
+body.skin-manuscript.theme-manuscript-parchment .lh-brand,
+body.skin-manuscript.theme-manuscript-parchment #lh-navlabel { color: #24180f; }
+body.skin-manuscript.theme-manuscript-parchment .lh-body,
+body.skin-manuscript.theme-manuscript-parchment .body,
+body.skin-manuscript.theme-manuscript-parchment .navtitle { color: color-mix(in oklab, #24180f 78%, transparent); }
+body.skin-manuscript.theme-manuscript-parchment .lh-eyebrow,
+body.skin-manuscript.theme-manuscript-parchment .eyebrow,
+body.skin-manuscript.theme-manuscript-parchment .lh-progress { color: #8a5a24; }
+body.skin-manuscript.theme-manuscript-parchment .lh-cta,
+body.skin-manuscript.theme-manuscript-parchment .cta,
+body.skin-manuscript.theme-manuscript-parchment .pill,
+body.skin-manuscript.theme-manuscript-parchment .choice,
+body.skin-manuscript.theme-manuscript-parchment .option,
+body.skin-manuscript.theme-manuscript-parchment #lh-navbar button {
+  color: #24180f;
+  background: color-mix(in oklab, #8a5a24 16%, transparent);
+  border-color: color-mix(in oklab, #8a5a24 70%, transparent);
+}
+body.skin-manuscript.theme-manuscript-parchment .lh-cta,
+body.skin-manuscript.theme-manuscript-parchment .cta {
+  color: #fbf1d5;
+  background: #8a5a24;
+}
+body.skin-manuscript.theme-manuscript-parchment .mark {
+  background: linear-gradient(135deg, #8a5a24, #5b7f45);
+  color: #fbf1d5;
+}
+
+body.skin-manuscript.theme-manuscript-ink {
+  --lh-surface-strong: #111111;
+  --lh-text: #f7f2e8;
+  --lh-muted: color-mix(in oklab, #f7f2e8 72%, transparent);
+  --lh-card-base: #1f1f1f;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #1f1f1f 92%, transparent);
+  --lh-header: color-mix(in oklab, #1f1f1f 94%, transparent);
+  --lh-border: color-mix(in oklab, #e5e7eb 55%, transparent);
+  --lh-accent: #e5e7eb;
+  --htim-cta: #e5e7eb;
+  --lh-logo-color: #e5e7eb;
+  --skin-theme-accent-2: #c9a66b;
+  background: #111111;
+  color: #f7f2e8;
+}
+body.skin-manuscript.theme-manuscript-ink .lh-header,
+body.skin-manuscript.theme-manuscript-ink #lh-navbar {
+  background: color-mix(in oklab, #1f1f1f 96%, transparent);
+  color: #f7f2e8;
+  border-color: color-mix(in oklab, #e5e7eb 70%, transparent);
+}
+body.skin-manuscript.theme-manuscript-ink .lh-card,
+body.skin-manuscript.theme-manuscript-ink .card,
+body.skin-manuscript.theme-manuscript-ink .panel {
+  background: color-mix(in oklab, #1f1f1f 94%, transparent);
+  color: #f7f2e8;
+  border-color: color-mix(in oklab, #e5e7eb 70%, transparent);
+}
+body.skin-manuscript.theme-manuscript-ink h1,
+body.skin-manuscript.theme-manuscript-ink .display,
+body.skin-manuscript.theme-manuscript-ink .lh-brand,
+body.skin-manuscript.theme-manuscript-ink #lh-navlabel { color: #f7f2e8; }
+body.skin-manuscript.theme-manuscript-ink .lh-body,
+body.skin-manuscript.theme-manuscript-ink .body,
+body.skin-manuscript.theme-manuscript-ink .navtitle { color: color-mix(in oklab, #f7f2e8 78%, transparent); }
+body.skin-manuscript.theme-manuscript-ink .lh-eyebrow,
+body.skin-manuscript.theme-manuscript-ink .eyebrow,
+body.skin-manuscript.theme-manuscript-ink .lh-progress { color: #e5e7eb; }
+body.skin-manuscript.theme-manuscript-ink .lh-cta,
+body.skin-manuscript.theme-manuscript-ink .cta,
+body.skin-manuscript.theme-manuscript-ink .pill,
+body.skin-manuscript.theme-manuscript-ink .choice,
+body.skin-manuscript.theme-manuscript-ink .option,
+body.skin-manuscript.theme-manuscript-ink #lh-navbar button {
+  color: #f7f2e8;
+  background: color-mix(in oklab, #e5e7eb 16%, transparent);
+  border-color: color-mix(in oklab, #e5e7eb 70%, transparent);
+}
+body.skin-manuscript.theme-manuscript-ink .lh-cta,
+body.skin-manuscript.theme-manuscript-ink .cta {
+  color: #111111;
+  background: #e5e7eb;
+}
+body.skin-manuscript.theme-manuscript-ink .mark {
+  background: linear-gradient(135deg, #e5e7eb, #c9a66b);
+  color: #111111;
+}

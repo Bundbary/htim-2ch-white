@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "0.1.0",
+  "chapterId": "ch10",
+  "title": "Final Assessment & Wrap-up",
+  "slug": "__wrapup",
+  "navigation": {
+    "linear": true
+  },
+  "pages": [
+    {
+      "id": "final-assessment",
+      "title": "Pure Hospitality: The Floor Test",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "course-conclusion",
+      "title": "Be the reason they tell the story",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "course-completion",
+      "title": "HTIM: Pure Hospitality Completion",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    }
+  ]
+}

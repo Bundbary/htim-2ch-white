@@ -1,0 +1,256 @@
+/* ============================================================================
+   SKIN: NOIR — high-contrast B&W cinema
+   Deep-black surface, stark-white type, one hairline gold accent used sparingly.
+   Heavy black scrim turns the photo moody; text rides the scrim with a guard,
+   a thin gold rule sits above the headline. Restrained, dramatic, cinematic.
+   ========================================================================== */
+
+/* palette: black surface, white ink, single warm-gold hairline accent */
+body.skin-noir {
+  --lh-surface-strong: #0a0a0a;
+  --lh-text: #ffffff;
+  --lh-muted: #9a958c;
+  --lh-card: transparent;
+  --lh-header: #0a0a0a;
+  --lh-border: #2a2a2a;
+  --htim-cta: #c9a45c;
+  --lh-text-guard: 0 1px 2px rgba(0,0,0,.9), 0 2px 14px rgba(0,0,0,.7);
+}
+
+/* chrome: minimal black, a single hairline */
+body.skin-noir .lh-header {
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom: 1px solid color-mix(in oklab, var(--htim-cta) 28%, transparent);
+}
+body.skin-noir .lh-brand {
+  font-size: .8rem; letter-spacing: .14em; text-transform: uppercase;
+  text-shadow: var(--lh-text-guard);
+}
+body.skin-noir .lh-brand-text { text-shadow: var(--lh-text-guard); }
+body.skin-noir .lh-chapter { display: none; }
+body.skin-noir .lh-progress {
+  font-size: .74rem; letter-spacing: .2em; opacity: .6;
+  text-shadow: var(--lh-text-guard);
+}
+body.skin-noir .lh-menu {
+  margin-left: auto;
+  font-size: .76rem; letter-spacing: .12em; text-transform: uppercase;
+  padding: .5rem .95rem;
+  background: transparent;
+  border-color: color-mix(in oklab, var(--lh-text) 30%, transparent);
+}
+
+/* hero: HEAVY black scrim for a moody, near-grayscale read of the photo */
+body.skin-noir .lh-hero {
+  align-items: end;
+  justify-items: start;
+  background-image:
+    linear-gradient(180deg,
+      color-mix(in oklab, #000 calc(30% * var(--lh-tint,100)/100), transparent) 0%,
+      color-mix(in oklab, #000 calc(55% * var(--lh-tint,100)/100), transparent) 45%,
+      color-mix(in oklab, #000 calc(86% * var(--lh-tint,100)/100), transparent) 78%,
+      color-mix(in oklab, #000 calc(100% * var(--lh-tint,100)/100), transparent) 100%),
+    var(--lh-hero-bg-image);
+}
+
+/* Panel: a smoked-glass black slab inside a gold hairline frame, a black inner mat (inset shadow),
+   the sparing gold rule above the headline, and a gold corner bracket. The bare-on-scrim original
+   stays available via the "None" text box. */
+body.skin-noir {
+  --lh-card-base: #000; --lh-card-opacity: 64%;
+  --lh-card-blur: blur(7px);
+  --lh-card-border: 1px solid color-mix(in oklab, var(--htim-cta) 45%, transparent);
+  --lh-card-shadow: inset 0 0 0 3px color-mix(in oklab, #000 55%, transparent), 0 34px 90px rgba(0,0,0,.72);
+}
+body.skin-noir .lh-card {
+  position: relative;
+  border-radius: 2px;
+  width: min(620px, 100%);
+  padding: clamp(26px, min(4vw, 4vh), 52px);
+  text-shadow: var(--lh-text-guard);
+}
+body.skin-noir .lh-card::after {   /* gold corner bracket — film-frame flourish (auto-hidden in None) */
+  content: ""; position: absolute; top: 12px; right: 12px;
+  width: 18px; height: 18px;
+  border-top: 2px solid var(--htim-cta); border-right: 2px solid var(--htim-cta);
+}
+body.skin-noir .lh-card::before {
+  content: "";
+  display: block;
+  width: 56px; height: 2px;
+  margin-bottom: clamp(12px, 2vh, 22px);
+  background: var(--htim-cta);   /* the single sparing gold accent */
+}
+body.skin-noir .lh-eyebrow {
+  font-size: .68rem; letter-spacing: .34em; text-transform: uppercase;
+  color: var(--lh-muted); opacity: .9;
+}
+body.skin-noir h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.8rem, min(5vw, 6vh), 3.8rem);
+  line-height: 1.02; letter-spacing: -.02em;
+  color: var(--lh-text);
+}
+body.skin-noir .lh-body {
+  font-size: clamp(.92rem, min(1.7vw, 2.1vh), 1.12rem);
+  line-height: 1.5;
+  max-width: 48ch;
+  color: color-mix(in oklab, var(--lh-text) 88%, transparent);
+}
+
+/* CTA: small, stark white fill on black text */
+body.skin-noir .lh-cta {
+  background: #fff;
+  color: #0a0a0a;
+  border: 1px solid #fff;
+  border-radius: 2px;
+  padding: .55rem 1.25rem;
+  font-size: .82rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  text-shadow: none;
+}
+body.skin-noir .lh-cta:hover {
+  background: var(--htim-cta);
+  border-color: var(--htim-cta);
+}
+body.skin-noir .lh-cta:focus-visible {
+  outline: 2px solid var(--htim-cta);
+  outline-offset: 3px;
+}
+
+/* nav: black footer, single hairline */
+body.skin-noir #lh-navbar {
+  background: color-mix(in oklab, #000 88%, transparent);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid color-mix(in oklab, var(--htim-cta) 24%, transparent);
+}
+body.skin-noir #lh-navbar button {
+  background: transparent;
+  border-color: color-mix(in oklab, var(--lh-text) 26%, transparent);
+  font-size: .82rem; letter-spacing: .06em;
+}
+body.skin-noir #lh-navlabel {
+  font-size: .74rem; letter-spacing: .16em; opacity: .6;
+}
+
+/* Skin-local theme variants — generated for layout-library exploration.
+   These do not modify the base htim-* themes; each selector is scoped to this skin. */
+body.skin-noir.theme-noir-silver {
+  --lh-surface-strong: #050505;
+  --lh-text: #f5f5f5;
+  --lh-muted: color-mix(in oklab, #f5f5f5 72%, transparent);
+  --lh-card-base: #111111;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #111111 92%, transparent);
+  --lh-header: color-mix(in oklab, #111111 94%, transparent);
+  --lh-border: color-mix(in oklab, #c0c0c0 55%, transparent);
+  --lh-accent: #c0c0c0;
+  --htim-cta: #c0c0c0;
+  --lh-logo-color: #c0c0c0;
+  --skin-theme-accent-2: #ffffff;
+  background: #050505;
+  color: #f5f5f5;
+}
+body.skin-noir.theme-noir-silver .lh-header,
+body.skin-noir.theme-noir-silver #lh-navbar {
+  background: color-mix(in oklab, #111111 96%, transparent);
+  color: #f5f5f5;
+  border-color: color-mix(in oklab, #c0c0c0 70%, transparent);
+}
+body.skin-noir.theme-noir-silver .lh-card,
+body.skin-noir.theme-noir-silver .card,
+body.skin-noir.theme-noir-silver .panel {
+  background: color-mix(in oklab, #111111 94%, transparent);
+  color: #f5f5f5;
+  border-color: color-mix(in oklab, #c0c0c0 70%, transparent);
+}
+body.skin-noir.theme-noir-silver h1,
+body.skin-noir.theme-noir-silver .display,
+body.skin-noir.theme-noir-silver .lh-brand,
+body.skin-noir.theme-noir-silver #lh-navlabel { color: #f5f5f5; }
+body.skin-noir.theme-noir-silver .lh-body,
+body.skin-noir.theme-noir-silver .body,
+body.skin-noir.theme-noir-silver .navtitle { color: color-mix(in oklab, #f5f5f5 78%, transparent); }
+body.skin-noir.theme-noir-silver .lh-eyebrow,
+body.skin-noir.theme-noir-silver .eyebrow,
+body.skin-noir.theme-noir-silver .lh-progress { color: #c0c0c0; }
+body.skin-noir.theme-noir-silver .lh-cta,
+body.skin-noir.theme-noir-silver .cta,
+body.skin-noir.theme-noir-silver .pill,
+body.skin-noir.theme-noir-silver .choice,
+body.skin-noir.theme-noir-silver .option,
+body.skin-noir.theme-noir-silver #lh-navbar button {
+  color: #f5f5f5;
+  background: color-mix(in oklab, #c0c0c0 16%, transparent);
+  border-color: color-mix(in oklab, #c0c0c0 70%, transparent);
+}
+body.skin-noir.theme-noir-silver .lh-cta,
+body.skin-noir.theme-noir-silver .cta {
+  color: #050505;
+  background: #c0c0c0;
+}
+body.skin-noir.theme-noir-silver .mark {
+  background: linear-gradient(135deg, #c0c0c0, #ffffff);
+  color: #050505;
+}
+
+body.skin-noir.theme-noir-crimson {
+  --lh-surface-strong: #080505;
+  --lh-text: #fff7f7;
+  --lh-muted: color-mix(in oklab, #fff7f7 72%, transparent);
+  --lh-card-base: #160b0b;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #160b0b 92%, transparent);
+  --lh-header: color-mix(in oklab, #160b0b 94%, transparent);
+  --lh-border: color-mix(in oklab, #b91c1c 55%, transparent);
+  --lh-accent: #b91c1c;
+  --htim-cta: #b91c1c;
+  --lh-logo-color: #b91c1c;
+  --skin-theme-accent-2: #fca5a5;
+  background: #080505;
+  color: #fff7f7;
+}
+body.skin-noir.theme-noir-crimson .lh-header,
+body.skin-noir.theme-noir-crimson #lh-navbar {
+  background: color-mix(in oklab, #160b0b 96%, transparent);
+  color: #fff7f7;
+  border-color: color-mix(in oklab, #b91c1c 70%, transparent);
+}
+body.skin-noir.theme-noir-crimson .lh-card,
+body.skin-noir.theme-noir-crimson .card,
+body.skin-noir.theme-noir-crimson .panel {
+  background: color-mix(in oklab, #160b0b 94%, transparent);
+  color: #fff7f7;
+  border-color: color-mix(in oklab, #b91c1c 70%, transparent);
+}
+body.skin-noir.theme-noir-crimson h1,
+body.skin-noir.theme-noir-crimson .display,
+body.skin-noir.theme-noir-crimson .lh-brand,
+body.skin-noir.theme-noir-crimson #lh-navlabel { color: #fff7f7; }
+body.skin-noir.theme-noir-crimson .lh-body,
+body.skin-noir.theme-noir-crimson .body,
+body.skin-noir.theme-noir-crimson .navtitle { color: color-mix(in oklab, #fff7f7 78%, transparent); }
+body.skin-noir.theme-noir-crimson .lh-eyebrow,
+body.skin-noir.theme-noir-crimson .eyebrow,
+body.skin-noir.theme-noir-crimson .lh-progress { color: #b91c1c; }
+body.skin-noir.theme-noir-crimson .lh-cta,
+body.skin-noir.theme-noir-crimson .cta,
+body.skin-noir.theme-noir-crimson .pill,
+body.skin-noir.theme-noir-crimson .choice,
+body.skin-noir.theme-noir-crimson .option,
+body.skin-noir.theme-noir-crimson #lh-navbar button {
+  color: #fff7f7;
+  background: color-mix(in oklab, #b91c1c 16%, transparent);
+  border-color: color-mix(in oklab, #b91c1c 70%, transparent);
+}
+body.skin-noir.theme-noir-crimson .lh-cta,
+body.skin-noir.theme-noir-crimson .cta {
+  color: #080505;
+  background: #b91c1c;
+}
+body.skin-noir.theme-noir-crimson .mark {
+  background: linear-gradient(135deg, #b91c1c, #fca5a5);
+  color: #080505;
+}

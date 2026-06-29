@@ -1,0 +1,231 @@
+/* ============================================================================
+   SKIN: HEARTH — cozy wellness (Calm / Headspace energy); reassuring, soft
+   Warm neutral page, soft sage + terracotta accents, warm charcoal text.
+   Soft humanist Inter, generous & comfy; gentle sage eyebrow. Solid warm
+   header, VERY rounded everything, calm. Hero under a warm soft wash. Large-
+   radius warm-white cards with a diffuse shadow + generous padding. Terracotta
+   filled, very-rounded CTA. Kinetic text animations suppressed (animation:none)
+   for a calm, fieldbook-style stillness.
+   ========================================================================== */
+
+body.skin-hearth {
+  --lh-surface-strong: #f4ede4;   /* warm neutral page */
+  --lh-card: #fbf7f1;             /* warm white */
+  --lh-header: #f4ede4;
+  --lh-text: #3b352f;             /* warm charcoal */
+  --lh-muted: #8a8178;
+  --lh-border: #ddd2c4;
+  --htim-cta: #c97b5a;            /* terracotta */
+  --htim-success: #8a9a82;        /* sage */
+  --hearth-sage: #8a9a82;
+  --hearth-terra: #c97b5a;
+}
+
+/* chrome: solid warm header, very rounded, calm */
+body.skin-hearth .lh-header {
+  background: var(--lh-surface-strong);
+  backdrop-filter: none;
+  border-bottom: 1px solid color-mix(in oklab, var(--lh-border) 70%, transparent);
+}
+body.skin-hearth .lh-brand,
+body.skin-hearth .lh-brand-text {
+  font-family: 'Inter', system-ui, sans-serif; font-weight: 600;
+  letter-spacing: -.005em;
+}
+body.skin-hearth .lh-progress { font-size: .8rem; color: var(--hearth-sage); }
+body.skin-hearth .lh-menu {
+  background: color-mix(in oklab, var(--hearth-sage) 16%, var(--lh-surface-strong));
+  border: 1px solid color-mix(in oklab, var(--hearth-sage) 40%, transparent);
+  border-radius: 999px;
+  color: var(--lh-text); font-weight: 500;
+  padding: .5rem 1.1rem;
+}
+
+/* hero: photo under a warm soft wash */
+body.skin-hearth .lh-hero {
+  align-items: center;
+  background-image:
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--lh-surface-strong) calc(48% * var(--lh-tint,100)/100), transparent) 0%,
+      color-mix(in oklab, var(--lh-surface-strong) calc(72% * var(--lh-tint,100)/100), transparent) 100%),
+    var(--lh-hero-bg-image);
+}
+
+/* content: warm-white, large radius, soft diffuse shadow, generous padding */
+body.skin-hearth {
+  --lh-card-base: #fbf7f1; --lh-card-opacity: 100%;
+  --lh-card-blur: none;
+  --lh-card-border: 1px solid color-mix(in oklab, var(--lh-border) 70%, transparent);
+  --lh-card-shadow: 0 18px 60px rgba(59, 53, 47, .14);
+}
+body.skin-hearth .lh-card {
+  border-radius: 28px;
+  width: min(600px, 100%);
+  padding: clamp(26px, min(5vw, 5vh), 56px);
+}
+/* gentle sage eyebrow */
+body.skin-hearth .lh-eyebrow {
+  font-family: 'Inter', system-ui, sans-serif;
+  text-transform: uppercase; font-weight: 600;
+  letter-spacing: .16em; font-size: .74rem;
+  color: var(--hearth-sage);
+}
+body.skin-hearth h1 {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 600; letter-spacing: -.015em;
+  font-size: clamp(1.6rem, min(4.4vw, 5.2vh), 3.3rem);
+  line-height: 1.18;
+}
+body.skin-hearth .lh-body {
+  font-size: clamp(.96rem, min(1.8vw, 2.2vh), 1.18rem);
+  max-width: 56ch; line-height: 1.65;
+  color: color-mix(in oklab, var(--lh-text) 88%, transparent);
+}
+/* CTA: terracotta filled, very rounded, soft */
+body.skin-hearth .lh-cta {
+  background: var(--hearth-terra);
+  color: #fff;
+  border: none; border-radius: 999px;
+  font-weight: 600; letter-spacing: .005em;
+  padding: .72rem 1.6rem;
+  box-shadow: 0 8px 22px color-mix(in oklab, var(--hearth-terra) 36%, transparent);
+}
+
+/* nav: solid warm footer, rounded */
+body.skin-hearth #lh-navbar {
+  background: var(--lh-surface-strong);
+  backdrop-filter: none;
+  border-top: 1px solid color-mix(in oklab, var(--lh-border) 70%, transparent);
+}
+body.skin-hearth #lh-navbar button {
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--hearth-sage) 40%, transparent);
+  color: var(--lh-text);
+}
+body.skin-hearth #lh-navlabel { color: var(--hearth-sage); }
+
+/* calm: suppress kinetic text reveals regardless of page style */
+body.skin-hearth .lh-eyebrow,
+body.skin-hearth h1,
+body.skin-hearth .lh-body,
+body.skin-hearth .lh-cta { animation: none !important; }
+
+/* Skin-local theme variants — generated for layout-library exploration.
+   These do not modify the base htim-* themes; each selector is scoped to this skin. */
+body.skin-hearth.theme-hearth-sage {
+  --lh-surface-strong: #f1eadf;
+  --lh-text: #25362b;
+  --lh-muted: color-mix(in oklab, #25362b 72%, transparent);
+  --lh-card-base: #fff8ee;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #fff8ee 92%, transparent);
+  --lh-header: color-mix(in oklab, #fff8ee 94%, transparent);
+  --lh-border: color-mix(in oklab, #78916a 55%, transparent);
+  --lh-accent: #78916a;
+  --htim-cta: #78916a;
+  --lh-logo-color: #78916a;
+  --skin-theme-accent-2: #c46f4f;
+  background: #f1eadf;
+  color: #25362b;
+}
+body.skin-hearth.theme-hearth-sage .lh-header,
+body.skin-hearth.theme-hearth-sage #lh-navbar {
+  background: color-mix(in oklab, #fff8ee 96%, transparent);
+  color: #25362b;
+  border-color: color-mix(in oklab, #78916a 70%, transparent);
+}
+body.skin-hearth.theme-hearth-sage .lh-card,
+body.skin-hearth.theme-hearth-sage .card,
+body.skin-hearth.theme-hearth-sage .panel {
+  background: color-mix(in oklab, #fff8ee 94%, transparent);
+  color: #25362b;
+  border-color: color-mix(in oklab, #78916a 70%, transparent);
+}
+body.skin-hearth.theme-hearth-sage h1,
+body.skin-hearth.theme-hearth-sage .display,
+body.skin-hearth.theme-hearth-sage .lh-brand,
+body.skin-hearth.theme-hearth-sage #lh-navlabel { color: #25362b; }
+body.skin-hearth.theme-hearth-sage .lh-body,
+body.skin-hearth.theme-hearth-sage .body,
+body.skin-hearth.theme-hearth-sage .navtitle { color: color-mix(in oklab, #25362b 78%, transparent); }
+body.skin-hearth.theme-hearth-sage .lh-eyebrow,
+body.skin-hearth.theme-hearth-sage .eyebrow,
+body.skin-hearth.theme-hearth-sage .lh-progress { color: #78916a; }
+body.skin-hearth.theme-hearth-sage .lh-cta,
+body.skin-hearth.theme-hearth-sage .cta,
+body.skin-hearth.theme-hearth-sage .pill,
+body.skin-hearth.theme-hearth-sage .choice,
+body.skin-hearth.theme-hearth-sage .option,
+body.skin-hearth.theme-hearth-sage #lh-navbar button {
+  color: #25362b;
+  background: color-mix(in oklab, #78916a 16%, transparent);
+  border-color: color-mix(in oklab, #78916a 70%, transparent);
+}
+body.skin-hearth.theme-hearth-sage .lh-cta,
+body.skin-hearth.theme-hearth-sage .cta {
+  color: #f1eadf;
+  background: #78916a;
+}
+body.skin-hearth.theme-hearth-sage .mark {
+  background: linear-gradient(135deg, #78916a, #c46f4f);
+  color: #f1eadf;
+}
+
+body.skin-hearth.theme-hearth-ember {
+  --lh-surface-strong: #2a1712;
+  --lh-text: #fff1de;
+  --lh-muted: color-mix(in oklab, #fff1de 72%, transparent);
+  --lh-card-base: #3a2119;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #3a2119 92%, transparent);
+  --lh-header: color-mix(in oklab, #3a2119 94%, transparent);
+  --lh-border: color-mix(in oklab, #d97745 55%, transparent);
+  --lh-accent: #d97745;
+  --htim-cta: #d97745;
+  --lh-logo-color: #d97745;
+  --skin-theme-accent-2: #f5b971;
+  background: #2a1712;
+  color: #fff1de;
+}
+body.skin-hearth.theme-hearth-ember .lh-header,
+body.skin-hearth.theme-hearth-ember #lh-navbar {
+  background: color-mix(in oklab, #3a2119 96%, transparent);
+  color: #fff1de;
+  border-color: color-mix(in oklab, #d97745 70%, transparent);
+}
+body.skin-hearth.theme-hearth-ember .lh-card,
+body.skin-hearth.theme-hearth-ember .card,
+body.skin-hearth.theme-hearth-ember .panel {
+  background: color-mix(in oklab, #3a2119 94%, transparent);
+  color: #fff1de;
+  border-color: color-mix(in oklab, #d97745 70%, transparent);
+}
+body.skin-hearth.theme-hearth-ember h1,
+body.skin-hearth.theme-hearth-ember .display,
+body.skin-hearth.theme-hearth-ember .lh-brand,
+body.skin-hearth.theme-hearth-ember #lh-navlabel { color: #fff1de; }
+body.skin-hearth.theme-hearth-ember .lh-body,
+body.skin-hearth.theme-hearth-ember .body,
+body.skin-hearth.theme-hearth-ember .navtitle { color: color-mix(in oklab, #fff1de 78%, transparent); }
+body.skin-hearth.theme-hearth-ember .lh-eyebrow,
+body.skin-hearth.theme-hearth-ember .eyebrow,
+body.skin-hearth.theme-hearth-ember .lh-progress { color: #d97745; }
+body.skin-hearth.theme-hearth-ember .lh-cta,
+body.skin-hearth.theme-hearth-ember .cta,
+body.skin-hearth.theme-hearth-ember .pill,
+body.skin-hearth.theme-hearth-ember .choice,
+body.skin-hearth.theme-hearth-ember .option,
+body.skin-hearth.theme-hearth-ember #lh-navbar button {
+  color: #fff1de;
+  background: color-mix(in oklab, #d97745 16%, transparent);
+  border-color: color-mix(in oklab, #d97745 70%, transparent);
+}
+body.skin-hearth.theme-hearth-ember .lh-cta,
+body.skin-hearth.theme-hearth-ember .cta {
+  color: #2a1712;
+  background: #d97745;
+}
+body.skin-hearth.theme-hearth-ember .mark {
+  background: linear-gradient(135deg, #d97745, #f5b971);
+  color: #2a1712;
+}

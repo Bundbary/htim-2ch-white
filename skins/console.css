@@ -1,0 +1,202 @@
+/* ============================================================================
+   SKIN: CONSOLE — maximal photography, minimal chrome (Apple-Education restraint)
+   Nearly invisible header, no progress numerals, text directly on a bottom
+   scrim (no card box), sparse tight type, quiet hairline footer.
+   ========================================================================== */
+
+/* chrome: vanish until needed */
+body.skin-console .lh-header {
+  background: transparent;
+  backdrop-filter: none;
+  border: none;
+}
+body.skin-console .lh-brand { font-size: .78rem; opacity: .85; }
+body.skin-console .lh-chapter { display: none; }
+body.skin-console .lh-progress { display: none; }
+body.skin-console .lh-menu {
+  margin-left: auto; /* hidden progress numerals were the flex spacer */
+  font-size: .8rem; padding: .5rem .9rem;
+  background: color-mix(in oklab, var(--lh-surface-strong) 42%, transparent);
+  border-color: color-mix(in oklab, var(--lh-text) 32%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+/* hero: the photo IS the page; strong bottom-up scrim for the text zone */
+body.skin-console .lh-hero {
+  align-items: end;
+  justify-items: start;
+  background-image:
+    linear-gradient(180deg,
+      transparent 28%,
+      color-mix(in oklab, var(--lh-surface-strong) calc(60% * var(--lh-tint,100)/100), transparent) 62%,
+      color-mix(in oklab, var(--lh-surface-strong) calc(92% * var(--lh-tint,100)/100), transparent) 88%),
+    var(--lh-hero-bg-image);
+}
+
+/* Panel: a refined frosted-glass card with a soft top highlight (Apple-Education, elevated).
+   The bare-on-scrim original stays available via the "None" text box; core auto-hides the
+   ::before highlight in None/Split mode. */
+body.skin-console {
+  --lh-card-base: var(--lh-surface-strong); --lh-card-opacity: 90%;
+  --lh-card-blur: blur(18px) saturate(1.1);
+  --lh-card-border: 1px solid color-mix(in oklab, var(--lh-text) 16%, transparent);
+  --lh-card-shadow: 0 24px 70px rgba(0,0,0,.34);
+}
+body.skin-console .lh-card {
+  position: relative;
+  width: min(620px, 100%);
+  border-radius: 18px;
+  padding: clamp(22px, min(3.6vw, 3.6vh), 44px);
+  overflow: hidden;
+}
+body.skin-console .lh-card::before {   /* glass top-highlight — the quiet flourish */
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 42%; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in oklab, #fff 14%, transparent), transparent);
+}
+body.skin-console .lh-eyebrow { font-size: .72rem; letter-spacing: .22em; opacity: .8; }
+body.skin-console h1 {
+  font-size: clamp(1.5rem, min(4.2vw, 5.2vh), 3.1rem);
+  line-height: 1.06; letter-spacing: -.015em;
+}
+body.skin-console .lh-body { font-size: clamp(.9rem, min(1.7vw, 2.1vh), 1.1rem); max-width: 46ch; color: color-mix(in oklab, var(--lh-text) 90%, transparent); }
+body.skin-console .lh-cta { padding: .55rem 1.15rem; font-size: .9rem; }
+
+/* footer: hairline, transparent */
+body.skin-console #lh-navbar {
+  background: color-mix(in oklab, var(--lh-surface-strong) 36%, transparent);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid color-mix(in oklab, var(--lh-text) 14%, transparent);
+}
+body.skin-console #lh-navbar button {
+  background: transparent;
+  border-color: color-mix(in oklab, var(--lh-text) 22%, transparent);
+  font-size: .85rem;
+}
+#lh-navbar { /* console keeps label tiny */ }
+body.skin-console #lh-navlabel { font-size: .78rem; opacity: .65; }
+
+/* legibility guard: text sits on the photo here — dual-tone halo (see --lh-text-guard) */
+body.skin-console .lh-card { text-shadow: var(--lh-text-guard); }
+
+/* logo guard is global now (see --lh-logo-guard in base); keep text fallback guarded here */
+body.skin-console .lh-brand-text { text-shadow: var(--lh-text-guard); }
+
+/* Skin-local theme variants — generated for layout-library exploration.
+   These do not modify the base htim-* themes; each selector is scoped to this skin. */
+body.skin-console.theme-console-amber {
+  --lh-surface-strong: #090704;
+  --lh-text: #ffcf7a;
+  --lh-muted: color-mix(in oklab, #ffcf7a 72%, transparent);
+  --lh-card-base: #201409;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #201409 92%, transparent);
+  --lh-header: color-mix(in oklab, #201409 94%, transparent);
+  --lh-border: color-mix(in oklab, #ffb000 55%, transparent);
+  --lh-accent: #ffb000;
+  --htim-cta: #ffb000;
+  --lh-logo-color: #ffb000;
+  --skin-theme-accent-2: #6ee7b7;
+  background: #090704;
+  color: #ffcf7a;
+}
+body.skin-console.theme-console-amber .lh-header,
+body.skin-console.theme-console-amber #lh-navbar {
+  background: color-mix(in oklab, #201409 96%, transparent);
+  color: #ffcf7a;
+  border-color: color-mix(in oklab, #ffb000 70%, transparent);
+}
+body.skin-console.theme-console-amber .lh-card,
+body.skin-console.theme-console-amber .card,
+body.skin-console.theme-console-amber .panel {
+  background: color-mix(in oklab, #201409 94%, transparent);
+  color: #ffcf7a;
+  border-color: color-mix(in oklab, #ffb000 70%, transparent);
+}
+body.skin-console.theme-console-amber h1,
+body.skin-console.theme-console-amber .display,
+body.skin-console.theme-console-amber .lh-brand,
+body.skin-console.theme-console-amber #lh-navlabel { color: #ffcf7a; }
+body.skin-console.theme-console-amber .lh-body,
+body.skin-console.theme-console-amber .body,
+body.skin-console.theme-console-amber .navtitle { color: color-mix(in oklab, #ffcf7a 78%, transparent); }
+body.skin-console.theme-console-amber .lh-eyebrow,
+body.skin-console.theme-console-amber .eyebrow,
+body.skin-console.theme-console-amber .lh-progress { color: #ffb000; }
+body.skin-console.theme-console-amber .lh-cta,
+body.skin-console.theme-console-amber .cta,
+body.skin-console.theme-console-amber .pill,
+body.skin-console.theme-console-amber .choice,
+body.skin-console.theme-console-amber .option,
+body.skin-console.theme-console-amber #lh-navbar button {
+  color: #ffcf7a;
+  background: color-mix(in oklab, #ffb000 16%, transparent);
+  border-color: color-mix(in oklab, #ffb000 70%, transparent);
+}
+body.skin-console.theme-console-amber .lh-cta,
+body.skin-console.theme-console-amber .cta {
+  color: #090704;
+  background: #ffb000;
+}
+body.skin-console.theme-console-amber .mark {
+  background: linear-gradient(135deg, #ffb000, #6ee7b7);
+  color: #090704;
+}
+
+body.skin-console.theme-console-ice {
+  --lh-surface-strong: #07111f;
+  --lh-text: #d8f3ff;
+  --lh-muted: color-mix(in oklab, #d8f3ff 72%, transparent);
+  --lh-card-base: #0c1d33;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #0c1d33 92%, transparent);
+  --lh-header: color-mix(in oklab, #0c1d33 94%, transparent);
+  --lh-border: color-mix(in oklab, #67d4ff 55%, transparent);
+  --lh-accent: #67d4ff;
+  --htim-cta: #67d4ff;
+  --lh-logo-color: #67d4ff;
+  --skin-theme-accent-2: #f0abfc;
+  background: #07111f;
+  color: #d8f3ff;
+}
+body.skin-console.theme-console-ice .lh-header,
+body.skin-console.theme-console-ice #lh-navbar {
+  background: color-mix(in oklab, #0c1d33 96%, transparent);
+  color: #d8f3ff;
+  border-color: color-mix(in oklab, #67d4ff 70%, transparent);
+}
+body.skin-console.theme-console-ice .lh-card,
+body.skin-console.theme-console-ice .card,
+body.skin-console.theme-console-ice .panel {
+  background: color-mix(in oklab, #0c1d33 94%, transparent);
+  color: #d8f3ff;
+  border-color: color-mix(in oklab, #67d4ff 70%, transparent);
+}
+body.skin-console.theme-console-ice h1,
+body.skin-console.theme-console-ice .display,
+body.skin-console.theme-console-ice .lh-brand,
+body.skin-console.theme-console-ice #lh-navlabel { color: #d8f3ff; }
+body.skin-console.theme-console-ice .lh-body,
+body.skin-console.theme-console-ice .body,
+body.skin-console.theme-console-ice .navtitle { color: color-mix(in oklab, #d8f3ff 78%, transparent); }
+body.skin-console.theme-console-ice .lh-eyebrow,
+body.skin-console.theme-console-ice .eyebrow,
+body.skin-console.theme-console-ice .lh-progress { color: #67d4ff; }
+body.skin-console.theme-console-ice .lh-cta,
+body.skin-console.theme-console-ice .cta,
+body.skin-console.theme-console-ice .pill,
+body.skin-console.theme-console-ice .choice,
+body.skin-console.theme-console-ice .option,
+body.skin-console.theme-console-ice #lh-navbar button {
+  color: #d8f3ff;
+  background: color-mix(in oklab, #67d4ff 16%, transparent);
+  border-color: color-mix(in oklab, #67d4ff 70%, transparent);
+}
+body.skin-console.theme-console-ice .lh-cta,
+body.skin-console.theme-console-ice .cta {
+  color: #07111f;
+  background: #67d4ff;
+}
+body.skin-console.theme-console-ice .mark {
+  background: linear-gradient(135deg, #67d4ff, #f0abfc);
+  color: #07111f;
+}

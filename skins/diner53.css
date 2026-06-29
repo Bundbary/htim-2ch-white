@@ -1,0 +1,229 @@
+/* ============================================================================
+   SKIN: DINER '53 — 1950s American soda-shop, fun, warm, nostalgic
+   Cream page, cherry-red CTA, teal secondary, dark-brown ink. Chunky rounded
+   BOLD headline, uppercase teal menu-label eyebrow; cream header with a BOLD
+   red+teal double rule (diner-sign energy); pill menu button; thick-bordered
+   retro cards with large radius; full-pill cherry CTA.
+   ========================================================================== */
+
+body.skin-diner53 {
+  --lh-surface-strong: #fdf6e3;   /* cream page */
+  --lh-card: #fdf6e3;
+  --lh-header: #fdf6e3;
+  --lh-text: #3a2e2a;             /* dark-brown ink */
+  --lh-muted: #7a655c;
+  --lh-border: #1b998b;           /* teal */
+  --htim-cta: #d7263d;            /* cherry red */
+  --htim-success: #1b998b;        /* teal */
+  --diner-red: #d7263d;
+  --diner-teal: #1b998b;
+}
+
+/* chrome: solid cream header with a bold red+teal double rule */
+body.skin-diner53 .lh-header {
+  background: var(--lh-surface-strong);
+  backdrop-filter: none;
+  border-bottom: 5px solid var(--diner-red);
+  box-shadow: 0 5px 0 0 var(--diner-teal);
+}
+body.skin-diner53 .lh-brand,
+body.skin-diner53 .lh-brand-text {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 800; letter-spacing: -.01em;
+}
+body.skin-diner53 .lh-progress {
+  font-weight: 800; color: var(--diner-teal); font-size: .82rem;
+}
+/* chunky fully-rounded pill menu button in red */
+body.skin-diner53 .lh-menu {
+  background: var(--diner-red);
+  color: #fff8f0;
+  border: none; border-radius: 999px;
+  font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+  padding: .5rem 1.2rem;
+  box-shadow: 0 3px 0 0 color-mix(in oklab, var(--diner-red) 60%, #000);
+}
+
+/* hero: photo under a warm cream wash */
+body.skin-diner53 .lh-hero {
+  align-items: end;
+  background-image:
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--lh-surface-strong) calc(22% * var(--lh-tint,100)/100), transparent) 30%,
+      color-mix(in oklab, var(--lh-surface-strong) calc(70% * var(--lh-tint,100)/100), transparent) 100%),
+    var(--lh-hero-bg-image);
+}
+
+/* content: cream solid card, THICK rounded border, large retro radius */
+body.skin-diner53 {
+  --lh-card-base: var(--lh-surface-strong); --lh-card-opacity: 100%;
+  --lh-card-blur: none;
+  --lh-card-border: 4px solid var(--diner-teal);
+  --lh-card-shadow: 0 12px 0 0 color-mix(in oklab, var(--diner-red) 22%, transparent),
+              0 20px 50px rgba(58, 46, 42, .22);
+}
+body.skin-diner53 .lh-card {
+  border-radius: 28px;
+  width: min(620px, 100%);
+  padding: clamp(20px, min(4vw, 4vh), 44px);
+}
+/* uppercase teal menu-label eyebrow */
+body.skin-diner53 .lh-eyebrow {
+  font-family: 'Inter', system-ui, sans-serif;
+  text-transform: uppercase; font-weight: 800;
+  letter-spacing: .18em; font-size: .76rem;
+  color: var(--diner-teal);
+}
+body.skin-diner53 h1 {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 800; letter-spacing: -.02em;
+  font-size: clamp(1.7rem, min(5vw, 5.8vh), 3.5rem);
+  line-height: 1.04;
+  color: var(--lh-text);
+}
+body.skin-diner53 .lh-body {
+  font-size: clamp(.95rem, min(1.8vw, 2.2vh), 1.15rem);
+  max-width: 52ch; line-height: 1.5;
+}
+/* CTA: cherry-red filled, full pill, bold */
+body.skin-diner53 .lh-cta {
+  background: var(--diner-red);
+  color: #fff8f0;
+  border: none; border-radius: 999px;
+  font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+  padding: .7rem 1.6rem;
+  box-shadow: 0 4px 0 0 color-mix(in oklab, var(--diner-red) 58%, #000);
+}
+
+/* nav: cream footer echoing the double rule */
+body.skin-diner53 #lh-navbar {
+  background: var(--lh-surface-strong);
+  backdrop-filter: none;
+  border-top: 4px solid var(--diner-teal);
+}
+body.skin-diner53 #lh-navbar button {
+  border-radius: 999px;
+  border: 2px solid var(--diner-red);
+  color: var(--diner-red); font-weight: 800;
+}
+body.skin-diner53 #lh-navlabel { font-weight: 700; color: var(--diner-teal); }
+
+/* Skin-local theme variants — generated for layout-library exploration.
+   These do not modify the base htim-* themes; each selector is scoped to this skin. */
+body.skin-diner53.theme-diner53-cherry {
+  --lh-surface-strong: #fff4df;
+  --lh-text: #2a1c16;
+  --lh-muted: color-mix(in oklab, #2a1c16 72%, transparent);
+  --lh-card-base: #fffaf0;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #fffaf0 92%, transparent);
+  --lh-header: color-mix(in oklab, #fffaf0 94%, transparent);
+  --lh-border: color-mix(in oklab, #c1121f 55%, transparent);
+  --lh-accent: #c1121f;
+  --htim-cta: #c1121f;
+  --lh-logo-color: #c1121f;
+  --skin-theme-accent-2: #0f8b8d;
+  background: #fff4df;
+  color: #2a1c16;
+}
+body.skin-diner53.theme-diner53-cherry .lh-header,
+body.skin-diner53.theme-diner53-cherry #lh-navbar {
+  background: color-mix(in oklab, #fffaf0 96%, transparent);
+  color: #2a1c16;
+  border-color: color-mix(in oklab, #c1121f 70%, transparent);
+}
+body.skin-diner53.theme-diner53-cherry .lh-card,
+body.skin-diner53.theme-diner53-cherry .card,
+body.skin-diner53.theme-diner53-cherry .panel {
+  background: color-mix(in oklab, #fffaf0 94%, transparent);
+  color: #2a1c16;
+  border-color: color-mix(in oklab, #c1121f 70%, transparent);
+}
+body.skin-diner53.theme-diner53-cherry h1,
+body.skin-diner53.theme-diner53-cherry .display,
+body.skin-diner53.theme-diner53-cherry .lh-brand,
+body.skin-diner53.theme-diner53-cherry #lh-navlabel { color: #2a1c16; }
+body.skin-diner53.theme-diner53-cherry .lh-body,
+body.skin-diner53.theme-diner53-cherry .body,
+body.skin-diner53.theme-diner53-cherry .navtitle { color: color-mix(in oklab, #2a1c16 78%, transparent); }
+body.skin-diner53.theme-diner53-cherry .lh-eyebrow,
+body.skin-diner53.theme-diner53-cherry .eyebrow,
+body.skin-diner53.theme-diner53-cherry .lh-progress { color: #c1121f; }
+body.skin-diner53.theme-diner53-cherry .lh-cta,
+body.skin-diner53.theme-diner53-cherry .cta,
+body.skin-diner53.theme-diner53-cherry .pill,
+body.skin-diner53.theme-diner53-cherry .choice,
+body.skin-diner53.theme-diner53-cherry .option,
+body.skin-diner53.theme-diner53-cherry #lh-navbar button {
+  color: #2a1c16;
+  background: color-mix(in oklab, #c1121f 16%, transparent);
+  border-color: color-mix(in oklab, #c1121f 70%, transparent);
+}
+body.skin-diner53.theme-diner53-cherry .lh-cta,
+body.skin-diner53.theme-diner53-cherry .cta {
+  color: #fff4df;
+  background: #c1121f;
+}
+body.skin-diner53.theme-diner53-cherry .mark {
+  background: linear-gradient(135deg, #c1121f, #0f8b8d);
+  color: #fff4df;
+}
+
+body.skin-diner53.theme-diner53-midnight {
+  --lh-surface-strong: #111827;
+  --lh-text: #fff7e6;
+  --lh-muted: color-mix(in oklab, #fff7e6 72%, transparent);
+  --lh-card-base: #1f2937;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #1f2937 92%, transparent);
+  --lh-header: color-mix(in oklab, #1f2937 94%, transparent);
+  --lh-border: color-mix(in oklab, #ff4d5a 55%, transparent);
+  --lh-accent: #ff4d5a;
+  --htim-cta: #ff4d5a;
+  --lh-logo-color: #ff4d5a;
+  --skin-theme-accent-2: #4dd0cf;
+  background: #111827;
+  color: #fff7e6;
+}
+body.skin-diner53.theme-diner53-midnight .lh-header,
+body.skin-diner53.theme-diner53-midnight #lh-navbar {
+  background: color-mix(in oklab, #1f2937 96%, transparent);
+  color: #fff7e6;
+  border-color: color-mix(in oklab, #ff4d5a 70%, transparent);
+}
+body.skin-diner53.theme-diner53-midnight .lh-card,
+body.skin-diner53.theme-diner53-midnight .card,
+body.skin-diner53.theme-diner53-midnight .panel {
+  background: color-mix(in oklab, #1f2937 94%, transparent);
+  color: #fff7e6;
+  border-color: color-mix(in oklab, #ff4d5a 70%, transparent);
+}
+body.skin-diner53.theme-diner53-midnight h1,
+body.skin-diner53.theme-diner53-midnight .display,
+body.skin-diner53.theme-diner53-midnight .lh-brand,
+body.skin-diner53.theme-diner53-midnight #lh-navlabel { color: #fff7e6; }
+body.skin-diner53.theme-diner53-midnight .lh-body,
+body.skin-diner53.theme-diner53-midnight .body,
+body.skin-diner53.theme-diner53-midnight .navtitle { color: color-mix(in oklab, #fff7e6 78%, transparent); }
+body.skin-diner53.theme-diner53-midnight .lh-eyebrow,
+body.skin-diner53.theme-diner53-midnight .eyebrow,
+body.skin-diner53.theme-diner53-midnight .lh-progress { color: #ff4d5a; }
+body.skin-diner53.theme-diner53-midnight .lh-cta,
+body.skin-diner53.theme-diner53-midnight .cta,
+body.skin-diner53.theme-diner53-midnight .pill,
+body.skin-diner53.theme-diner53-midnight .choice,
+body.skin-diner53.theme-diner53-midnight .option,
+body.skin-diner53.theme-diner53-midnight #lh-navbar button {
+  color: #fff7e6;
+  background: color-mix(in oklab, #ff4d5a 16%, transparent);
+  border-color: color-mix(in oklab, #ff4d5a 70%, transparent);
+}
+body.skin-diner53.theme-diner53-midnight .lh-cta,
+body.skin-diner53.theme-diner53-midnight .cta {
+  color: #111827;
+  background: #ff4d5a;
+}
+body.skin-diner53.theme-diner53-midnight .mark {
+  background: linear-gradient(135deg, #ff4d5a, #4dd0cf);
+  color: #111827;
+}

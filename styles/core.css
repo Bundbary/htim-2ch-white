@@ -1,0 +1,516 @@
+/* LH-S01 — core design system (LEARNER-FACING, ships in every build).
+   Design tokens, base layout, themes, treatments, runtime chrome, course menu.
+   Intrinsic: clamp()/dvh/min() + color-mix() themes. Loaded BEFORE skins so skin
+   rules win cascade ties. The text legibility glow is the --lh-text-guard token. */
+
+    /* Renderer styles (shared with index.html). Intrinsic: clamp()/dvh/min(), color-mix themes. */
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body, #lh-app { width: 100%; min-height: 100%; margin: 0; }
+    body {
+      --htim-primary: #0B2545; --htim-cta: #F4A261; --htim-success: #2A9D8F;
+      --htim-paper: #FBF7EE;
+      --lh-surface-strong: #061525; --lh-text: #fff; --lh-muted: rgba(255,255,255,.84);
+      --lh-card: color-mix(in oklab, var(--htim-primary) 72%, transparent);
+      /* opaque source hue for the card — the per-page panel-opacity control tints THIS, so the
+         slider only changes alpha (not the color). Mirrors each theme's --lh-card base color. */
+      --lh-card-base: var(--htim-primary); --lh-card-opacity: 90%;
+      --lh-header: color-mix(in oklab, var(--htim-primary) 76%, transparent);
+      --lh-accent: var(--htim-cta); --lh-border: rgba(255,255,255,.16);
+      /* dual-tone legibility guard for text sitting directly on photography:
+         thin white halo + soft black drop (light text); inverted for the paper theme */
+      --lh-text-guard: 0 0 1px rgba(0,0,0,.5), 0 1px 2px rgba(0,0,0,.5), 0 0 7px rgba(0,0,0,.26);
+      /* universal dual-tone logo guard: BOTH a white glow and black drops, always —
+         so any logo color separates from any background (no per-theme inversion needed) */
+      background: var(--lh-surface-strong); color: var(--lh-text);
+    }
+    #lh-app { --lh-hero-bg-pos: 50% 42%; --lh-hero-bg-size: cover;
+      --lh-hero-bg-image: linear-gradient(135deg, var(--htim-primary), color-mix(in oklab, var(--htim-cta) 40%, var(--htim-primary)));
+      /* content padding that clears the fixed bars (live-measured chrome vars) PLUS a window-scaled
+         gap — used by every hero variant so nothing crowds or hides behind the top/bottom bars */
+      --lh-pad-top: calc(var(--lh-chrome-top, 0px) + clamp(16px, 3vh, 48px));
+      --lh-pad-bottom: calc(var(--lh-chrome-bottom, 0px) + clamp(16px, 3vh, 48px) + 50px);
+      --lh-pad-side: clamp(18px, 5vw, 92px);
+      /* Hero scrim strength (per-page settings.heroTint, 0–100; default 100 = full brand scrim).
+         Drives BOTH the still (.lh-hero) and the video (.lh-hero-video::after) so they always match.
+         0 = the photo/video shows at full vibrance (legibility then rides on the card's own panel). */
+      --lh-tint: 100;
+      --lh-hero-scrim: linear-gradient(90deg,
+        color-mix(in oklab, rgba(11,37,69,.92) calc(var(--lh-tint,100) * 1%), transparent),
+        color-mix(in oklab, rgba(11,37,69,.38) calc(var(--lh-tint,100) * 1%), transparent),
+        color-mix(in oklab, rgba(11,37,69,.72) calc(var(--lh-tint,100) * 1%), transparent));
+      /* The VIDEO scrim is INDEPENDENT (settings.heroVideoTint → --lh-vid-tint): a hero video usually
+         reads best vibrant (the card carries its own legibility), while the still beneath can keep a
+         scrim. Defaults to 100 so non-video pages are unaffected. */
+      --lh-vid-tint: 100;
+      --lh-hero-scrim-vid: linear-gradient(90deg,
+        color-mix(in oklab, rgba(11,37,69,.92) calc(var(--lh-vid-tint,100) * 1%), transparent),
+        color-mix(in oklab, rgba(11,37,69,.38) calc(var(--lh-vid-tint,100) * 1%), transparent),
+        color-mix(in oklab, rgba(11,37,69,.72) calc(var(--lh-vid-tint,100) * 1%), transparent)); }
+    .lh-page { min-height: 100dvh; background: var(--lh-surface-strong); }
+    .lh-header { position: fixed; inset: 0 var(--lh-dock, 0px) auto 0; z-index: 2; min-height: 56px; display: flex; align-items: center; gap: 18px;
+      padding: 12px clamp(16px, 3vw, 42px); background: var(--lh-header); backdrop-filter: blur(14px); }
+    .lh-brand { font-weight: 900; letter-spacing: .12em; margin-right: auto; } /* push the right-side chrome cluster right, even when progress is hidden */
+    /* HTIM logo: ONE white/alpha asset used as a CSS mask, colored per theme via --lh-logo-color
+       (any color = one CSS line, no extra files). Text fallback when feat-logo is off or mask unsupported. */
+    /* two layers: inner carries the mask + color; wrapper free for effects if ever needed.
+       NO guard/outline on the mark (brand-safe) — contrast comes from runtime/contrast.js picking
+       the best brand-approved logo color for the pixels actually behind it. */
+    .lh-logo { display: block; width: clamp(64px, 6.5vw, 92px); aspect-ratio: 193 / 89; }
+    .lh-logo::before { content: ""; display: block; width: 100%; height: 100%;
+      background-color: var(--lh-logo-color, var(--lh-text));
+      -webkit-mask: url("../assets/htim-logo-white.png") center / contain no-repeat;
+      mask: url("../assets/htim-logo-white.png") center / contain no-repeat; }
+    .lh-brand-text { display: none; font-size: 1.5rem; line-height: 1; } /* emoji logo-placeholder when no image logo */
+    body:not(.feat-logo) .lh-logo { display: none; }
+    body:not(.feat-logo) .lh-brand-text { display: inline; }
+    @supports not (mask: url("")) { .lh-logo { display: none; } .lh-brand-text { display: inline; } }
+    /* file:// (opened as a local file): the masked logo is CORS-blocked (fails to draw + logs an
+       error). Hide it and show the no-load emoji placeholder (.lh-brand-text); the renderer puts a
+       title on that explaining the real logo needs a web server. */
+    html.lh-file .lh-logo { display: none; } html.lh-file .lh-brand-text { display: inline; }
+    /* Logo read back through a granted folder handle (as a data: URI) — show the real masked logo
+       even under file://, and drop the placeholder. (The editor sets --lh-logo-mask + this class.) */
+    html.lh-logo-fromhandle .lh-logo::before { -webkit-mask: var(--lh-logo-mask) center / contain no-repeat; mask: var(--lh-logo-mask) center / contain no-repeat; }
+    html.lh-file.lh-logo-fromhandle .lh-logo { display: block; }
+    html.lh-file.lh-logo-fromhandle .lh-brand-text { display: none; }
+    /* Custom uploaded logo: a real <img> (shown as-is, full colour); supersedes the mask + placeholder
+       and works everywhere including file:// (an img/data-URI isn't CORS-restricted like a mask). */
+    .lh-logo-img { display: block; height: clamp(30px, 4.5vh, 46px); width: auto; max-width: min(220px, 42vw); object-fit: contain; }
+    html.lh-logo-custom .lh-logo, html.lh-logo-custom .lh-brand-text { display: none; }
+    .lh-chapter { display: none; } /* chrome slot — skins opt in (Fieldbook shows it) */
+    .lh-progress { opacity: .78; }  /* right-alignment now comes from .lh-brand margin-right:auto */
+    .lh-menu, .lh-cta, .lh-narrate, .lh-qvideo-btn { border: 1px solid color-mix(in oklab, var(--lh-text) 32%, transparent); border-radius: 999px;
+      /* transparency trick: doubled panel surface so secondary buttons track the panel-opacity slider (the
+         primary .lh-cta overrides this back to solid accent below, for contrast with its dark label) */
+      background: linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))), linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))); color: inherit; padding: .7rem 1rem; cursor: pointer; }
+    .lh-narrate { display: inline-flex; align-items: center; gap: 6px; padding: .5rem .85rem; font: inherit; font-size: .82rem; }
+    .lh-narrate[data-state="playing"] { border-color: var(--lh-accent); background: color-mix(in oklab, var(--lh-accent) 16%, transparent); }
+    @media (max-width: 560px) { .lh-narrate span { display: none; } }   /* icon-only when tight */
+    /* Audio-enable gate: a semi-transparent overlay that FORCES a click before the experience starts
+       (browsers block first-page autoplay; this click is the gesture that unlocks narration for good). */
+    .lh-audio-enable-ov { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; cursor: pointer;
+      background: rgba(3,16,31,.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: lh-reveal-in .2s ease; }
+    .lh-audio-enable { padding: .85rem 1.5rem; border-radius: 999px; cursor: pointer; font: inherit; font-size: 1.05rem; font-weight: 700; color: var(--lh-text);
+      border: 1px solid var(--lh-accent); background: color-mix(in oklab, var(--lh-accent) 30%, var(--lh-surface-strong));
+      box-shadow: 0 14px 40px rgba(0,0,0,.5); }
+    .lh-audio-enable:hover { background: color-mix(in oklab, var(--lh-accent) 44%, var(--lh-surface-strong)); transform: translateY(-1px); }
+    .lh-set-narr { margin-top: 14px; }
+    .lh-set-narr h4 { margin: 0 0 6px; font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; opacity: .7; }
+    .lh-set-narr audio { width: 100%; height: 36px; }
+    /* Chrome-safe area: header + navbar are fixed overlays whose actual heights the runtime
+       measures into --lh-chrome-top/bottom. The hero reserves AT LEAST that much (max with the
+       aesthetic padding) so content never hides behind the bars — and bottom-anchored content
+       slides up into the space above instead of clipping. Content that fits never scrolls;
+       content genuinely taller than the safe area scrolls and still clears the bars. */
+    .lh-hero { min-height: 100dvh; display: grid; align-items: center;
+      padding: var(--lh-pad-top) var(--lh-pad-side) var(--lh-pad-bottom);
+      background-image: var(--lh-hero-scrim), var(--lh-hero-bg-image);
+      background-size: auto, var(--lh-hero-bg-size); background-position: center, var(--lh-hero-bg-pos); background-repeat: no-repeat; }
+    /* The text box is token-owned: core PAINTS it from these four tokens, skins only SET them,
+       and the Text-box axis (None/split) ZEROES them. Keeps box-presence in one place, no !important.
+       --lh-card-border-b is the one per-side hook (Polaroid's chin); it defaults to the full border. */
+    .lh-card { width: min(680px, 100%); padding: clamp(18px, min(4vw, 4vh), 56px); border-radius: clamp(18px, 3.5vw, 44px);
+      /* Surface layering: --lh-panel-* (per-page/course slider override) wins; then --lh-card-surface
+         (treatments set it transparent for "None"/split); else the skin's own base hue at its own
+         opacity. Each skin sets --lh-card-base (its IDENTITY color) + --lh-card-opacity, so the
+         opacity is systematic but the colour stays the skin's (navy, black, white, blue…). */
+      background: var(--lh-panel-surface, var(--lh-card-surface, color-mix(in oklab, var(--lh-card-base, var(--htim-primary)) var(--lh-card-opacity, 90%), transparent)));
+      border: var(--lh-card-border, 1px solid var(--lh-border));
+      border-top: var(--lh-card-border-t, var(--lh-card-border, 1px solid var(--lh-border)));
+      border-bottom: var(--lh-card-border-b, var(--lh-card-border, 1px solid var(--lh-border)));
+      box-shadow: var(--lh-card-shadow, 0 30px 90px rgba(0,0,0,.38));
+      -webkit-backdrop-filter: var(--lh-panel-blur, var(--lh-card-blur, none)); backdrop-filter: var(--lh-panel-blur, var(--lh-card-blur, none)); }
+    /* Eyebrow is NOT amber — amber is CTA-only (brand). Use muted cream. */
+    .lh-eyebrow { color: color-mix(in oklab, var(--lh-text) 74%, transparent); text-transform: uppercase; letter-spacing: .18em; font-size: clamp(.72rem, min(1.4vw, 1.8vh), .9rem); font-weight: 700; }
+    h1 { margin: .2em 0; font-family: "Source Serif 4", Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(1.8rem, min(6.4vw, 7vh), 5rem); line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; }
+    .lh-body { font-size: clamp(.95rem, min(2.2vw, 2.5vh), 1.35rem); line-height: 1.45; color: var(--lh-muted); }
+    /* multi-paragraph (rich) body: a div wrapping <p>/<strong>/<em> — space the paragraphs */
+    .lh-body p { margin: 0 0 .7em; }
+    .lh-body p:last-child { margin-bottom: 0; }
+    .lh-cta, .lh-qvideo-btn { margin-top: 1.1rem; background: var(--htim-cta); border-color: var(--htim-cta); color: #0B2545; font-weight: 900; }
+    .lh-cta:disabled { opacity: .45; cursor: not-allowed; }
+    body.theme-htim-dark { --lh-surface-strong: #03101f; --lh-card: color-mix(in oklab, #03101f 84%, transparent); --lh-card-base: #03101f; --lh-header: color-mix(in oklab, #03101f 84%, transparent); }
+    body.theme-htim-paper { color-scheme: light; --lh-surface-strong: var(--htim-paper); --lh-text: #0B2545; --lh-card-base: var(--htim-paper);
+      --lh-muted: color-mix(in oklab, #0B2545 76%, transparent); --lh-card: color-mix(in oklab, var(--htim-paper) 86%, white);
+      --lh-header: color-mix(in oklab, var(--htim-paper) 88%, transparent); --lh-border: rgba(11,37,69,.16);
+      --lh-logo-color: var(--htim-primary);
+      --lh-text-guard: 0 0 1px rgba(11,37,69,.35), 0 1px 2px rgba(255,255,255,.55), 0 0 7px rgba(255,255,255,.28); }
+    /* Practice / decision interaction (content.choices). Token-driven so every skin inherits it. */
+    /* choices use the width too: side-by-side when there's room, stack when narrow (auto-fit) */
+    .lh-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 10px; margin-top: clamp(.8rem, 2vh, 1.3rem); }
+    .lh-choice { text-align: left; display: grid; gap: 3px; padding: .75rem 1rem; border-radius: 12px;
+      border: 1px solid var(--lh-border);
+      /* fill = the SAME panel surface the opacity slider drives, stacked twice (two gradient layers —
+         flat colors can't stack in `background`). So the little boxes track the panel-opacity control and
+         read ~double it: e.g. 52% over 52% ≈ 77%. */
+      background: linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))), linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong)));
+      color: inherit; font: inherit; cursor: pointer; transition: border-color .15s, background .15s, transform .1s; }
+    .lh-choice:hover:not([aria-disabled="true"]) { border-color: color-mix(in oklab, var(--lh-text) 48%, transparent); transform: translateY(-1px); }
+    .lh-choice[aria-disabled="true"] { cursor: default; }
+    .lh-choice-text { font-weight: 600; font-size: clamp(.9rem, min(1.7vw, 2vh), 1.05rem); }
+    .lh-choice-cue { opacity: .6; font-size: .82em; font-style: italic; }
+    /* answered states: SAME doubled panel surface as the other boxes (so opacity matches), with the
+       success/error hue washed OVER it for the signal — the colored border + ✓/✗ mark carry the rest. */
+    .lh-choice.correct { border-color: var(--htim-success);
+      background: linear-gradient(color-mix(in oklab, var(--htim-success) 26%, transparent), color-mix(in oklab, var(--htim-success) 26%, transparent)), linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))), linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))); }
+    .lh-choice.wrong { border-color: #E76F51;
+      background: linear-gradient(color-mix(in oklab, #E76F51 26%, transparent), color-mix(in oklab, #E76F51 26%, transparent)), linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))), linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))); }
+    .lh-choice.sel { box-shadow: 0 0 0 2px color-mix(in oklab, var(--lh-text) 34%, transparent); }
+    /* non-color marker so correct/your-choice doesn't rely on color alone (WCAG 1.4.1) */
+    .lh-choice-mark { display: none; font-size: .72em; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-top: 5px; }
+    .lh-choice.correct .lh-choice-mark, .lh-choice.wrong .lh-choice-mark { display: inline-flex; align-items: center; gap: 5px; }
+    .lh-choice.correct .lh-choice-mark { color: var(--htim-success); }
+    .lh-choice.correct .lh-choice-mark::before { content: "✓"; font-size: 1.1em; }
+    .lh-choice.wrong .lh-choice-mark { color: #E76F51; }
+    .lh-choice.wrong .lh-choice-mark::before { content: "✗"; font-size: 1.1em; }
+    .lh-feedback { margin-top: .85rem; padding: .7rem .9rem; border-radius: 10px; font-size: .9em;
+      border: 1px solid var(--lh-border);
+      /* same doubled panel surface as the boxes so it matches their opacity */
+      background: linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))), linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))); }
+    .lh-feedback:empty { padding: 0; margin: 0; border: 0; }  /* present for aria-live, but invisible until populated */
+    /* Open-ended reflection/commitment input (content.journal) — gated: CTA stays hidden until filled. */
+    .lh-journal { margin-top: .85rem; }
+    .lh-journal-input { width: 100%; box-sizing: border-box; min-height: 4.2rem; resize: vertical;
+      padding: .65rem .8rem; border-radius: 10px; font: inherit; color: var(--lh-text);
+      border: 1px solid var(--lh-border);
+      background: linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))), linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))); }
+    .lh-journal-input:focus-visible { outline: 2px solid var(--htim-primary); outline-offset: 1px; }
+    .lh-journal-hint { margin: .35rem 0 0; font-size: .82em; opacity: .7; }
+    .lh-journal-hint:empty { display: none; }
+    .lh-feedback.ok { border-color: var(--htim-success);
+      background: linear-gradient(color-mix(in oklab, var(--htim-success) 26%, transparent), color-mix(in oklab, var(--htim-success) 26%, transparent)), linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))), linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))); }
+    .lh-feedback.no { border-color: #E76F51;
+      background: linear-gradient(color-mix(in oklab, #E76F51 26%, transparent), color-mix(in oklab, #E76F51 26%, transparent)), linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))), linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))); }
+    /* "try, then reveal" interaction (content.reveal) — model-answer beat behind a click */
+    .lh-reveal { margin-top: clamp(.8rem, 2vh, 1.3rem); display: grid; gap: .7rem; }
+    .lh-reveal-hint { margin: 0; font-size: .88em; font-style: italic; opacity: .72; }
+    .lh-reveal-btn { justify-self: start; padding: .6rem 1.1rem; border-radius: 10px; cursor: pointer;
+      font: inherit; font-weight: 600; color: inherit; border: 1px solid var(--lh-accent);
+      background: linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))), linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))); transition: background .15s, border-color .15s; }
+    .lh-reveal-btn::before { content: "↓ "; opacity: .7; }
+    .lh-reveal-btn:hover { background: color-mix(in oklab, var(--lh-accent) 24%, transparent); }
+    .lh-reveal-btn.done { opacity: .55; cursor: default; border-style: dashed; }
+    .lh-reveal-btn.done::before { content: "✓ "; }
+    .lh-reveal-panel { padding: .8rem 1rem; border-radius: 10px; font-size: .92em;
+      border: 1px solid var(--lh-border); border-left: 3px solid var(--lh-accent);
+      background: linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))), linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))); animation: lh-reveal-in .2s ease; }
+    .lh-reveal-panel[hidden] { display: none; }
+    .lh-cta-hidden { display: none; }   /* advance button hidden until a reveal/interaction completes */
+    /* hero VIDEO layer: covers the still, plays once, then fades out to reveal the still beneath.
+       Mirrors the still's focal (object-position) + zoom (scale); its own scrim matches the hero's. */
+    #lh-app.lh-hasvideo .lh-hero { position: relative; }
+    #lh-app.lh-hasvideo .lh-card { position: relative; z-index: 1; }   /* card stays above the video */
+    .lh-hero-video { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+      opacity: 1; transition: opacity 1s ease; }
+    .lh-hero-video.lh-fade { opacity: 0; }
+    .lh-hero-video video { width: 100%; height: 100%; object-fit: cover;
+      object-position: var(--lh-hero-bg-pos, center);
+      transform: scale(var(--lh-hero-vid-zoom, 1)); transform-origin: var(--lh-hero-bg-pos, center); }
+    .lh-hero-video::after { content: ""; position: absolute; inset: 0;
+      background: var(--lh-hero-scrim-vid); }
+    /* Question → video reveal layout. The video owns the same hero footprint on phone and desktop;
+       portrait/landscape sources are selected by <source media>. The copy fades away only after an
+       intentional click, then the native video controls take over. */
+    .lh-question-video { width: min(1180px, 100%); justify-self: center; align-self: stretch; display: grid; align-items: center; }
+    .lh-qvideo-stage { position: relative; min-height: min(72dvh, 720px); border-radius: clamp(18px, 3.5vw, 44px); overflow: hidden;
+      border: 1px solid var(--lh-border); box-shadow: 0 30px 90px rgba(0,0,0,.38); background: rgba(0,0,0,.28); }
+    .lh-qvideo-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--lh-hero-bg-pos, center);
+      opacity: .18; filter: saturate(.9) brightness(.72); transition: opacity .55s ease, filter .55s ease; }
+    .lh-qvideo-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--lh-hero-scrim-vid); transition: opacity .55s ease; }
+    .lh-qvideo-card { position: absolute; z-index: 1; left: clamp(16px, 5vw, 72px); right: auto; bottom: clamp(16px, 6vh, 72px); max-width: min(680px, calc(100% - 32px));
+      transition: opacity .42s ease, transform .42s ease, visibility .42s ease; }
+    .lh-question-video.is-revealed .lh-qvideo-media { opacity: 1; filter: none; }
+    .lh-question-video.is-revealed .lh-qvideo-stage::after { opacity: 0; }
+    .lh-question-video.is-revealed .lh-qvideo-card { opacity: 0; transform: translateY(10px); visibility: hidden; pointer-events: none; }
+    @media (orientation: portrait) {
+      .lh-question-video { align-items: stretch; }
+      .lh-qvideo-stage { min-height: min(76dvh, 760px); }
+      .lh-qvideo-card { left: 14px; right: 14px; bottom: 14px; max-width: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lh-qvideo-media, .lh-qvideo-stage::after, .lh-qvideo-card { transition-duration: .01ms; }
+    }
+    /* split layout: text card + image PANEL (content.figure) side-by-side on desktop; on mobile the
+       grid collapses to one column and the image stacks ABOVE the text so it never covers the words */
+    /* Opposite-corner model: card + image share the hero's single cell; placement self-aligns the card
+       and the image self-aligns to the OPPOSITE corner (set inline by renderFigure). Whole image by
+       default; .fill crops to a bigger box. The hero's gradient placeholder fills the negative space. */
+    /* Cluster-to-center: the text card + image sit SIDE BY SIDE as a centered pair (symmetric outer
+       margins) instead of being flung to opposite outer corners. placement.h picks the text's side;
+       placement.v sets the shared vertical level (both align the same way → a level pair). */
+    #lh-app.lh-split .lh-hero { padding: var(--lh-pad-top) var(--lh-pad-side) var(--lh-pad-bottom);
+      display: flex; justify-content: center; align-items: center; gap: clamp(24px, 4vw, 72px); }
+    #lh-app.lh-split .lh-card { order: 1; flex: 0 1 auto; min-width: 0; }      /* text on the left by default */
+    #lh-app.lh-split .lh-figure-panel { order: 2; flex: 0 1 auto; min-width: 0; }
+    #lh-app.lh-split.lh-textright .lh-card { order: 2; }                       /* placement h=right → text on the right */
+    #lh-app.lh-split.lh-textright .lh-figure-panel { order: 1; }
+    .lh-figure-panel { margin: 0; max-width: min(52vw, 680px); position: relative; }
+    .lh-figure-panel img { display: block; width: 100%; height: auto; max-height: 66vh; object-fit: contain;
+      border-radius: clamp(14px, 2vw, 24px); border: 1px solid var(--lh-border); box-shadow: 0 24px 70px rgba(0,0,0,.34); }
+    /* Scrim over the content image, driven by the same per-page scrim slider (settings.heroTint →
+       --lh-figure-tint). Defaults to 0 = fully vibrant image; dial up toward 100 for full brand scrim. */
+    .lh-figure-panel::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      border-radius: clamp(14px, 2vw, 24px);
+      background: color-mix(in oklab, rgba(11,37,69,.82) calc(var(--lh-figure-tint, 0) * 1%), transparent); }
+    .lh-figure-panel.fill { max-width: min(56vw, 760px); }
+    .lh-figure-panel.fill img { height: 62vh; object-fit: cover; }       /* fill = crop to a larger box */
+    @media (max-width: 760px) {
+      #lh-app.lh-split .lh-hero { flex-direction: column; align-items: stretch;
+        padding: var(--lh-pad-top) 14px var(--lh-pad-bottom); gap: clamp(16px, 3vh, 26px); }
+      #lh-app.lh-split .lh-card, #lh-app.lh-split .lh-figure-panel {
+        align-self: auto !important; max-width: 100% !important; width: 100% !important; }
+      .lh-figure-panel[data-mv="bottom"], .lh-figure-panel[data-mv="center"] { order: -1; }  /* image on top when text sits low/centered */
+      .lh-figure-panel[data-mv="top"] { order: 1; }                                          /* image below when text is up top */
+      .lh-figure-panel img { height: auto; max-height: 46vh; }
+      .lh-figure-panel.fill img { height: auto; }
+    }
+    .lh-reveal-panel p { margin: 0 0 .4rem; } .lh-reveal-panel p:last-child { margin-bottom: 0; }
+    .lh-reveal-head { font-weight: 700; font-size: .78em; letter-spacing: .04em; text-transform: uppercase; opacity: .65; }
+    @keyframes lh-reveal-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+    /* Sectioned pages (content.sections) — intro in the hero, then stacked sections that scroll
+       on the theme surface. Token-driven → inherits every skin. Last section clears the navbar. */
+    .lh-sections { background: var(--lh-panel-surface, var(--lh-surface-strong)); color: var(--lh-text);
+      -webkit-backdrop-filter: var(--lh-panel-blur, none); backdrop-filter: var(--lh-panel-blur, none);
+      padding: clamp(36px, 7vh, 80px) clamp(18px, 5vw, 80px) max(clamp(44px, 8vh, 92px), calc(var(--lh-chrome-bottom, 0px) + 50px)); }
+    /* responsive grid: sections flow into as many columns as fit (multi-column on desktop),
+       and stack to one column when narrow — auto-fit, no breakpoints to hand-tune. */
+    .lh-sections-grid { max-width: 1120px; margin-inline: auto; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: clamp(22px, 3.5vh, 40px) clamp(28px, 3vw, 52px); align-items: start; }
+    .lh-section { display: grid; gap: 8px; align-content: start; }
+    /* Section boxes read as distinct cards a notch MORE opaque than the main text panel: the SAME panel
+       surface stacked twice (so it tracks the panel-opacity control), giving a darker fill where it
+       layers over the panel. Excludes reveal cards (own style) and the CTA wrapper (bare button). */
+    .lh-section:not(.lh-reveal-card):not(.lh-section--cta) {
+      background: linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))), linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong)));
+      -webkit-backdrop-filter: var(--lh-panel-blur, none); backdrop-filter: var(--lh-panel-blur, none);
+      border-radius: 14px; padding: clamp(12px, 1.7vh, 18px) clamp(14px, 1.4vw, 18px); }
+    .lh-section h2 { margin: 0; font-family: "Source Serif 4", Georgia, "Times New Roman", serif; font-weight: 700;
+      font-size: clamp(1.25rem, min(3vw, 3.4vh), 1.9rem); line-height: 1.14; letter-spacing: -.01em; }
+    .lh-section p { margin: 0; color: var(--lh-muted); line-height: 1.55; font-size: clamp(.95rem, min(1.8vw, 2.1vh), 1.12rem); }
+    .lh-section-img { width: 100%; border-radius: 14px; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--lh-border); }
+    .lh-section--cta { grid-column: 1 / -1; justify-items: start; margin-top: 8px; }
+    /* "List" layout (settings.sectionsList): a lead-in line + a tight bulleted list of the section bodies. */
+    .lh-sections--list { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .lh-sections-lead { max-width: 760px; margin: 0 auto .8em; color: var(--lh-muted);
+      font-size: clamp(.98rem, min(2vw, 2.3vh), 1.22rem); line-height: 1.45; }
+    .lh-sections-list { max-width: 760px; margin: 0 auto; padding-left: 1.3em; list-style: disc;
+      display: grid; gap: .5em; color: var(--lh-text); }
+    .lh-sections-list li { line-height: 1.5; font-size: clamp(.95rem, min(1.9vw, 2.2vh), 1.15rem); }
+    .lh-sections-list li::marker { color: var(--lh-accent); }
+    .lh-sections-list li p { margin: 0; display: inline; }
+    /* "Reveal cards" layout style (settings.sectionsReveal): click each card to open it; Continue
+       stays gated until all are open. */
+    .lh-reveal-card { display: block; width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit;
+      border: 1px solid var(--lh-border); border-radius: 14px; padding: 14px 16px;
+      background: color-mix(in oklab, var(--lh-text) 6%, transparent); transition: background .15s, border-color .15s, transform .1s; }
+    .lh-reveal-card:hover { border-color: color-mix(in oklab, var(--lh-text) 42%, transparent); background: color-mix(in oklab, var(--lh-text) 11%, transparent); }
+    .lh-reveal-card:active { transform: scale(.99); }
+    .lh-reveal-card.open { cursor: default; background: color-mix(in oklab, var(--htim-cta) 9%, transparent); border-color: color-mix(in oklab, var(--htim-cta) 38%, transparent); }
+    .lh-reveal-card-face { display: flex; align-items: center; gap: 10px; }
+    .lh-reveal-card-num { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; flex: none; border-radius: 50%;
+      background: color-mix(in oklab, var(--htim-cta) 22%, transparent); color: var(--lh-text); font-weight: 700; font-size: .92em; }
+    .lh-reveal-card.open .lh-reveal-card-num { background: var(--htim-cta); color: var(--htim-primary); }
+    .lh-reveal-card-cue { opacity: .68; font-size: .85em; }
+    .lh-reveal-card-body { display: none; margin-top: 9px; color: var(--lh-muted); line-height: 1.55; font-size: clamp(.95rem, min(1.8vw, 2.1vh), 1.12rem); }
+    .lh-reveal-card.open .lh-reveal-card-body { display: block; animation: lh-reveal-in .18s ease; }
+    /* split layout: text card + the stats/button stack in a left COLUMN beside the image. The stats+button
+       sit in their OWN panel (a subtler one) BELOW the blue text card. */
+    #lh-app.lh-split .lh-split-col { order: 1; min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: clamp(8px, 1.4vh, 16px); }
+    #lh-app.lh-split.lh-textright .lh-split-col { order: 2; }
+    #lh-app.lh-split .lh-split-col > .lh-card { order: 0; width: 100%; }   /* card on top, full column width */
+    /* stats/button: NO panel box — bare on the page, aligned under the card's text (matching its inset). */
+    .lh-sections-grid--bare { max-width: none; margin: 0; padding: 0 clamp(18px, min(4vw, 4vh), 56px); }
+    /* sectioned pages: compact intro (not forced full-height) so intro + grid compose on one screen
+       when there's room; only scrolls when the content genuinely needs it. */
+    #lh-app.lh-sectioned .lh-hero { min-height: auto; padding-bottom: clamp(28px, 5vh, 56px); }
+    /* SPLIT + sectioned: the sections AND the Continue button live INSIDE the hero (the split column),
+       not in a separate band below — so this hero must keep the full navbar clearance, or the CTA hides
+       behind the fixed bottom bar. (Non-split sectioned pages keep the compact padding above; their band
+       carries its own clearance.) */
+    #lh-app.lh-sectioned.lh-split .lh-hero { padding-bottom: var(--lh-pad-bottom); }
+    /* FULL-BLEED mode: the page image becomes a FIXED backdrop (a ::before that survives the
+       per-page innerHTML rebuild, since pseudo-elements aren't DOM children) and the panels float
+       translucent over it. Stays put while content scrolls (a reliable position:fixed layer — NOT
+       background-attachment:fixed, which janks on mobile). Reveal depends on the panel opacity. */
+    #lh-app.lh-fullbleed::before { content: ""; position: fixed; inset: 0; z-index: 0;
+      /* The skin's surface-tinted scrim travels with the swap (over the photo, under the panels),
+         so full-bleed keeps the brand tint — navy on beacon, black on noir, blue on blueprint, etc.
+         (the scrim colour is --lh-surface-strong, which every skin sets). Change the tint = change skin. */
+      background-image:
+        linear-gradient(90deg,
+          color-mix(in oklab, var(--lh-surface-strong) calc(82% * var(--lh-tint,100) / 100), transparent),
+          color-mix(in oklab, var(--lh-surface-strong) calc(22% * var(--lh-tint,100) / 100), transparent) 58%,
+          color-mix(in oklab, var(--lh-surface-strong) calc(48% * var(--lh-tint,100) / 100), transparent)),
+        var(--lh-hero-bg-image);
+      background-size: auto, var(--lh-hero-bg-size, cover);
+      background-position: center, var(--lh-hero-bg-pos, center);
+      background-repeat: no-repeat, no-repeat; }
+    #lh-app.lh-fullbleed .lh-page { position: relative; z-index: 1; background: transparent; }
+    #lh-app.lh-fullbleed .lh-hero { background-image: none; }          /* no double-paint — backdrop shows */
+    #lh-app.lh-fullbleed .lh-sections { background: var(--lh-panel-surface, transparent); }  /* image bleeds through */
+    /* "more below" cue — bobs above the navbar while there's unscrolled content; click to scroll */
+    #lh-scrollcue { position: fixed; left: 50%; bottom: calc(var(--lh-chrome-bottom, 0px) + 14px); transform: translateX(-50%);
+      z-index: 6; width: 42px; height: 42px; border-radius: 999px; display: grid; place-items: center; cursor: pointer;
+      color: var(--lh-text); background: color-mix(in oklab, var(--lh-surface-strong) 72%, transparent);
+      border: 1px solid var(--lh-border); backdrop-filter: blur(8px); box-shadow: 0 6px 20px rgba(0,0,0,.28);
+      animation: lh-bob 1.6s ease-in-out infinite; }
+    #lh-scrollcue[hidden] { display: none; }
+    #lh-scrollcue::before { content: "↓"; font-size: 1.2rem; line-height: 1; }
+    #lh-scrollcue:hover { background: color-mix(in oklab, var(--lh-surface-strong) 88%, transparent); }
+    @keyframes lh-bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 5px); } }
+    @media (prefers-reduced-motion: reduce) { #lh-scrollcue { animation: none; } }
+    /* gated advance buttons get a subtle dashed hint (they're also disabled until the end is reached) */
+    .lh-cta--gated, .lh-next--gated { border-style: dashed !important; }
+
+    /* --- Accessibility (global, applies under every skin) --- */
+    .lh-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    body { --lh-focus: #5bb8ff; }
+    body.theme-htim-paper { --lh-focus: #0b57d0; }
+    .lh-cta:focus-visible, .lh-menu:focus-visible, .lh-choice:focus-visible, #lh-navbar button:focus-visible,
+    .lh-menu-card button:focus-visible, #lh-menu-close:focus-visible, #lh-app h1:focus-visible, a:focus-visible {
+      outline: 3px solid var(--lh-focus); outline-offset: 2px; border-radius: 6px; }
+    #lh-app h1:focus { outline: none; }  /* programmatic focus target — no ring unless keyboard (:focus-visible) */
+
+    /* Skip-to-content link (WCAG 2.4.1) — first tab stop, hidden until focused, jumps to the heading.
+       Does NOT trap focus (anti-pattern) — just lets keyboard users bypass the header chrome. */
+    .lh-skip { position: fixed; top: 8px; left: 8px; z-index: 50; transform: translateY(-160%); transition: transform .15s ease;
+      background: var(--lh-text); color: var(--lh-surface-strong); padding: 10px 16px; border-radius: 8px;
+      font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+    .lh-skip:focus { transform: translateY(0); outline: 3px solid var(--lh-focus); outline-offset: 2px; }
+
+    /* Page transition: theme-colored overlay crossfade (0.35s each way). The new page renders
+       behind the opaque overlay; a spinner shows only if the hero image lags. Reduced-motion = cut. */
+    #lh-transition { position: fixed; inset: 0; z-index: 40; background: var(--lh-surface-strong);
+      opacity: 0; pointer-events: none; transition: opacity var(--lh-xfade, 175ms) ease; display: grid; place-items: center; }
+    #lh-transition.on { opacity: 1; pointer-events: auto; }
+    #lh-transition .lh-spinner { width: 38px; height: 38px; border-radius: 50%; opacity: 0; transition: opacity .2s ease;
+      border: 3px solid color-mix(in oklab, var(--lh-text) 22%, transparent); border-top-color: var(--lh-accent);
+      animation: lh-spin .8s linear infinite; }
+    #lh-transition.loading .lh-spinner { opacity: 1; }
+    @keyframes lh-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      #lh-transition { transition: none; } #lh-transition .lh-spinner { animation: none; }
+    }
+
+    /* User "reduce motion" preference (a learner setting, separate from the OS pref): kills all
+       motion — page crossfade, spinner, scroll-cue bob, the main-text fade — wherever it's applied. */
+    body.lh-reduce #lh-transition { transition: none !important; }
+    body.lh-reduce #lh-transition .lh-spinner, body.lh-reduce #lh-scrollcue { animation: none !important; }
+
+    /* Learner settings: a small gear (injected into the header) + a popover. */
+    #lh-settings { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 999px;
+      border: 1px solid color-mix(in oklab, var(--lh-text) 30%, transparent); background: color-mix(in oklab, var(--lh-text) 8%, transparent);
+      color: inherit; cursor: pointer; font-size: 1rem; }
+    #lh-settings:hover { background: color-mix(in oklab, var(--lh-text) 16%, transparent); }
+    #lh-settings-panel { position: fixed; top: calc(var(--lh-chrome-top, 60px) + 8px); right: 12px; z-index: 11;
+      width: min(280px, 92vw); padding: 14px 16px; border-radius: 14px; color: var(--lh-text);
+      background: color-mix(in oklab, var(--lh-surface-strong) 94%, transparent); border: 1px solid var(--lh-border);
+      box-shadow: 0 18px 50px rgba(0,0,0,.4); backdrop-filter: blur(10px); font-size: .9rem; }
+    #lh-settings-panel[hidden] { display: none; }
+    #lh-settings-panel h3 { margin: 0 0 10px; font-size: .82rem; text-transform: uppercase; letter-spacing: .1em; opacity: .7; }
+    #lh-settings-panel label { display: flex; align-items: center; gap: 10px; cursor: pointer; line-height: 1.35; }
+    #lh-settings-panel .hint { display: block; opacity: .6; font-size: .78rem; margin-top: 6px; }
+    .lh-set-btn { display: block; width: 100%; text-align: left; margin-top: 12px; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--lh-border); background: color-mix(in oklab, var(--lh-text) 8%, transparent); color: inherit;
+      cursor: pointer; font: inherit; }
+    .lh-set-btn:hover { background: color-mix(in oklab, var(--lh-text) 16%, transparent); }
+    body.layout-lowerleft .lh-hero { align-items: end; }
+    body.layout-card .lh-card { margin-inline: auto; text-align: center; }
+    body.layout-minimal .lh-card { width: min(480px, 100%); }
+    body:not(.feat-header) .lh-header { display: none; }
+    body:not(.feat-progress) .lh-progress { display: none; }
+    body:not(.feat-menu) .lh-menu { display: none; }
+    /* Review surfaces (embed) KEEP the footer navbar — Ferdinand 2026-06-29: do not strip header/footer
+       during review. (navbar free-navigates via isReachable() in embed.) */
+
+    /* Runtime chrome (yoga2) — intrinsic, container-friendly */
+    #lh-navbar { position: fixed; inset: auto var(--lh-dock, 0px) 0 0; z-index: 3; display: flex; align-items: center; gap: clamp(8px, 2vw, 18px);
+      justify-content: space-between; padding: clamp(8px, 1.4vh, 14px) clamp(14px, 4vw, 42px);
+      background: color-mix(in oklab, var(--lh-surface-strong) 86%, transparent); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--lh-border); }
+    #lh-navbar button { border: 1px solid color-mix(in oklab, var(--lh-text) 30%, transparent); border-radius: 999px;
+      background: linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))), linear-gradient(var(--lh-panel-surface, var(--lh-surface-strong)), var(--lh-panel-surface, var(--lh-surface-strong))); color: inherit; padding: .55rem clamp(.9rem, 2.5vw, 1.4rem); font-weight: 700; cursor: pointer; }
+    #lh-navbar button:disabled { opacity: .4; cursor: not-allowed; }
+    #lh-navlabel { opacity: .8; font-size: clamp(.8rem, 1.6vw, 1rem); text-align: center; }
+    /* Click-to-fullscreen image lightbox (engine-wide). Click anywhere or press Esc to close. */
+    #lh-lightbox { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+      background: rgba(2,8,16,.93); cursor: zoom-out; padding: 2vmin; animation: lh-reveal-in .15s ease; }
+    #lh-lightbox img { max-width: 96vw; max-height: 96vh; object-fit: contain; border-radius: 4px; box-shadow: 0 10px 50px rgba(0,0,0,.6); }
+    #lh-menu-overlay { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center;
+      background: rgba(3,16,31,.66); backdrop-filter: blur(6px); padding: 5vw; }
+    .lh-menu-card { width: min(680px, 100%); background: var(--lh-card); border: 1px solid var(--lh-border);
+      border-radius: clamp(16px, 3vw, 28px); padding: clamp(18px, 4vw, 32px);
+      max-height: 88dvh; overflow-y: auto; } /* long menus scroll inside the card — Close stays reachable */
+    .lh-menu-card h2 { margin: 0 0 .25em; }
+    .lh-menu-help { margin: 0 0 1rem; color: var(--lh-muted); font-size: .9rem; }
+    .lh-menu-card ol { padding-left: 0; list-style: none; display: grid; gap: 8px; margin: .7rem 0 1em; }
+    .lh-menu-card li button { width: 100%; text-align: left; padding: .7rem 1rem; border-radius: 12px;
+      border: 1px solid var(--lh-border); background: color-mix(in oklab, var(--lh-text) 6%, transparent); color: inherit; cursor: pointer; }
+    .lh-menu-card li button:disabled { opacity: .5; cursor: not-allowed; }
+    #lh-menu-close { border: 1px solid var(--lh-border); border-radius: 999px; background: transparent; color: inherit; padding: .5rem 1.2rem; cursor: pointer; }
+    @media (max-width: 680px) { .lh-hero { align-items: end; padding-inline: 14px; } }
+
+    /* ---- Toggle-able design treatments (same content, different feel) ---- */
+    /* A · Cinematic — lower-left editorial, staggered reveals (Vox pacing) */
+    body.treat-cinematic .lh-hero { align-items: end; justify-items: start; }
+    /* Panel = each skin's own box (its tokens), so the look stays distinct per skin. No forced fill here. */
+    /* main-text fade-in (cinematic): eyebrow → headline → body → CTA stagger.
+       Honors OS + user (body.lh-reduce) reduce-motion. */
+    @media (prefers-reduced-motion: no-preference) {
+      body:not(.lh-reduce).treat-cinematic .lh-eyebrow { animation: lh-rise .6s .15s both; }
+      body:not(.lh-reduce).treat-cinematic h1 { animation: lh-rise .7s .35s both; }
+      body:not(.lh-reduce).treat-cinematic .lh-body { animation: lh-rise .7s .60s both; }
+      body:not(.lh-reduce).treat-cinematic .lh-cta { animation: lh-rise .6s .90s both; }
+    }
+    @keyframes lh-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+    /* B · Editorial restraint — centered, airy, text on the scrim, calm fade (Apple Education) */
+    body.treat-editorial .lh-hero { align-items: center; justify-items: center; padding-block: clamp(96px, 16vh, 200px); }
+    /* "None" text-box: the axis OWNS box-presence. Zero the four paint tokens — the doubled-class
+       selector outranks each skin's body.skin-X tokens (skins load after core, so equal specificity
+       would lose) — and hide every skin's decorative pseudo/chin. No !important; text sits bare on
+       the photo with the legibility guard. Works identically on all 20 skins. */
+    body.treat-editorial.treat-editorial { --lh-card-surface: transparent; --lh-card-border: none;
+      --lh-card-border-t: none; --lh-card-border-b: none; --lh-card-shadow: none; --lh-card-blur: none; }
+    body.treat-editorial .lh-card { text-align: center; width: min(720px, 100%); text-shadow: var(--lh-text-guard); }
+    body.treat-editorial.treat-editorial .lh-card::before,
+    body.treat-editorial.treat-editorial .lh-card::after { display: none; }
+    body.treat-editorial .lh-body { max-width: 54ch; margin-inline: auto; }
+    @media (prefers-reduced-motion: no-preference) { body:not(.lh-reduce).treat-editorial .lh-card { animation: lh-fade 1.1s ease both; } }
+    @keyframes lh-fade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* C · Magazine split — photo owns one side, navy text panel the other (legibility-safe) */
+    @media (min-width: 860px) {
+      body.treat-split .lh-hero { grid-template-columns: 1.05fr .95fr; align-items: stretch; padding: var(--lh-chrome-top, 0px) 0 var(--lh-chrome-bottom, 0px);
+        background-image: linear-gradient(90deg, rgba(11,37,69,.30), rgba(11,37,69,0) 55%), var(--lh-hero-bg-image); }
+      body.treat-split .lh-hero::after { content: ""; grid-column: 2; grid-row: 1; background: var(--htim-primary); }
+      body.treat-split.treat-split .lh-card { grid-column: 2; grid-row: 1; align-self: center; z-index: 1;
+        --lh-card-surface: transparent; --lh-card-border: none; --lh-card-border-t: none; --lh-card-border-b: none; --lh-card-shadow: none; --lh-card-blur: none;
+        padding: clamp(24px, min(5vw, 5vh), 76px); }
+      body.treat-split.treat-split .lh-card::before, body.treat-split.treat-split .lh-card::after { display: none; }
+    }
+
+    /* Course menu chapter groups */
+    .lh-menu-chapter { border: 1px solid var(--lh-border); border-radius: 16px; margin: 0 0 .75rem; overflow: clip;
+      background: color-mix(in oklab, var(--lh-text) 3%, transparent); }
+    .lh-menu-chapter-toggle { width: 100%; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .75rem;
+      padding: .85rem 1rem; border: 0; background: color-mix(in oklab, var(--lh-text) 5%, transparent); color: inherit; cursor: pointer; text-align: left; }
+    .lh-menu-chapter-toggle:hover { background: color-mix(in oklab, var(--lh-text) 9%, transparent); }
+    .lh-menu-chapter-title { font-weight: 800; line-height: 1.25; }
+    .lh-menu-chapter-meta { color: var(--lh-muted); font-size: .82rem; white-space: nowrap; }
+    .lh-menu-chevron { transition: transform .18s ease; font-size: 1.1rem; }
+    .lh-menu-chapter.is-open .lh-menu-chevron { transform: rotate(180deg); }
+    .lh-menu-page-list { padding: .75rem; }
+    .lh-menu-page-list[hidden] { display: none; }
+    .lh-menu-chapter.is-locked .lh-menu-chapter-title { opacity: .72; }
+    .lh-menu-chapter-lock { white-space: nowrap; }
+    .lh-seen { color: var(--htim-success); font-weight: 800; } /* visited badge — teal = positive (brand) */
+    .lh-menu-card li button.lh-current { border-color: var(--htim-success); background: color-mix(in oklab, var(--htim-success) 14%, transparent); font-weight: 700; }
+    .lh-here { color: var(--htim-success); }
+    .lh-menu-num { display: inline-block; min-width: 1.8em; text-align: right; margin-right: .5em; opacity: .55; font-variant-numeric: tabular-nums; font-size: .85em; } /* global page number (matches header n/total) */
+    @media (max-width: 560px) { .lh-menu-chapter-toggle { grid-template-columns: 1fr auto; } .lh-menu-chapter-meta { grid-column: 1 / -1; } }

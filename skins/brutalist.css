@@ -1,0 +1,234 @@
+/* ============================================================================
+   SKIN: BRUTALIST — raw web-brutalism, visible structure, anti-design confidence
+   White page, pure black, ONE electric-blue accent. Mono uppercase eyebrow as an
+   inverted block. Thick black borders, zero radius everywhere, oversized tight
+   headline. CTA inverts on hover. No shadows, no softness.
+   ========================================================================== */
+
+body.skin-brutalist {
+  --lh-surface-strong: #fff;
+  --lh-text: #000;
+  --lh-muted: #000;
+  --lh-card: #fff;
+  --lh-border: #000;
+  --htim-cta: #0000ff;
+}
+
+/* chrome: heavy black structure, square */
+body.skin-brutalist .lh-header {
+  background: #fff;
+  backdrop-filter: none;
+  border-bottom: 4px solid #000;
+  border-radius: 0;
+}
+body.skin-brutalist .lh-brand { font-weight: 800; letter-spacing: -.02em; }
+body.skin-brutalist .lh-logo { --lh-logo-color: #000; }
+body.skin-brutalist .lh-chapter {
+  display: block;
+  font: 700 .72rem/1 ui-monospace, 'Cascadia Code', Menlo, monospace;
+  text-transform: uppercase; letter-spacing: .16em;
+  padding: .35rem .55rem; margin-left: 12px;
+  background: #000; color: #fff;
+}
+body.skin-brutalist .lh-progress {
+  font: 700 .8rem ui-monospace, 'Cascadia Code', Menlo, monospace;
+  color: #0000ff;
+}
+body.skin-brutalist .lh-menu {
+  border: 3px solid #000; border-radius: 0;
+  background: #fff; color: #000; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .08em;
+}
+body.skin-brutalist .lh-menu:hover { background: #000; color: #fff; }
+
+/* hero: hard black-edged frame, no soft scrim */
+body.skin-brutalist .lh-hero {
+  align-items: end; justify-items: start;
+  border: 6px solid #000;
+  background-image:
+    linear-gradient(180deg, transparent 55%, rgba(255,255,255,calc(.78 * var(--lh-tint,100)/100)) 100%),
+    var(--lh-hero-bg-image);
+  background-size: auto, var(--lh-hero-bg-size);
+  background-position: center, var(--lh-hero-bg-pos);
+  background-repeat: no-repeat;
+}
+
+/* card: white, thick black border, square, NO shadow */
+body.skin-brutalist {
+  --lh-card-base: #fff; --lh-card-opacity: 100%;
+  --lh-card-blur: none;
+  --lh-card-border: 4px solid #000;
+  --lh-card-shadow: none;
+}
+body.skin-brutalist .lh-card {
+  border-radius: 0;
+  padding: clamp(18px, min(3.4vw, 3.4vh), 40px);
+}
+body.skin-brutalist .lh-eyebrow {
+  display: inline-block;
+  font: 700 .72rem ui-monospace, 'Cascadia Code', Menlo, monospace;
+  text-transform: uppercase; letter-spacing: .2em;
+  background: #000; color: #fff;
+  padding: .3rem .6rem; margin-bottom: .5rem;
+}
+body.skin-brutalist h1 {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, min(7vw, 7.6vh), 5.2rem);
+  line-height: .92; letter-spacing: -.04em;
+  text-transform: uppercase;
+}
+body.skin-brutalist h1::after {
+  content: ""; display: block;
+  width: 64px; height: 8px; margin-top: .35rem;
+  background: #0000ff;
+}
+body.skin-brutalist .lh-body {
+  font-weight: 500; color: #000;
+  font-size: clamp(.95rem, min(1.8vw, 2.1vh), 1.15rem);
+  max-width: 52ch; line-height: 1.45;
+}
+
+/* CTA: square, thick border, INVERTS on hover */
+body.skin-brutalist .lh-cta {
+  background: #fff; color: #000;
+  border: 4px solid #000; border-radius: 0;
+  box-shadow: none;
+  font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+  padding: .7rem 1.4rem;
+  transition: background .12s, color .12s;
+}
+body.skin-brutalist .lh-cta:hover { background: #000; color: #fff; }
+
+/* nav: heavy black top rule, square buttons that invert */
+body.skin-brutalist #lh-navbar {
+  background: #fff; backdrop-filter: none;
+  border-top: 4px solid #000;
+}
+body.skin-brutalist #lh-navbar button {
+  background: #fff; color: #000;
+  border: 3px solid #000; border-radius: 0;
+  font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+}
+body.skin-brutalist #lh-navbar button:hover { background: #0000ff; color: #fff; border-color: #0000ff; }
+body.skin-brutalist #lh-navlabel { font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+
+/* Skin-local theme variants — generated for layout-library exploration.
+   These do not modify the base htim-* themes; each selector is scoped to this skin. */
+body.skin-brutalist.theme-brutalist-paper {
+  --lh-surface-strong: #f7f7ef;
+  --lh-text: #050505;
+  --lh-muted: color-mix(in oklab, #050505 72%, transparent);
+  --lh-card-base: #ffffff;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #ffffff 92%, transparent);
+  --lh-header: color-mix(in oklab, #ffffff 94%, transparent);
+  --lh-border: color-mix(in oklab, #111111 55%, transparent);
+  --lh-accent: #111111;
+  --htim-cta: #111111;
+  --lh-logo-color: #111111;
+  --skin-theme-accent-2: #ff3b30;
+  background: #f7f7ef;
+  color: #050505;
+}
+body.skin-brutalist.theme-brutalist-paper .lh-header,
+body.skin-brutalist.theme-brutalist-paper #lh-navbar {
+  background: color-mix(in oklab, #ffffff 96%, transparent);
+  color: #050505;
+  border-color: color-mix(in oklab, #111111 70%, transparent);
+}
+body.skin-brutalist.theme-brutalist-paper .lh-card,
+body.skin-brutalist.theme-brutalist-paper .card,
+body.skin-brutalist.theme-brutalist-paper .panel {
+  background: color-mix(in oklab, #ffffff 94%, transparent);
+  color: #050505;
+  border-color: color-mix(in oklab, #111111 70%, transparent);
+}
+body.skin-brutalist.theme-brutalist-paper h1,
+body.skin-brutalist.theme-brutalist-paper .display,
+body.skin-brutalist.theme-brutalist-paper .lh-brand,
+body.skin-brutalist.theme-brutalist-paper #lh-navlabel { color: #050505; }
+body.skin-brutalist.theme-brutalist-paper .lh-body,
+body.skin-brutalist.theme-brutalist-paper .body,
+body.skin-brutalist.theme-brutalist-paper .navtitle { color: color-mix(in oklab, #050505 78%, transparent); }
+body.skin-brutalist.theme-brutalist-paper .lh-eyebrow,
+body.skin-brutalist.theme-brutalist-paper .eyebrow,
+body.skin-brutalist.theme-brutalist-paper .lh-progress { color: #111111; }
+body.skin-brutalist.theme-brutalist-paper .lh-cta,
+body.skin-brutalist.theme-brutalist-paper .cta,
+body.skin-brutalist.theme-brutalist-paper .pill,
+body.skin-brutalist.theme-brutalist-paper .choice,
+body.skin-brutalist.theme-brutalist-paper .option,
+body.skin-brutalist.theme-brutalist-paper #lh-navbar button {
+  color: #050505;
+  background: color-mix(in oklab, #111111 16%, transparent);
+  border-color: color-mix(in oklab, #111111 70%, transparent);
+}
+body.skin-brutalist.theme-brutalist-paper .lh-cta,
+body.skin-brutalist.theme-brutalist-paper .cta {
+  color: #f7f7ef;
+  background: #111111;
+}
+body.skin-brutalist.theme-brutalist-paper .mark {
+  background: linear-gradient(135deg, #111111, #ff3b30);
+  color: #f7f7ef;
+}
+
+body.skin-brutalist.theme-brutalist-hazard {
+  --lh-surface-strong: #0a0a0a;
+  --lh-text: #f7f7ef;
+  --lh-muted: color-mix(in oklab, #f7f7ef 72%, transparent);
+  --lh-card-base: #171717;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #171717 92%, transparent);
+  --lh-header: color-mix(in oklab, #171717 94%, transparent);
+  --lh-border: color-mix(in oklab, #facc15 55%, transparent);
+  --lh-accent: #facc15;
+  --htim-cta: #facc15;
+  --lh-logo-color: #facc15;
+  --skin-theme-accent-2: #ef4444;
+  background: #0a0a0a;
+  color: #f7f7ef;
+}
+body.skin-brutalist.theme-brutalist-hazard .lh-header,
+body.skin-brutalist.theme-brutalist-hazard #lh-navbar {
+  background: color-mix(in oklab, #171717 96%, transparent);
+  color: #f7f7ef;
+  border-color: color-mix(in oklab, #facc15 70%, transparent);
+}
+body.skin-brutalist.theme-brutalist-hazard .lh-card,
+body.skin-brutalist.theme-brutalist-hazard .card,
+body.skin-brutalist.theme-brutalist-hazard .panel {
+  background: color-mix(in oklab, #171717 94%, transparent);
+  color: #f7f7ef;
+  border-color: color-mix(in oklab, #facc15 70%, transparent);
+}
+body.skin-brutalist.theme-brutalist-hazard h1,
+body.skin-brutalist.theme-brutalist-hazard .display,
+body.skin-brutalist.theme-brutalist-hazard .lh-brand,
+body.skin-brutalist.theme-brutalist-hazard #lh-navlabel { color: #f7f7ef; }
+body.skin-brutalist.theme-brutalist-hazard .lh-body,
+body.skin-brutalist.theme-brutalist-hazard .body,
+body.skin-brutalist.theme-brutalist-hazard .navtitle { color: color-mix(in oklab, #f7f7ef 78%, transparent); }
+body.skin-brutalist.theme-brutalist-hazard .lh-eyebrow,
+body.skin-brutalist.theme-brutalist-hazard .eyebrow,
+body.skin-brutalist.theme-brutalist-hazard .lh-progress { color: #facc15; }
+body.skin-brutalist.theme-brutalist-hazard .lh-cta,
+body.skin-brutalist.theme-brutalist-hazard .cta,
+body.skin-brutalist.theme-brutalist-hazard .pill,
+body.skin-brutalist.theme-brutalist-hazard .choice,
+body.skin-brutalist.theme-brutalist-hazard .option,
+body.skin-brutalist.theme-brutalist-hazard #lh-navbar button {
+  color: #f7f7ef;
+  background: color-mix(in oklab, #facc15 16%, transparent);
+  border-color: color-mix(in oklab, #facc15 70%, transparent);
+}
+body.skin-brutalist.theme-brutalist-hazard .lh-cta,
+body.skin-brutalist.theme-brutalist-hazard .cta {
+  color: #0a0a0a;
+  background: #facc15;
+}
+body.skin-brutalist.theme-brutalist-hazard .mark {
+  background: linear-gradient(135deg, #facc15, #ef4444);
+  color: #0a0a0a;
+}

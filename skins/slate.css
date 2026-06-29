@@ -1,0 +1,235 @@
+/* ============================================================================
+   SKIN: SLATE — clean SaaS dashboard (Linear / Notion / Stripe)
+   Light cool-gray surface, indigo accent, crisp Inter type. Solid white header
+   with a soft shadow; photo under a light cool wash; white cards with large
+   rounding and layered soft shadow; a confident filled-indigo CTA.
+   ========================================================================== */
+
+body.skin-slate {
+  color-scheme: light;
+  --lh-surface-strong: #f8fafc;          /* cool light page */
+  --lh-text: #0f172a;                    /* slate-900 ink */
+  --lh-muted: #475569;                   /* slate-600 */
+  --htim-cta: #6366f1;                   /* indigo accent */
+  --lh-card: #ffffff;
+  --lh-header: #ffffff;
+  --lh-border: #e2e8f0;                  /* cool gray hairline */
+  --lh-text-guard: 0 1px 2px rgba(255,255,255,.7);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+body.skin-slate .lh-brand,
+body.skin-slate .lh-eyebrow,
+body.skin-slate h1,
+body.skin-slate .lh-body,
+body.skin-slate .lh-cta,
+body.skin-slate #lh-navbar button,
+body.skin-slate #lh-navlabel {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* chrome: solid white header with a subtle shadow + rounded menu button */
+body.skin-slate .lh-header {
+  background: var(--lh-header);
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--lh-border);
+  box-shadow: 0 1px 3px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.04);
+}
+body.skin-slate .lh-brand { font-weight: 700; letter-spacing: -.01em; }
+body.skin-slate .lh-progress { font-size: .82rem; color: var(--lh-muted); opacity: 1; }
+body.skin-slate .lh-menu {
+  border-radius: 10px;
+  border-color: var(--lh-border);
+  background: #fff;
+  font-weight: 600; font-size: .85rem;
+  box-shadow: 0 1px 2px rgba(15,23,42,.05);
+}
+
+/* hero: photo under a light cool wash; content contained in a card */
+body.skin-slate .lh-hero {
+  align-items: center;
+  background-image:
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--lh-surface-strong) calc(62% * var(--lh-tint,100)/100), transparent),
+      color-mix(in oklab, var(--lh-surface-strong) calc(82% * var(--lh-tint,100)/100), transparent)),
+    var(--lh-hero-bg-image);
+}
+
+/* card: clean white, large rounding, soft layered shadow, generous padding */
+body.skin-slate {
+  --lh-card-base: #fff; --lh-card-opacity: 100%;
+  --lh-card-blur: none;
+  --lh-card-border: 1px solid var(--lh-border);
+  --lh-card-shadow:
+    0 1px 2px rgba(15,23,42,.04),
+    0 8px 16px rgba(15,23,42,.06),
+    0 24px 48px rgba(15,23,42,.08);
+}
+body.skin-slate .lh-card {
+  border-radius: 20px;
+  width: min(620px, 100%);
+  padding: clamp(24px, min(4.2vw, 4.2vh), 52px);
+}
+body.skin-slate .lh-eyebrow {
+  color: var(--htim-cta);
+  text-transform: uppercase; letter-spacing: .1em;
+  font-size: .74rem; font-weight: 700;
+}
+body.skin-slate h1 {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 700; letter-spacing: -.025em;
+  font-size: clamp(1.7rem, min(4.8vw, 5.4vh), 3.4rem); line-height: 1.08;
+}
+body.skin-slate .lh-body {
+  font-size: clamp(.95rem, min(1.8vw, 2.1vh), 1.15rem);
+  line-height: 1.55; max-width: 56ch; color: var(--lh-muted);
+}
+
+/* CTA: filled indigo, rounded, confident */
+body.skin-slate .lh-cta {
+  background: var(--htim-cta);
+  color: #ffffff;
+  border: none; border-radius: 10px;
+  font-weight: 600; letter-spacing: 0;
+  padding: .7rem 1.4rem;
+  box-shadow: 0 1px 2px rgba(99,102,241,.4), 0 6px 16px rgba(99,102,241,.25);
+}
+body.skin-slate .lh-cta:hover:not(:disabled) {
+  background: color-mix(in oklab, #6366f1 88%, black);
+}
+
+/* nav: white footer, subtle top shadow, rounded buttons */
+body.skin-slate #lh-navbar {
+  background: #ffffff;
+  backdrop-filter: none;
+  border-top: 1px solid var(--lh-border);
+  box-shadow: 0 -1px 3px rgba(15,23,42,.06);
+}
+body.skin-slate #lh-navbar button {
+  background: #fff;
+  border-color: var(--lh-border);
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15,23,42,.05);
+}
+body.skin-slate #lh-navlabel { color: var(--lh-muted); opacity: 1; font-size: .85rem; }
+
+/* Skin-local theme variants — generated for layout-library exploration.
+   These do not modify the base htim-* themes; each selector is scoped to this skin. */
+body.skin-slate.theme-slate-cobalt {
+  --lh-surface-strong: #eef4ff;
+  --lh-text: #0f2142;
+  --lh-muted: color-mix(in oklab, #0f2142 72%, transparent);
+  --lh-card-base: #ffffff;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #ffffff 92%, transparent);
+  --lh-header: color-mix(in oklab, #ffffff 94%, transparent);
+  --lh-border: color-mix(in oklab, #2563eb 55%, transparent);
+  --lh-accent: #2563eb;
+  --htim-cta: #2563eb;
+  --lh-logo-color: #2563eb;
+  --skin-theme-accent-2: #f97316;
+  background: #eef4ff;
+  color: #0f2142;
+}
+body.skin-slate.theme-slate-cobalt .lh-header,
+body.skin-slate.theme-slate-cobalt #lh-navbar {
+  background: color-mix(in oklab, #ffffff 96%, transparent);
+  color: #0f2142;
+  border-color: color-mix(in oklab, #2563eb 70%, transparent);
+}
+body.skin-slate.theme-slate-cobalt .lh-card,
+body.skin-slate.theme-slate-cobalt .card,
+body.skin-slate.theme-slate-cobalt .panel {
+  background: color-mix(in oklab, #ffffff 94%, transparent);
+  color: #0f2142;
+  border-color: color-mix(in oklab, #2563eb 70%, transparent);
+}
+body.skin-slate.theme-slate-cobalt h1,
+body.skin-slate.theme-slate-cobalt .display,
+body.skin-slate.theme-slate-cobalt .lh-brand,
+body.skin-slate.theme-slate-cobalt #lh-navlabel { color: #0f2142; }
+body.skin-slate.theme-slate-cobalt .lh-body,
+body.skin-slate.theme-slate-cobalt .body,
+body.skin-slate.theme-slate-cobalt .navtitle { color: color-mix(in oklab, #0f2142 78%, transparent); }
+body.skin-slate.theme-slate-cobalt .lh-eyebrow,
+body.skin-slate.theme-slate-cobalt .eyebrow,
+body.skin-slate.theme-slate-cobalt .lh-progress { color: #2563eb; }
+body.skin-slate.theme-slate-cobalt .lh-cta,
+body.skin-slate.theme-slate-cobalt .cta,
+body.skin-slate.theme-slate-cobalt .pill,
+body.skin-slate.theme-slate-cobalt .choice,
+body.skin-slate.theme-slate-cobalt .option,
+body.skin-slate.theme-slate-cobalt #lh-navbar button {
+  color: #0f2142;
+  background: color-mix(in oklab, #2563eb 16%, transparent);
+  border-color: color-mix(in oklab, #2563eb 70%, transparent);
+}
+body.skin-slate.theme-slate-cobalt .lh-cta,
+body.skin-slate.theme-slate-cobalt .cta {
+  color: #eef4ff;
+  background: #2563eb;
+}
+body.skin-slate.theme-slate-cobalt .mark {
+  background: linear-gradient(135deg, #2563eb, #f97316);
+  color: #eef4ff;
+}
+
+body.skin-slate.theme-slate-graphite {
+  --lh-surface-strong: #111827;
+  --lh-text: #f8fafc;
+  --lh-muted: color-mix(in oklab, #f8fafc 72%, transparent);
+  --lh-card-base: #1f2937;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #1f2937 92%, transparent);
+  --lh-header: color-mix(in oklab, #1f2937 94%, transparent);
+  --lh-border: color-mix(in oklab, #94a3b8 55%, transparent);
+  --lh-accent: #94a3b8;
+  --htim-cta: #94a3b8;
+  --lh-logo-color: #94a3b8;
+  --skin-theme-accent-2: #38bdf8;
+  background: #111827;
+  color: #f8fafc;
+}
+body.skin-slate.theme-slate-graphite .lh-header,
+body.skin-slate.theme-slate-graphite #lh-navbar {
+  background: color-mix(in oklab, #1f2937 96%, transparent);
+  color: #f8fafc;
+  border-color: color-mix(in oklab, #94a3b8 70%, transparent);
+}
+body.skin-slate.theme-slate-graphite .lh-card,
+body.skin-slate.theme-slate-graphite .card,
+body.skin-slate.theme-slate-graphite .panel {
+  background: color-mix(in oklab, #1f2937 94%, transparent);
+  color: #f8fafc;
+  border-color: color-mix(in oklab, #94a3b8 70%, transparent);
+}
+body.skin-slate.theme-slate-graphite h1,
+body.skin-slate.theme-slate-graphite .display,
+body.skin-slate.theme-slate-graphite .lh-brand,
+body.skin-slate.theme-slate-graphite #lh-navlabel { color: #f8fafc; }
+body.skin-slate.theme-slate-graphite .lh-body,
+body.skin-slate.theme-slate-graphite .body,
+body.skin-slate.theme-slate-graphite .navtitle { color: color-mix(in oklab, #f8fafc 78%, transparent); }
+body.skin-slate.theme-slate-graphite .lh-eyebrow,
+body.skin-slate.theme-slate-graphite .eyebrow,
+body.skin-slate.theme-slate-graphite .lh-progress { color: #94a3b8; }
+body.skin-slate.theme-slate-graphite .lh-cta,
+body.skin-slate.theme-slate-graphite .cta,
+body.skin-slate.theme-slate-graphite .pill,
+body.skin-slate.theme-slate-graphite .choice,
+body.skin-slate.theme-slate-graphite .option,
+body.skin-slate.theme-slate-graphite #lh-navbar button {
+  color: #f8fafc;
+  background: color-mix(in oklab, #94a3b8 16%, transparent);
+  border-color: color-mix(in oklab, #94a3b8 70%, transparent);
+}
+body.skin-slate.theme-slate-graphite .lh-cta,
+body.skin-slate.theme-slate-graphite .cta {
+  color: #111827;
+  background: #94a3b8;
+}
+body.skin-slate.theme-slate-graphite .mark {
+  background: linear-gradient(135deg, #94a3b8, #38bdf8);
+  color: #111827;
+}

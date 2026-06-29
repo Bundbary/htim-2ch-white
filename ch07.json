@@ -1,0 +1,591 @@
+{
+  "schemaVersion": "0.1.0",
+  "chapterId": "ch07",
+  "title": "Lakeshore Legends: Turning Visits Into Stories",
+  "slug": "lakeshore-legends-turning-visits-into-stories",
+  "navigation": {
+    "linear": true
+  },
+  "pages": [
+    {
+      "id": "lakeshore-legends-turning-visits-into-stories--open",
+      "title": "Lakeshore Legends: Turning Visits Into Stories",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO61-RP01-b01",
+      "title": "He heard one small thing",
+      "templateId": "lh-s01",
+      "objective": "EO-6.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO61-RP01-b02",
+      "title": "The couple mentions, almost on their way out, that they're driving up to your sister property tomorrow. What do you do with that?",
+      "templateId": "lh-s01",
+      "objective": "EO-6.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO61-RP01-b03",
+      "title": "The detail has a shelf life",
+      "templateId": "lh-s01",
+      "objective": "EO-6.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO61-RP01-b04",
+      "title": "He took the opportunity",
+      "templateId": "lh-s01",
+      "objective": "EO-6.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO61-RP01-b05",
+      "title": "Turning a detail into an action",
+      "templateId": "lh-s01",
+      "objective": "EO-6.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO61-RP01-b06-worked",
+      "title": "A guest mentions it's their first time staying on the lake and they can't wait to see the sunset. What does acting on the detail look like?",
+      "templateId": "lh-s01",
+      "objective": "EO-6.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO61-RP01-b06-partial",
+      "title": "A guest says they're up for a wedding two properties over and just need a quiet night first. Name one thing you'd do with that detail.",
+      "templateId": "lh-s01",
+      "objective": "EO-6.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO61-RP01-b06-independent",
+      "title": "A guest says they always order the whitefish when they visit. They've just booked again for next month. What's your one action?",
+      "templateId": "lh-s01",
+      "objective": "EO-6.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO61-RP01-b07",
+      "title": "The detail in your hands",
+      "templateId": "lh-s01",
+      "objective": "EO-6.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO61-RP01-b09",
+      "title": "A guest mentions they're celebrating their anniversary here tonight. What's your one action?",
+      "templateId": "lh-s01",
+      "objective": "EO-6.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO61-RP01-b10",
+      "title": "Your one action",
+      "templateId": "lh-s01",
+      "objective": "EO-6.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO62-RP02-b01",
+      "title": "An appetizer they never ordered",
+      "templateId": "lh-s01",
+      "objective": "EO-6.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO62-RP02-b02",
+      "title": "You want to make a guest's arrival memorable. How big should the touch be?",
+      "templateId": "lh-s01",
+      "objective": "EO-6.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO62-RP02-b03",
+      "title": "Generosity isn't about the price tag",
+      "templateId": "lh-s01",
+      "objective": "EO-6.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO62-RP02-b04",
+      "title": "Here's an appetizer from the chef",
+      "templateId": "lh-s01",
+      "objective": "EO-6.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO62-RP02-b05",
+      "title": "Designing a touch that lands",
+      "templateId": "lh-s01",
+      "objective": "EO-6.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO62-RP02-b06-worked",
+      "title": "A guest told you at check-in they came up specifically for the fall color. Devise one simple, sincere touch.",
+      "templateId": "lh-s01",
+      "objective": "EO-6.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO62-RP02-b06-partial",
+      "title": "A guest mentions they're traveling with their elderly mother who tires easily. Devise one simple, sincere touch.",
+      "templateId": "lh-s01",
+      "objective": "EO-6.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO62-RP02-b06-independent",
+      "title": "A returning guest always asks for extra cherries with their drink. They've just arrived. Devise one simple, sincere touch.",
+      "templateId": "lh-s01",
+      "objective": "EO-6.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO62-RP02-b07",
+      "title": "Design the moment",
+      "templateId": "lh-s01",
+      "objective": "EO-6.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO62-RP02-b09",
+      "title": "A guest mentions their kid just learned to fish and is hoping to catch something this trip. Devise one touch.",
+      "templateId": "lh-s01",
+      "objective": "EO-6.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO62-RP02-b10",
+      "title": "Your signature touch",
+      "templateId": "lh-s01",
+      "objective": "EO-6.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO63-RP03-b01",
+      "title": "Eyes up, hands still",
+      "templateId": "lh-s01",
+      "objective": "EO-6.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO63-RP03-b02",
+      "title": "A guest starts sharing why this trip matters while you're mid-task. What does presence look like?",
+      "templateId": "lh-s01",
+      "objective": "EO-6.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO63-RP03-b03",
+      "title": "Divided attention costs you the detail",
+      "templateId": "lh-s01",
+      "objective": "EO-6.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO63-RP03-b04",
+      "title": "He was all the way there",
+      "templateId": "lh-s01",
+      "objective": "EO-6.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO63-RP03-b05",
+      "title": "Showing up fully",
+      "templateId": "lh-s01",
+      "objective": "EO-6.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO63-RP03-b06-worked",
+      "title": "You're restocking the host stand when a guest starts telling you about the wedding they're up for. How do you show presence?",
+      "templateId": "lh-s01",
+      "objective": "EO-6.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO63-RP03-b06-partial",
+      "title": "You're closing out a check on the tablet when a guest leans in to share something personal. Name one thing you'd do.",
+      "templateId": "lh-s01",
+      "objective": "EO-6.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO63-RP03-b06-independent",
+      "title": "A guest stops you in the hallway while you're carrying linens to tell you their room means a lot to them. Name one thing you'd do.",
+      "templateId": "lh-s01",
+      "objective": "EO-6.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO63-RP03-b07",
+      "title": "The moment to be present",
+      "templateId": "lh-s01",
+      "objective": "EO-6.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO63-RP03-b09",
+      "title": "A guest catches you mid-task to share something that clearly matters to them. How do you show presence?",
+      "templateId": "lh-s01",
+      "objective": "EO-6.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO63-RP03-b10",
+      "title": "Your presence cue",
+      "templateId": "lh-s01",
+      "objective": "EO-6.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO64-RP04-b01",
+      "title": "Greet them by name",
+      "templateId": "lh-s01",
+      "objective": "EO-6.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO64-RP04-b02",
+      "title": "Two greetings, same warmth. Which one makes the guest feel known?",
+      "templateId": "lh-s01",
+      "objective": "EO-6.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO64-RP04-b03",
+      "title": "Generic language wastes a real detail",
+      "templateId": "lh-s01",
+      "objective": "EO-6.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO64-RP04-b04",
+      "title": "Language that's theirs",
+      "templateId": "lh-s01",
+      "objective": "EO-6.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO64-RP04-b05",
+      "title": "Wording a moment so it lands",
+      "templateId": "lh-s01",
+      "objective": "EO-6.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO64-RP04-b06-worked",
+      "title": "A guest came up for the fall color and you're leaving them a card. Write language tied to what they care about.",
+      "templateId": "lh-s01",
+      "objective": "EO-6.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO64-RP04-b06-partial",
+      "title": "A returning guest always orders the whitefish. Write a one-line welcome-back greeting tied to that.",
+      "templateId": "lh-s01",
+      "objective": "EO-6.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO64-RP04-b06-independent",
+      "title": "A guest mentioned they're nervous first-time lake visitors. Write a one-line greeting tied to what they care about.",
+      "templateId": "lh-s01",
+      "objective": "EO-6.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO64-RP04-b07",
+      "title": "Choose the words",
+      "templateId": "lh-s01",
+      "objective": "EO-6.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO64-RP04-b09",
+      "title": "A guest told you they came up to celebrate finishing chemo. How do you word your welcome?",
+      "templateId": "lh-s01",
+      "objective": "EO-6.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-EO64-RP04-b10",
+      "title": "Your words for them",
+      "templateId": "lh-s01",
+      "objective": "EO-6.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-TO6-RP05-b01",
+      "title": "Make it a story they tell",
+      "templateId": "lh-s01",
+      "objective": "TO-6",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-TO6-RP05-b02",
+      "title": "What turns a good visit into a story a guest retells for years?",
+      "templateId": "lh-s01",
+      "objective": "TO-6",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-TO6-RP05-b03",
+      "title": "Why the story is the whole job",
+      "templateId": "lh-s01",
+      "objective": "TO-6",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-TO6-RP05-b04",
+      "title": "The stepping stones",
+      "templateId": "lh-s01",
+      "objective": "TO-6",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-TO6-RP05-b05",
+      "title": "Building the moment, end to end",
+      "templateId": "lh-s01",
+      "objective": "TO-6",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-TO6-RP05-b06-worked",
+      "title": "A guest dined with you, loved the cherry pie, and mentioned they're driving to the sister property tomorrow for their wedding anniversary. Build the full moment.",
+      "templateId": "lh-s01",
+      "objective": "TO-6",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-TO6-RP05-b06-partial",
+      "title": "A guest is celebrating their daughter's graduation and loved the dock at sunset. Build a story-worthy moment.",
+      "templateId": "lh-s01",
+      "objective": "TO-6",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-TO6-RP05-b06-independent",
+      "title": "A guest mentioned this is the first trip since losing their spouse, and they came for the quiet. Build a story-worthy moment.",
+      "templateId": "lh-s01",
+      "objective": "TO-6",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-TO6-RP05-b07",
+      "title": "The full moment, on the floor",
+      "templateId": "lh-s01",
+      "objective": "TO-6",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-TO6-RP05-b09",
+      "title": "Your manager wants a fast turnover for the next booking; the arriving guest just shared a milestone worth honoring. How do you decide?",
+      "templateId": "lh-s01",
+      "objective": "TO-6",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LL-TO6-RP05-b10",
+      "title": "Your story-worthy moment",
+      "templateId": "lh-s01",
+      "objective": "TO-6",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "lakeshore-legends-turning-visits-into-stories--close",
+      "title": "Chapter 6 recap",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "bridge-6-7",
+      "title": "Find your True North",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    }
+  ]
+}

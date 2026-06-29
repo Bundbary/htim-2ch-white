@@ -1,0 +1,591 @@
+{
+  "schemaVersion": "0.1.0",
+  "chapterId": "ch08",
+  "title": "True North: Be the Light People Look For",
+  "slug": "true-north-be-the-light-people-look-for",
+  "navigation": {
+    "linear": true
+  },
+  "pages": [
+    {
+      "id": "true-north-be-the-light-people-look-for--open",
+      "title": "True North: Be the Light People Look For",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO71-RP01-b01",
+      "title": "She's mid-sentence, the phone rings",
+      "templateId": "lh-s01",
+      "objective": "EO-7.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO71-RP01-b02",
+      "title": "The guest is still talking and your phone is buzzing. What do you do first?",
+      "templateId": "lh-s01",
+      "objective": "EO-7.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO71-RP01-b03",
+      "title": "What a divided minute costs",
+      "templateId": "lh-s01",
+      "objective": "EO-7.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO71-RP01-b04",
+      "title": "Presence comes before technique",
+      "templateId": "lh-s01",
+      "objective": "EO-7.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO71-RP01-b05",
+      "title": "How John stays grounded under pressure",
+      "templateId": "lh-s01",
+      "objective": "EO-7.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO71-RP01-b06-worked",
+      "title": "A guest is explaining a billing question while a delivery driver waves for a signature.",
+      "templateId": "lh-s01",
+      "objective": "EO-7.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO71-RP01-b06-partial",
+      "title": "You're walking a guest to the elevator when your radio crackles with a question for you. What do you do?",
+      "templateId": "lh-s01",
+      "objective": "EO-7.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO71-RP01-b06-independent",
+      "title": "Mid-conversation with a guest, a coworker leans in with a quick 'where's the spare key?' How do you stay present?",
+      "templateId": "lh-s01",
+      "objective": "EO-7.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO71-RP01-b07",
+      "title": "The lobby at full tilt",
+      "templateId": "lh-s01",
+      "objective": "EO-7.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO71-RP01-b09",
+      "title": "You can't be at both tables at once. How do you stay present?",
+      "templateId": "lh-s01",
+      "objective": "EO-7.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO71-RP01-b10",
+      "title": "Your presence move",
+      "templateId": "lh-s01",
+      "objective": "EO-7.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO72-RP02-b01",
+      "title": "The visit isn't over yet",
+      "templateId": "lh-s01",
+      "objective": "EO-7.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO72-RP02-b02",
+      "title": "A guest you served well is heading to your sister property next. What's the generous move?",
+      "templateId": "lh-s01",
+      "objective": "EO-7.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO72-RP02-b03",
+      "title": "The follow-up that never happens",
+      "templateId": "lh-s01",
+      "objective": "EO-7.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO72-RP02-b04",
+      "title": "Anticipate the next need before it's voiced",
+      "templateId": "lh-s01",
+      "objective": "EO-7.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO72-RP02-b05",
+      "title": "How John builds the follow-up",
+      "templateId": "lh-s01",
+      "objective": "EO-7.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO72-RP02-b06-worked",
+      "title": "A couple mentions at checkout that they're driving to your sister property tomorrow and loved the lake-view breakfast.",
+      "templateId": "lh-s01",
+      "objective": "EO-7.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO72-RP02-b06-partial",
+      "title": "A guest mentions she's celebrating an anniversary on the last night of her stay. How do you follow up?",
+      "templateId": "lh-s01",
+      "objective": "EO-7.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO72-RP02-b06-independent",
+      "title": "A guest says he's bringing his parents back next month for their first visit. What anticipatory follow-up could you set up?",
+      "templateId": "lh-s01",
+      "objective": "EO-7.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO72-RP02-b07",
+      "title": "The handoff that could go further",
+      "templateId": "lh-s01",
+      "objective": "EO-7.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO72-RP02-b09",
+      "title": "How do you go beyond the basics with a follow-up he didn't request?",
+      "templateId": "lh-s01",
+      "objective": "EO-7.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO72-RP02-b10",
+      "title": "Your follow-up move",
+      "templateId": "lh-s01",
+      "objective": "EO-7.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO73-RP03-b01",
+      "title": "Wrong room, and they don't know yet",
+      "templateId": "lh-s01",
+      "objective": "EO-7.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO73-RP03-b02",
+      "title": "You spot a problem the guest hasn't noticed yet. What do you do?",
+      "templateId": "lh-s01",
+      "objective": "EO-7.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO73-RP03-b03",
+      "title": "The complaint you could have prevented",
+      "templateId": "lh-s01",
+      "objective": "EO-7.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO73-RP03-b04",
+      "title": "Act before the guest escalates",
+      "templateId": "lh-s01",
+      "objective": "EO-7.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO73-RP03-b05",
+      "title": "How John recovers before it escalates",
+      "templateId": "lh-s01",
+      "objective": "EO-7.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO73-RP03-b06-worked",
+      "title": "You see that a guest's requested airport shuttle won't make it in time for their flight.",
+      "templateId": "lh-s01",
+      "objective": "EO-7.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO73-RP03-b06-partial",
+      "title": "Housekeeping flags that a guest's room won't be ready until an hour after check-in. The guest hasn't arrived yet. What do you do?",
+      "templateId": "lh-s01",
+      "objective": "EO-7.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO73-RP03-b06-independent",
+      "title": "You realize a dish a guest ordered is going to take far longer than usual tonight. How do you recover proactively?",
+      "templateId": "lh-s01",
+      "objective": "EO-7.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO73-RP03-b07",
+      "title": "The wrong room type",
+      "templateId": "lh-s01",
+      "objective": "EO-7.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO73-RP03-b09",
+      "title": "The guest doesn't know yet. What's your proactive recovery move?",
+      "templateId": "lh-s01",
+      "objective": "EO-7.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO73-RP03-b10",
+      "title": "Your recovery move",
+      "templateId": "lh-s01",
+      "objective": "EO-7.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO74-RP04-b01",
+      "title": "Dock to desk to table, watching",
+      "templateId": "lh-s01",
+      "objective": "EO-7.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO74-RP04-b02",
+      "title": "Why does the greeting at the boat dock matter to a guest's whole stay?",
+      "templateId": "lh-s01",
+      "objective": "EO-7.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO74-RP04-b03",
+      "title": "The touchpoint treated as routine",
+      "templateId": "lh-s01",
+      "objective": "EO-7.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO74-RP04-b04",
+      "title": "Name the four touchpoints, and none stays routine",
+      "templateId": "lh-s01",
+      "objective": "EO-7.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO74-RP04-b05",
+      "title": "How John reads the journey",
+      "templateId": "lh-s01",
+      "objective": "EO-7.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO74-RP04-b06-worked",
+      "title": "Arrival: why does meeting guests at the boat with the biggest smile matter beyond just being polite?",
+      "templateId": "lh-s01",
+      "objective": "EO-7.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO74-RP04-b06-partial",
+      "title": "Problem moments: why does how you handle a slip mid-stay strengthen the relationship rather than just fix the issue?",
+      "templateId": "lh-s01",
+      "objective": "EO-7.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO74-RP04-b06-independent",
+      "title": "Departure: why does a thoughtful goodbye matter as much as a warm arrival?",
+      "templateId": "lh-s01",
+      "objective": "EO-7.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO74-RP04-b07",
+      "title": "One prep move before the boat lands",
+      "templateId": "lh-s01",
+      "objective": "EO-7.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO74-RP04-b09",
+      "title": "In one breath, why does the departure touchpoint still strengthen the relationship?",
+      "templateId": "lh-s01",
+      "objective": "EO-7.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-EO74-RP04-b10",
+      "title": "Your touchpoint move",
+      "templateId": "lh-s01",
+      "objective": "EO-7.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-TO7-RP05-b01",
+      "title": "11 p.m., the storm, the line forms",
+      "templateId": "lh-s01",
+      "objective": "TO-7",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-TO7-RP05-b02",
+      "title": "Everything hits at once. What does True North service lead with?",
+      "templateId": "lh-s01",
+      "objective": "TO-7",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-TO7-RP05-b03",
+      "title": "When the light goes out",
+      "templateId": "lh-s01",
+      "objective": "TO-7",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-TO7-RP05-b04",
+      "title": "True North service, all four at once",
+      "templateId": "lh-s01",
+      "objective": "TO-7",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-TO7-RP05-b05",
+      "title": "The four moves of True North",
+      "templateId": "lh-s01",
+      "objective": "TO-7",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-TO7-RP05-b06-worked",
+      "title": "A snowstorm leaves you short-staffed as a tired guest arrives whose reserved room type isn't available.",
+      "templateId": "lh-s01",
+      "objective": "TO-7",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-TO7-RP05-b06-partial",
+      "title": "A guest reaches the desk frustrated that a request from earlier was never handled, and you're slammed. Where do you start?",
+      "templateId": "lh-s01",
+      "objective": "TO-7",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-TO7-RP05-b06-independent",
+      "title": "A guest celebrating a milestone arrives during a chaotic rush. Name how you'd apply all four True North moves.",
+      "templateId": "lh-s01",
+      "objective": "TO-7",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-TO7-RP05-b07",
+      "title": "The snowstorm arrival",
+      "templateId": "lh-s01",
+      "objective": "TO-7",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-TO7-RP05-b09",
+      "title": "You have one shot and one minute. Which True North move do you lead with?",
+      "templateId": "lh-s01",
+      "objective": "TO-7",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "TN-TO7-RP05-b10",
+      "title": "Your True North commitment",
+      "templateId": "lh-s01",
+      "objective": "TO-7",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "true-north-be-the-light-people-look-for--close",
+      "title": "Chapter 7 recap",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "bridge-7-8",
+      "title": "Build the standard",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    }
+  ]
+}

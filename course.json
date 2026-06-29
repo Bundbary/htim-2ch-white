@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "0.1.0",
+  "courseId": "htim-full-paged",
+  "title": "Hospitality That Includes Me (full)",
+  "language": "en-US",
+  "theme": {
+    "themeId": "htim-paper"
+  },
+  "skin": {
+    "skinId": "beacon"
+  },
+  "defaultStyle": "cinematic",
+  "navigation": {
+    "linear": true,
+    "showBack": true,
+    "menu": true
+  },
+  "chapters": [
+    {
+      "chapterId": "ch01",
+      "title": "Welcome",
+      "json": "ch01.json"
+    },
+    {
+      "chapterId": "ch02",
+      "title": "Lighthouse Moments: Leading Guests Through Uncertainty",
+      "json": "ch02.json"
+    },
+    {
+      "chapterId": "ch03",
+      "title": "Michigan Made: Your Authentic Self Is the Differentiator",
+      "json": "ch03.json"
+    },
+    {
+      "chapterId": "ch04",
+      "title": "Northern Strong: All In, No Matter the Conditions",
+      "json": "ch04.json"
+    },
+    {
+      "chapterId": "ch05",
+      "title": "Open Waters: All Are Welcome",
+      "json": "ch05.json"
+    },
+    {
+      "chapterId": "ch06",
+      "title": "Midwest Nice: Worth Coming Back For",
+      "json": "ch06.json"
+    },
+    {
+      "chapterId": "ch07",
+      "title": "Lakeshore Legends: Turning Visits Into Stories",
+      "json": "ch07.json"
+    },
+    {
+      "chapterId": "ch08",
+      "title": "True North: Be the Light People Look For",
+      "json": "ch08.json"
+    },
+    {
+      "chapterId": "ch09",
+      "title": "Great Lakes Standard (Managers): Standards That Free the Team",
+      "json": "ch09.json"
+    },
+    {
+      "chapterId": "ch10",
+      "title": "Final Assessment & Wrap-up",
+      "json": "ch10.json"
+    }
+  ]
+}

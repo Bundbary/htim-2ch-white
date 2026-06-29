@@ -1,0 +1,252 @@
+/* ============================================================================
+   SKIN: BROADSHEET — newspaper editorial (NYT / Monocle authority)
+   Warm cream page, near-black ink, one oxblood accent. Tight serif headline,
+   letterspaced all-caps kicker, section label, liberal hairline rules, and a
+   solid squared oxblood CTA. The chrome reads like a masthead.
+   ========================================================================== */
+
+body.skin-broadsheet {
+  --lh-surface-strong: #f6f1e6;   /* cream page */
+  --lh-text: #1a1a1a;             /* near-black ink */
+  --lh-muted: #5a554c;            /* faded ink */
+  --lh-border: #cfc6b2;           /* hairline rule */
+  --htim-cta: #8c2f2f;            /* oxblood accent */
+  --lh-card: #f6f1e6;
+  --lh-header: #f6f1e6;
+}
+
+/* chrome: solid cream masthead with a DOUBLE rule (border + ::after hairline) */
+body.skin-broadsheet .lh-header {
+  position: fixed;
+  background: var(--lh-surface-strong);
+  backdrop-filter: none;
+  border-bottom: 2px solid var(--lh-text);
+}
+body.skin-broadsheet .lh-header::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -5px;
+  height: 1px;
+  background: var(--lh-text);
+}
+body.skin-broadsheet .lh-brand {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+/* chapter as a section label, set off by a divider */
+body.skin-broadsheet .lh-chapter {
+  display: block;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: .74rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .18em;
+  color: var(--htim-cta);
+  padding-left: 14px; margin-left: 6px;
+  border-left: 1px solid var(--lh-text);
+}
+body.skin-broadsheet .lh-progress {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: .78rem; font-variant-numeric: oldstyle-nums; opacity: .7;
+}
+body.skin-broadsheet .lh-menu {
+  border-radius: 2px;
+  border-color: var(--lh-text);
+  text-transform: uppercase; letter-spacing: .1em; font-size: .72rem;
+}
+
+/* hero: a printed-photo feel — strong cream wash over the image */
+body.skin-broadsheet .lh-hero {
+  align-items: end; justify-items: start;
+  background-image:
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--lh-surface-strong) calc(55% * var(--lh-tint,100)/100), transparent) 0%,
+      color-mix(in oklab, var(--lh-surface-strong) calc(72% * var(--lh-tint,100)/100), transparent) 60%,
+      color-mix(in oklab, var(--lh-surface-strong) calc(90% * var(--lh-tint,100)/100), transparent) 100%),
+    var(--lh-hero-bg-image);
+}
+
+/* Panel: a boxed newspaper clipping — cream stock, double rules top & bottom, hairline sides,
+   an inset keyline, and a small oxblood end-mark. The open top-rule-only look stays via "None".
+   Core auto-hides the ::after end-mark and zeroes the rules/keyline in None/Split mode. */
+body.skin-broadsheet {
+  --lh-card-base: var(--lh-surface-strong); --lh-card-opacity: 88%;
+  --lh-card-blur: none;
+  --lh-card-border: 1px solid var(--lh-text);
+  --lh-card-border-t: 3px double var(--lh-text);
+  --lh-card-border-b: 3px double var(--lh-text);
+  --lh-card-shadow: inset 0 0 0 1px color-mix(in oklab, var(--lh-text) 22%, transparent), 0 16px 40px rgba(26,26,26,.18);
+}
+body.skin-broadsheet .lh-card {
+  position: relative;
+  border-radius: 0;
+  width: min(620px, 100%);
+  padding: clamp(24px, min(3.6vw, 3.8vh), 46px);
+  text-shadow: var(--lh-text-guard);
+}
+body.skin-broadsheet .lh-card::after {   /* printer's end-mark — oxblood lozenge (hidden in None) */
+  content: ""; position: absolute; right: clamp(18px, 3vw, 32px); bottom: clamp(14px, 2.4vh, 24px);
+  width: 9px; height: 9px; background: var(--htim-cta); transform: rotate(45deg);
+}
+body.skin-broadsheet .lh-eyebrow {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 700;
+  text-transform: uppercase; letter-spacing: .26em;
+  font-size: .72rem; color: var(--htim-cta);
+}
+body.skin-broadsheet h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.7rem, min(5.4vw, 6.2vh), 4rem);
+  line-height: 1.02; letter-spacing: -.018em;
+}
+body.skin-broadsheet .lh-body {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(.95rem, min(1.8vw, 2.2vh), 1.18rem);
+  line-height: 1.5; max-width: 52ch;
+  color: color-mix(in oklab, var(--lh-text) 92%, transparent);
+}
+/* CTA: solid oxblood, squared, bold */
+body.skin-broadsheet .lh-cta {
+  background: var(--htim-cta);
+  color: #f6f1e6;
+  border: none; border-radius: 2px;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  padding: .7rem 1.5rem;
+}
+
+/* nav: cream footer with a hairline rule */
+body.skin-broadsheet #lh-navbar {
+  background: var(--lh-surface-strong);
+  backdrop-filter: none;
+  border-top: 1px solid var(--lh-text);
+}
+body.skin-broadsheet #lh-navbar button {
+  background: transparent;
+  border-color: var(--lh-text);
+  border-radius: 2px;
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+body.skin-broadsheet #lh-navlabel {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: .8rem; opacity: .7;
+}
+body.skin-broadsheet .lh-brand-text { text-shadow: var(--lh-text-guard); }
+
+/* Skin-local theme variants — generated for layout-library exploration.
+   These do not modify the base htim-* themes; each selector is scoped to this skin. */
+body.skin-broadsheet.theme-broadsheet-ink {
+  --lh-surface-strong: #f3ead8;
+  --lh-text: #17110b;
+  --lh-muted: color-mix(in oklab, #17110b 72%, transparent);
+  --lh-card-base: #fff8e7;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #fff8e7 92%, transparent);
+  --lh-header: color-mix(in oklab, #fff8e7 94%, transparent);
+  --lh-border: color-mix(in oklab, #111827 55%, transparent);
+  --lh-accent: #111827;
+  --htim-cta: #111827;
+  --lh-logo-color: #111827;
+  --skin-theme-accent-2: #8b5a2b;
+  background: #f3ead8;
+  color: #17110b;
+}
+body.skin-broadsheet.theme-broadsheet-ink .lh-header,
+body.skin-broadsheet.theme-broadsheet-ink #lh-navbar {
+  background: color-mix(in oklab, #fff8e7 96%, transparent);
+  color: #17110b;
+  border-color: color-mix(in oklab, #111827 70%, transparent);
+}
+body.skin-broadsheet.theme-broadsheet-ink .lh-card,
+body.skin-broadsheet.theme-broadsheet-ink .card,
+body.skin-broadsheet.theme-broadsheet-ink .panel {
+  background: color-mix(in oklab, #fff8e7 94%, transparent);
+  color: #17110b;
+  border-color: color-mix(in oklab, #111827 70%, transparent);
+}
+body.skin-broadsheet.theme-broadsheet-ink h1,
+body.skin-broadsheet.theme-broadsheet-ink .display,
+body.skin-broadsheet.theme-broadsheet-ink .lh-brand,
+body.skin-broadsheet.theme-broadsheet-ink #lh-navlabel { color: #17110b; }
+body.skin-broadsheet.theme-broadsheet-ink .lh-body,
+body.skin-broadsheet.theme-broadsheet-ink .body,
+body.skin-broadsheet.theme-broadsheet-ink .navtitle { color: color-mix(in oklab, #17110b 78%, transparent); }
+body.skin-broadsheet.theme-broadsheet-ink .lh-eyebrow,
+body.skin-broadsheet.theme-broadsheet-ink .eyebrow,
+body.skin-broadsheet.theme-broadsheet-ink .lh-progress { color: #111827; }
+body.skin-broadsheet.theme-broadsheet-ink .lh-cta,
+body.skin-broadsheet.theme-broadsheet-ink .cta,
+body.skin-broadsheet.theme-broadsheet-ink .pill,
+body.skin-broadsheet.theme-broadsheet-ink .choice,
+body.skin-broadsheet.theme-broadsheet-ink .option,
+body.skin-broadsheet.theme-broadsheet-ink #lh-navbar button {
+  color: #17110b;
+  background: color-mix(in oklab, #111827 16%, transparent);
+  border-color: color-mix(in oklab, #111827 70%, transparent);
+}
+body.skin-broadsheet.theme-broadsheet-ink .lh-cta,
+body.skin-broadsheet.theme-broadsheet-ink .cta {
+  color: #f3ead8;
+  background: #111827;
+}
+body.skin-broadsheet.theme-broadsheet-ink .mark {
+  background: linear-gradient(135deg, #111827, #8b5a2b);
+  color: #f3ead8;
+}
+
+body.skin-broadsheet.theme-broadsheet-rose {
+  --lh-surface-strong: #f8ece9;
+  --lh-text: #2f1720;
+  --lh-muted: color-mix(in oklab, #2f1720 72%, transparent);
+  --lh-card-base: #fff6f1;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #fff6f1 92%, transparent);
+  --lh-header: color-mix(in oklab, #fff6f1 94%, transparent);
+  --lh-border: color-mix(in oklab, #9f3455 55%, transparent);
+  --lh-accent: #9f3455;
+  --htim-cta: #9f3455;
+  --lh-logo-color: #9f3455;
+  --skin-theme-accent-2: #215f68;
+  background: #f8ece9;
+  color: #2f1720;
+}
+body.skin-broadsheet.theme-broadsheet-rose .lh-header,
+body.skin-broadsheet.theme-broadsheet-rose #lh-navbar {
+  background: color-mix(in oklab, #fff6f1 96%, transparent);
+  color: #2f1720;
+  border-color: color-mix(in oklab, #9f3455 70%, transparent);
+}
+body.skin-broadsheet.theme-broadsheet-rose .lh-card,
+body.skin-broadsheet.theme-broadsheet-rose .card,
+body.skin-broadsheet.theme-broadsheet-rose .panel {
+  background: color-mix(in oklab, #fff6f1 94%, transparent);
+  color: #2f1720;
+  border-color: color-mix(in oklab, #9f3455 70%, transparent);
+}
+body.skin-broadsheet.theme-broadsheet-rose h1,
+body.skin-broadsheet.theme-broadsheet-rose .display,
+body.skin-broadsheet.theme-broadsheet-rose .lh-brand,
+body.skin-broadsheet.theme-broadsheet-rose #lh-navlabel { color: #2f1720; }
+body.skin-broadsheet.theme-broadsheet-rose .lh-body,
+body.skin-broadsheet.theme-broadsheet-rose .body,
+body.skin-broadsheet.theme-broadsheet-rose .navtitle { color: color-mix(in oklab, #2f1720 78%, transparent); }
+body.skin-broadsheet.theme-broadsheet-rose .lh-eyebrow,
+body.skin-broadsheet.theme-broadsheet-rose .eyebrow,
+body.skin-broadsheet.theme-broadsheet-rose .lh-progress { color: #9f3455; }
+body.skin-broadsheet.theme-broadsheet-rose .lh-cta,
+body.skin-broadsheet.theme-broadsheet-rose .cta,
+body.skin-broadsheet.theme-broadsheet-rose .pill,
+body.skin-broadsheet.theme-broadsheet-rose .choice,
+body.skin-broadsheet.theme-broadsheet-rose .option,
+body.skin-broadsheet.theme-broadsheet-rose #lh-navbar button {
+  color: #2f1720;
+  background: color-mix(in oklab, #9f3455 16%, transparent);
+  border-color: color-mix(in oklab, #9f3455 70%, transparent);
+}
+body.skin-broadsheet.theme-broadsheet-rose .lh-cta,
+body.skin-broadsheet.theme-broadsheet-rose .cta {
+  color: #f8ece9;
+  background: #9f3455;
+}
+body.skin-broadsheet.theme-broadsheet-rose .mark {
+  background: linear-gradient(135deg, #9f3455, #215f68);
+  color: #f8ece9;
+}

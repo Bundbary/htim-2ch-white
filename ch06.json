@@ -1,0 +1,591 @@
+{
+  "schemaVersion": "0.1.0",
+  "chapterId": "ch06",
+  "title": "Midwest Nice: Worth Coming Back For",
+  "slug": "midwest-nice-worth-coming-back-for",
+  "navigation": {
+    "linear": true
+  },
+  "pages": [
+    {
+      "id": "midwest-nice-worth-coming-back-for--open",
+      "title": "Midwest Nice: Worth Coming Back For",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO54-RP01-b01",
+      "title": "Ten little ones, stacked up",
+      "templateId": "lh-s01",
+      "objective": "EO-5.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO54-RP01-b02",
+      "title": "A table had a good meal but nothing extraordinary. What makes them decide to come back?",
+      "templateId": "lh-s01",
+      "objective": "EO-5.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO54-RP01-b03",
+      "title": "The night that felt fine and forgettable",
+      "templateId": "lh-s01",
+      "objective": "EO-5.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO54-RP01-b04",
+      "title": "It's never the one big thing",
+      "templateId": "lh-s01",
+      "objective": "EO-5.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO54-RP01-b05",
+      "title": "How the little ones stack up",
+      "templateId": "lh-s01",
+      "objective": "EO-5.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO54-RP01-b06-worked",
+      "title": "Why does Donna's quiet decaf refill matter more than a free dessert?",
+      "templateId": "lh-s01",
+      "objective": "EO-5.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO54-RP01-b06-partial",
+      "title": "A couple mentions it's their anniversary as they sit. Name two small touches that, stacked, would say 'we heard you.'",
+      "templateId": "lh-s01",
+      "objective": "EO-5.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO54-RP01-b06-independent",
+      "title": "In your own words, why do ten small touches beat one big surprise for loyalty?",
+      "templateId": "lh-s01",
+      "objective": "EO-5.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO54-RP01-b07",
+      "title": "A quiet table, an ordinary Tuesday",
+      "templateId": "lh-s01",
+      "objective": "EO-5.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO54-RP01-b09",
+      "title": "What's missing, and what would you change next time?",
+      "templateId": "lh-s01",
+      "objective": "EO-5.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO54-RP01-b10",
+      "title": "Stack one more little one",
+      "templateId": "lh-s01",
+      "objective": "EO-5.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO51-RP02-b01",
+      "title": "The wrong plate, the right moment",
+      "templateId": "lh-s01",
+      "objective": "EO-5.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO51-RP02-b02",
+      "title": "You realize a guest got the wrong order. What's the first thing out of your mouth?",
+      "templateId": "lh-s01",
+      "objective": "EO-5.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO51-RP02-b03",
+      "title": "What a cold fix costs",
+      "templateId": "lh-s01",
+      "objective": "EO-5.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO51-RP02-b04",
+      "title": "Own it before you fix it",
+      "templateId": "lh-s01",
+      "objective": "EO-5.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO51-RP02-b05",
+      "title": "The warm correction",
+      "templateId": "lh-s01",
+      "objective": "EO-5.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO51-RP02-b06-worked",
+      "title": "A guest's steak comes out well-done when they asked for medium. Walk the warm correction.",
+      "templateId": "lh-s01",
+      "objective": "EO-5.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO51-RP02-b06-partial",
+      "title": "A guest's drink was forgotten for ten minutes. Write your opening two sentences.",
+      "templateId": "lh-s01",
+      "objective": "EO-5.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO51-RP02-b06-independent",
+      "title": "A table was seated at a dirty table by mistake. Write a warm correction in two or three sentences.",
+      "templateId": "lh-s01",
+      "objective": "EO-5.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO51-RP02-b07",
+      "title": "Wrong room type at check-in",
+      "templateId": "lh-s01",
+      "objective": "EO-5.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO51-RP02-b09",
+      "title": "You have three seconds and one detail, what do you read, and how do you respond?",
+      "templateId": "lh-s01",
+      "objective": "EO-5.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO51-RP02-b10",
+      "title": "Own it with warmth",
+      "templateId": "lh-s01",
+      "objective": "EO-5.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO52-RP03-b01",
+      "title": "She said fine, her face said otherwise",
+      "templateId": "lh-s01",
+      "objective": "EO-5.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO52-RP03-b02",
+      "title": "A guest says 'everything's fine' but looks unsettled. What's your move?",
+      "templateId": "lh-s01",
+      "objective": "EO-5.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO52-RP03-b03",
+      "title": "The need that went unspoken",
+      "templateId": "lh-s01",
+      "objective": "EO-5.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO52-RP03-b04",
+      "title": "Read the gap, offer the door",
+      "templateId": "lh-s01",
+      "objective": "EO-5.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO52-RP03-b05",
+      "title": "Reading the gap",
+      "templateId": "lh-s01",
+      "objective": "EO-5.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO52-RP03-b06-worked",
+      "title": "A guest says the room is 'fine' but keeps rubbing their temples at check-in. How does Donna read and respond?",
+      "templateId": "lh-s01",
+      "objective": "EO-5.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO52-RP03-b06-partial",
+      "title": "A guest says 'we're good' but the kids are restless and the parents look frazzled. Offer one no-pressure door.",
+      "templateId": "lh-s01",
+      "objective": "EO-5.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO52-RP03-b06-independent",
+      "title": "A guest says the table is fine but keeps eyeing a quieter booth. Write your low-pressure offer.",
+      "templateId": "lh-s01",
+      "objective": "EO-5.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO52-RP03-b07",
+      "title": "A quiet room for the twins' birthday",
+      "templateId": "lh-s01",
+      "objective": "EO-5.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO52-RP03-b09",
+      "title": "You have three seconds and one detail, what do you read, and how do you respond?",
+      "templateId": "lh-s01",
+      "objective": "EO-5.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO52-RP03-b10",
+      "title": "Believe the body, hold the door",
+      "templateId": "lh-s01",
+      "objective": "EO-5.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO53-RP04-b01",
+      "title": "The last thing they hear",
+      "templateId": "lh-s01",
+      "objective": "EO-5.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO53-RP04-b02",
+      "title": "Guests are leaving after a good meal. What's the closing they remember?",
+      "templateId": "lh-s01",
+      "objective": "EO-5.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO53-RP04-b03",
+      "title": "The goodbye that closed the door",
+      "templateId": "lh-s01",
+      "objective": "EO-5.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO53-RP04-b04",
+      "title": "Send them off worth coming back for",
+      "templateId": "lh-s01",
+      "objective": "EO-5.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO53-RP04-b05",
+      "title": "The warm closing line",
+      "templateId": "lh-s01",
+      "objective": "EO-5.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO53-RP04-b06-worked",
+      "title": "An anniversary couple is heading out after dinner. Write Donna's warm close.",
+      "templateId": "lh-s01",
+      "objective": "EO-5.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO53-RP04-b06-partial",
+      "title": "A family with two kids who had birthday sundaes is leaving. Write a warm closing line.",
+      "templateId": "lh-s01",
+      "objective": "EO-5.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO53-RP04-b06-independent",
+      "title": "A solo regular finishes a quiet weekday lunch. Write your warm close.",
+      "templateId": "lh-s01",
+      "objective": "EO-5.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO53-RP04-b07",
+      "title": "Last table on a busy night",
+      "templateId": "lh-s01",
+      "objective": "EO-5.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO53-RP04-b09",
+      "title": "You have three seconds and one detail, what do you read, and how do you close?",
+      "templateId": "lh-s01",
+      "objective": "EO-5.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-EO53-RP04-b10",
+      "title": "Mean the goodbye",
+      "templateId": "lh-s01",
+      "objective": "EO-5.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-TO5-RP05-b01",
+      "title": "Worth coming back for",
+      "templateId": "lh-s01",
+      "objective": "TO-5",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-TO5-RP05-b02",
+      "title": "What makes a guest say a place is 'worth coming back for'?",
+      "templateId": "lh-s01",
+      "objective": "TO-5",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-TO5-RP05-b03",
+      "title": "When the pieces don't come together",
+      "templateId": "lh-s01",
+      "objective": "TO-5",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-TO5-RP05-b04",
+      "title": "Midwest Nice, all of it together",
+      "templateId": "lh-s01",
+      "objective": "TO-5",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-TO5-RP05-b05",
+      "title": "The four moves of Midwest Nice",
+      "templateId": "lh-s01",
+      "objective": "TO-5",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-TO5-RP05-b06-worked",
+      "title": "A couple arrives tired after a long drive, has a good meal, and is heading out. Run all four moves of Midwest Nice.",
+      "templateId": "lh-s01",
+      "objective": "TO-5",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-TO5-RP05-b06-partial",
+      "title": "A family with restless kids is mid-meal and clearly frazzled. Name one small-moment move and one comfort move.",
+      "templateId": "lh-s01",
+      "objective": "TO-5",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-TO5-RP05-b06-independent",
+      "title": "In two or three sentences, describe how you'd run Midwest Nice for a regular's quiet weekday lunch.",
+      "templateId": "lh-s01",
+      "objective": "TO-5",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-TO5-RP05-b07",
+      "title": "The snowstorm short-staffed arrival",
+      "templateId": "lh-s01",
+      "objective": "TO-5",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-TO5-RP05-b09",
+      "title": "You have three seconds and one detail, what do you read, and how do you run Midwest Nice?",
+      "templateId": "lh-s01",
+      "objective": "TO-5",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "MN-TO5-RP05-b10",
+      "title": "Run all four moves",
+      "templateId": "lh-s01",
+      "objective": "TO-5",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "midwest-nice-worth-coming-back-for--close",
+      "title": "Chapter 5 recap",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "bridge-5-6",
+      "title": "Build a story worth telling",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    }
+  ]
+}

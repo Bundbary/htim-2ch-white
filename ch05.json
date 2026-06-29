@@ -1,0 +1,591 @@
+{
+  "schemaVersion": "0.1.0",
+  "chapterId": "ch05",
+  "title": "Open Waters: All Are Welcome",
+  "slug": "open-waters-all-are-welcome",
+  "navigation": {
+    "linear": true
+  },
+  "pages": [
+    {
+      "id": "open-waters-all-are-welcome--open",
+      "title": "Open Waters: All Are Welcome",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-TO4-RP01-b01",
+      "title": "The barrier no one mentioned",
+      "templateId": "lh-s01",
+      "objective": "TO-4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-TO4-RP01-b02",
+      "title": "The family hasn't asked for anything. Priya can see the route to their room has steps. What does she do first?",
+      "templateId": "lh-s01",
+      "objective": "TO-4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-TO4-RP01-b03",
+      "title": "What the unspoken barrier costs",
+      "templateId": "lh-s01",
+      "objective": "TO-4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-TO4-RP01-b04",
+      "title": "Welcome you don't have to ask for",
+      "templateId": "lh-s01",
+      "objective": "TO-4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-TO4-RP01-b05",
+      "title": "Priya's four-step read",
+      "templateId": "lh-s01",
+      "objective": "TO-4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-TO4-RP01-b06-worked",
+      "title": "A guest with a cane arrives for dinner and the only open table is up three steps on the mezzanine.",
+      "templateId": "lh-s01",
+      "objective": "TO-4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-TO4-RP01-b06-partial",
+      "title": "A guest checks in carrying a newborn and two bags, clearly running on no sleep. What's the barrier, and your first move?",
+      "templateId": "lh-s01",
+      "objective": "TO-4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-TO4-RP01-b06-independent",
+      "title": "A guest mentions bright lights give them migraines and asks nothing more. Name the kind of need and your move.",
+      "templateId": "lh-s01",
+      "objective": "TO-4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-TO4-RP01-b07",
+      "title": "The snowstorm arrival at the resort",
+      "templateId": "lh-s01",
+      "objective": "TO-4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-TO4-RP01-b09",
+      "title": "It already went sideways. What is your next move?",
+      "templateId": "lh-s01",
+      "objective": "TO-4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-TO4-RP01-b10",
+      "title": "Your barrier-removing habit",
+      "templateId": "lh-s01",
+      "objective": "TO-4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO41-RP02-b01",
+      "title": "Two hands already reaching",
+      "templateId": "lh-s01",
+      "objective": "EO-4.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO41-RP02-b02",
+      "title": "A guest using a cane pauses at a heavy door. What's the dignified first move?",
+      "templateId": "lh-s01",
+      "objective": "EO-4.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO41-RP02-b03",
+      "title": "What assuming costs the guest",
+      "templateId": "lh-s01",
+      "objective": "EO-4.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO41-RP02-b04",
+      "title": "Offer the help, hand over the choice",
+      "templateId": "lh-s01",
+      "objective": "EO-4.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO41-RP02-b05",
+      "title": "The dignified offer",
+      "templateId": "lh-s01",
+      "objective": "EO-4.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO41-RP02-b06-worked",
+      "title": "A guest who is blind arrives with a guide dog and looks for the restaurant entrance.",
+      "templateId": "lh-s01",
+      "objective": "EO-4.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO41-RP02-b06-partial",
+      "title": "A guest is struggling to read the check in low light and squints at it. What do you ask?",
+      "templateId": "lh-s01",
+      "objective": "EO-4.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO41-RP02-b06-independent",
+      "title": "A guest using a wheelchair approaches a ramp and pauses. You want to help. What's your move?",
+      "templateId": "lh-s01",
+      "objective": "EO-4.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO41-RP02-b07",
+      "title": "The wrong-room recovery",
+      "templateId": "lh-s01",
+      "objective": "EO-4.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO41-RP02-b09",
+      "title": "It already went sideways. What is your next move?",
+      "templateId": "lh-s01",
+      "objective": "EO-4.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO41-RP02-b10",
+      "title": "Your ask-first habit",
+      "templateId": "lh-s01",
+      "objective": "EO-4.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO42-RP03-b01",
+      "title": "Hi guys, all set?",
+      "templateId": "lh-s01",
+      "objective": "EO-4.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO42-RP03-b02",
+      "title": "A host greets a mixed group with \"Hey guys.\" What's the more inclusive opener?",
+      "templateId": "lh-s01",
+      "objective": "EO-4.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO42-RP03-b03",
+      "title": "What the wrong word costs",
+      "templateId": "lh-s01",
+      "objective": "EO-4.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO42-RP03-b04",
+      "title": "Say it the way they'd want to be named",
+      "templateId": "lh-s01",
+      "objective": "EO-4.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO42-RP03-b05",
+      "title": "Reframing the phrase",
+      "templateId": "lh-s01",
+      "objective": "EO-4.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO42-RP03-b06-worked",
+      "title": "A server radios, \"The deaf couple at four needs the check.\" Reframe it.",
+      "templateId": "lh-s01",
+      "objective": "EO-4.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO42-RP03-b06-partial",
+      "title": "A staffer asks a guest's friend, \"Can she manage stairs?\" Rewrite it so it's respectful.",
+      "templateId": "lh-s01",
+      "objective": "EO-4.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO42-RP03-b06-independent",
+      "title": "You're about to greet a table of six adults of mixed genders. Write your opening line.",
+      "templateId": "lh-s01",
+      "objective": "EO-4.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO42-RP03-b07",
+      "title": "The companion at the desk",
+      "templateId": "lh-s01",
+      "objective": "EO-4.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO42-RP03-b09",
+      "title": "It already went sideways. What is your next move?",
+      "templateId": "lh-s01",
+      "objective": "EO-4.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO42-RP03-b10",
+      "title": "Your inclusive-language habit",
+      "templateId": "lh-s01",
+      "objective": "EO-4.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO43-RP04-b01",
+      "title": "Walk it as the guest",
+      "templateId": "lh-s01",
+      "objective": "EO-4.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO43-RP04-b02",
+      "title": "Priya wants to find the barriers in the guest journey. Where should she start looking?",
+      "templateId": "lh-s01",
+      "objective": "EO-4.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO43-RP04-b03",
+      "title": "What an unexamined path costs",
+      "templateId": "lh-s01",
+      "objective": "EO-4.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO43-RP04-b04",
+      "title": "See the path the way a guest meets it",
+      "templateId": "lh-s01",
+      "objective": "EO-4.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO43-RP04-b05",
+      "title": "Mapping the four barriers",
+      "templateId": "lh-s01",
+      "objective": "EO-4.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO43-RP04-b06-worked",
+      "title": "Examine the 'arrival' step for all four barrier types.",
+      "templateId": "lh-s01",
+      "objective": "EO-4.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO43-RP04-b06-partial",
+      "title": "Examine the 'dining room' step. Name one sensory barrier you'd check for.",
+      "templateId": "lh-s01",
+      "objective": "EO-4.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO43-RP04-b06-independent",
+      "title": "Examine the 'booking' step. Name one digital barrier and how you'd confirm it exists.",
+      "templateId": "lh-s01",
+      "objective": "EO-4.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO43-RP04-b07",
+      "title": "The room-type case review",
+      "templateId": "lh-s01",
+      "objective": "EO-4.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO43-RP04-b09",
+      "title": "It already went sideways. What is your next move?",
+      "templateId": "lh-s01",
+      "objective": "EO-4.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO43-RP04-b10",
+      "title": "Your journey-mapping habit",
+      "templateId": "lh-s01",
+      "objective": "EO-4.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO44-RP05-b01",
+      "title": "Not every need shows",
+      "templateId": "lh-s01",
+      "objective": "EO-4.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO44-RP05-b02",
+      "title": "Which of these guests has an accessibility need worth anticipating?",
+      "templateId": "lh-s01",
+      "objective": "EO-4.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO44-RP05-b03",
+      "title": "What seeing only the obvious costs",
+      "templateId": "lh-s01",
+      "objective": "EO-4.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO44-RP05-b04",
+      "title": "Name the four kinds so you can serve them all",
+      "templateId": "lh-s01",
+      "objective": "EO-4.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO44-RP05-b05",
+      "title": "Sorting a need in seconds",
+      "templateId": "lh-s01",
+      "objective": "EO-4.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO44-RP05-b06-worked",
+      "title": "Classify: a guest arrives squinting and mentions they left their reading glasses at home.",
+      "templateId": "lh-s01",
+      "objective": "EO-4.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO44-RP05-b06-partial",
+      "title": "Classify: a guest tells you crowded, loud spaces trigger panic attacks. Which category?",
+      "templateId": "lh-s01",
+      "objective": "EO-4.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO44-RP05-b06-independent",
+      "title": "Classify: a guest checks in with their arm in a sling from surgery two days ago. Which category, and why?",
+      "templateId": "lh-s01",
+      "objective": "EO-4.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO44-RP05-b07",
+      "title": "The twins' birthday request",
+      "templateId": "lh-s01",
+      "objective": "EO-4.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO44-RP05-b09",
+      "title": "It already went sideways. What is your next move?",
+      "templateId": "lh-s01",
+      "objective": "EO-4.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "OW-EO44-RP05-b10",
+      "title": "Your spectrum habit",
+      "templateId": "lh-s01",
+      "objective": "EO-4.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "open-waters-all-are-welcome--close",
+      "title": "Chapter 4 recap",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "bridge-4-5",
+      "title": "Stack the small moments",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    }
+  ]
+}

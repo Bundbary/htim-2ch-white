@@ -1,0 +1,242 @@
+/* ============================================================================
+   SKIN: NEON — synthwave / cyber (futuristic, energetic, bold but coherent)
+   Near-black violet canvas, magenta accent + cyan secondary. Bold geometric
+   Inter with a glowing uppercase eyebrow; dark translucent header with a
+   magenta→cyan hairline; glassy dark cards with a glowing gradient border;
+   a gradient magenta→cyan CTA.
+   ========================================================================== */
+
+body.skin-neon {
+  --lh-surface-strong: #0d0221;          /* near-black with violet hint */
+  --lh-text: #f4f0ff;                    /* near-white */
+  --lh-muted: color-mix(in oklab, #f4f0ff 76%, transparent);
+  --htim-cta: #ff2bd6;                   /* magenta accent */
+  --neon-cyan: #2bf0ff;                  /* cyan secondary */
+  --lh-card: color-mix(in oklab, #0d0221 64%, transparent);
+  --lh-header: color-mix(in oklab, #0d0221 72%, transparent);
+  --lh-border: color-mix(in oklab, #ff2bd6 40%, transparent);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+body.skin-neon .lh-brand,
+body.skin-neon .lh-eyebrow,
+body.skin-neon h1,
+body.skin-neon .lh-body,
+body.skin-neon .lh-cta,
+body.skin-neon #lh-navbar button,
+body.skin-neon #lh-navlabel {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* chrome: dark translucent header with a magenta→cyan gradient hairline */
+body.skin-neon .lh-header {
+  position: fixed;
+  background: var(--lh-header);
+  backdrop-filter: blur(12px);
+  border: none;
+}
+body.skin-neon .lh-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: linear-gradient(90deg, var(--htim-cta), var(--neon-cyan));
+}
+body.skin-neon .lh-brand { font-weight: 800; letter-spacing: .14em; }
+body.skin-neon .lh-progress { font-size: .82rem; letter-spacing: .08em; }
+body.skin-neon .lh-menu {
+  border-radius: 8px;
+  border-color: color-mix(in oklab, var(--neon-cyan) 50%, transparent);
+  text-transform: uppercase; letter-spacing: .12em; font-size: .76rem; font-weight: 700;
+}
+
+/* hero: dark scrim with a magenta→cyan diagonal gradient tint over the photo */
+body.skin-neon .lh-hero {
+  align-items: end; justify-items: start;
+  background-image:
+    linear-gradient(135deg,
+      color-mix(in oklab, var(--htim-cta) calc(26% * var(--lh-tint,100)/100), transparent),
+      color-mix(in oklab, var(--neon-cyan) calc(22% * var(--lh-tint,100)/100), transparent)),
+    linear-gradient(180deg,
+      color-mix(in oklab, #0d0221 calc(55% * var(--lh-tint,100)/100), transparent),
+      color-mix(in oklab, #0d0221 calc(86% * var(--lh-tint,100)/100), transparent)),
+    var(--lh-hero-bg-image);
+  background-size: auto, auto, var(--lh-hero-bg-size);
+  background-position: center, center, var(--lh-hero-bg-pos);
+  background-repeat: no-repeat;
+}
+
+/* card: glassy dark, translucent + blur, glowing magenta/cyan border */
+body.skin-neon {
+  --lh-card-base: #0d0221; --lh-card-opacity: 64%;
+  --lh-card-blur: blur(14px);
+  --lh-card-border: 1px solid var(--lh-border);
+  --lh-card-shadow:
+    0 0 0 1px color-mix(in oklab, var(--neon-cyan) 30%, transparent),
+    0 0 24px color-mix(in oklab, var(--htim-cta) 38%, transparent),
+    0 20px 60px rgba(0,0,0,.55);
+}
+body.skin-neon .lh-card {
+  border-radius: 16px;
+  width: min(620px, 100%);
+  padding: clamp(20px, min(3.8vw, 3.8vh), 48px);
+}
+body.skin-neon .lh-eyebrow {
+  color: var(--neon-cyan);
+  text-transform: uppercase; letter-spacing: .2em;
+  font-size: .76rem; font-weight: 700;
+  text-shadow: 0 0 10px color-mix(in oklab, var(--neon-cyan) 70%, transparent);
+}
+body.skin-neon h1 {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 800; letter-spacing: .005em;
+  font-size: clamp(1.7rem, min(4.8vw, 5.6vh), 3.5rem); line-height: 1.06;
+  text-shadow: 0 0 18px color-mix(in oklab, var(--htim-cta) 40%, transparent);
+}
+body.skin-neon .lh-body {
+  font-size: clamp(.95rem, min(1.8vw, 2.1vh), 1.15rem);
+  line-height: 1.5; max-width: 54ch; color: var(--lh-muted);
+}
+
+/* CTA: gradient magenta→cyan fill, bold, glowing */
+body.skin-neon .lh-cta {
+  background: linear-gradient(90deg, var(--htim-cta), var(--neon-cyan));
+  color: #0d0221;
+  border: none; border-radius: 10px;
+  font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  padding: .7rem 1.5rem;
+  box-shadow: 0 0 22px color-mix(in oklab, var(--htim-cta) 55%, transparent);
+}
+body.skin-neon .lh-cta:hover:not(:disabled) {
+  box-shadow: 0 0 34px color-mix(in oklab, var(--neon-cyan) 60%, transparent);
+}
+
+/* nav: dark translucent with a glowing top hairline */
+body.skin-neon #lh-navbar {
+  background: var(--lh-header);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid color-mix(in oklab, var(--neon-cyan) 36%, transparent);
+}
+body.skin-neon #lh-navbar button {
+  background: color-mix(in oklab, #f4f0ff 6%, transparent);
+  border-color: var(--lh-border);
+  border-radius: 8px; font-weight: 700;
+}
+body.skin-neon #lh-navlabel { opacity: .85; letter-spacing: .06em; }
+
+/* Skin-local theme variants — generated for layout-library exploration.
+   These do not modify the base htim-* themes; each selector is scoped to this skin. */
+body.skin-neon.theme-neon-cyber {
+  --lh-surface-strong: #07021a;
+  --lh-text: #f5f3ff;
+  --lh-muted: color-mix(in oklab, #f5f3ff 72%, transparent);
+  --lh-card-base: #120633;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #120633 92%, transparent);
+  --lh-header: color-mix(in oklab, #120633 94%, transparent);
+  --lh-border: color-mix(in oklab, #00e5ff 55%, transparent);
+  --lh-accent: #00e5ff;
+  --htim-cta: #00e5ff;
+  --lh-logo-color: #00e5ff;
+  --skin-theme-accent-2: #ff2bd6;
+  background: #07021a;
+  color: #f5f3ff;
+}
+body.skin-neon.theme-neon-cyber .lh-header,
+body.skin-neon.theme-neon-cyber #lh-navbar {
+  background: color-mix(in oklab, #120633 96%, transparent);
+  color: #f5f3ff;
+  border-color: color-mix(in oklab, #00e5ff 70%, transparent);
+}
+body.skin-neon.theme-neon-cyber .lh-card,
+body.skin-neon.theme-neon-cyber .card,
+body.skin-neon.theme-neon-cyber .panel {
+  background: color-mix(in oklab, #120633 94%, transparent);
+  color: #f5f3ff;
+  border-color: color-mix(in oklab, #00e5ff 70%, transparent);
+}
+body.skin-neon.theme-neon-cyber h1,
+body.skin-neon.theme-neon-cyber .display,
+body.skin-neon.theme-neon-cyber .lh-brand,
+body.skin-neon.theme-neon-cyber #lh-navlabel { color: #f5f3ff; }
+body.skin-neon.theme-neon-cyber .lh-body,
+body.skin-neon.theme-neon-cyber .body,
+body.skin-neon.theme-neon-cyber .navtitle { color: color-mix(in oklab, #f5f3ff 78%, transparent); }
+body.skin-neon.theme-neon-cyber .lh-eyebrow,
+body.skin-neon.theme-neon-cyber .eyebrow,
+body.skin-neon.theme-neon-cyber .lh-progress { color: #00e5ff; }
+body.skin-neon.theme-neon-cyber .lh-cta,
+body.skin-neon.theme-neon-cyber .cta,
+body.skin-neon.theme-neon-cyber .pill,
+body.skin-neon.theme-neon-cyber .choice,
+body.skin-neon.theme-neon-cyber .option,
+body.skin-neon.theme-neon-cyber #lh-navbar button {
+  color: #f5f3ff;
+  background: color-mix(in oklab, #00e5ff 16%, transparent);
+  border-color: color-mix(in oklab, #00e5ff 70%, transparent);
+}
+body.skin-neon.theme-neon-cyber .lh-cta,
+body.skin-neon.theme-neon-cyber .cta {
+  color: #07021a;
+  background: #00e5ff;
+}
+body.skin-neon.theme-neon-cyber .mark {
+  background: linear-gradient(135deg, #00e5ff, #ff2bd6);
+  color: #07021a;
+}
+
+body.skin-neon.theme-neon-acid {
+  --lh-surface-strong: #08110a;
+  --lh-text: #f6ffe8;
+  --lh-muted: color-mix(in oklab, #f6ffe8 72%, transparent);
+  --lh-card-base: #102015;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #102015 92%, transparent);
+  --lh-header: color-mix(in oklab, #102015 94%, transparent);
+  --lh-border: color-mix(in oklab, #baff29 55%, transparent);
+  --lh-accent: #baff29;
+  --htim-cta: #baff29;
+  --lh-logo-color: #baff29;
+  --skin-theme-accent-2: #ff4fd8;
+  background: #08110a;
+  color: #f6ffe8;
+}
+body.skin-neon.theme-neon-acid .lh-header,
+body.skin-neon.theme-neon-acid #lh-navbar {
+  background: color-mix(in oklab, #102015 96%, transparent);
+  color: #f6ffe8;
+  border-color: color-mix(in oklab, #baff29 70%, transparent);
+}
+body.skin-neon.theme-neon-acid .lh-card,
+body.skin-neon.theme-neon-acid .card,
+body.skin-neon.theme-neon-acid .panel {
+  background: color-mix(in oklab, #102015 94%, transparent);
+  color: #f6ffe8;
+  border-color: color-mix(in oklab, #baff29 70%, transparent);
+}
+body.skin-neon.theme-neon-acid h1,
+body.skin-neon.theme-neon-acid .display,
+body.skin-neon.theme-neon-acid .lh-brand,
+body.skin-neon.theme-neon-acid #lh-navlabel { color: #f6ffe8; }
+body.skin-neon.theme-neon-acid .lh-body,
+body.skin-neon.theme-neon-acid .body,
+body.skin-neon.theme-neon-acid .navtitle { color: color-mix(in oklab, #f6ffe8 78%, transparent); }
+body.skin-neon.theme-neon-acid .lh-eyebrow,
+body.skin-neon.theme-neon-acid .eyebrow,
+body.skin-neon.theme-neon-acid .lh-progress { color: #baff29; }
+body.skin-neon.theme-neon-acid .lh-cta,
+body.skin-neon.theme-neon-acid .cta,
+body.skin-neon.theme-neon-acid .pill,
+body.skin-neon.theme-neon-acid .choice,
+body.skin-neon.theme-neon-acid .option,
+body.skin-neon.theme-neon-acid #lh-navbar button {
+  color: #f6ffe8;
+  background: color-mix(in oklab, #baff29 16%, transparent);
+  border-color: color-mix(in oklab, #baff29 70%, transparent);
+}
+body.skin-neon.theme-neon-acid .lh-cta,
+body.skin-neon.theme-neon-acid .cta {
+  color: #08110a;
+  background: #baff29;
+}
+body.skin-neon.theme-neon-acid .mark {
+  background: linear-gradient(135deg, #baff29, #ff4fd8);
+  color: #08110a;
+}

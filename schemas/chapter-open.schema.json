@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "templateId": "chapter-open",
+  "label": "Chapter open",
+  "version": "0.1.0",
+  "description": "Opening scene for a chapter — full-bleed hero (real-location photo, focal-framed) + editorial text + primary CTA. Content authored theme-agnostic.",
+  "styles": ["cinematic", "editorial", "split"],
+  "layouts": ["centered", "lower-left-editorial", "split", "card", "band", "minimal"],
+  "slots": {
+    "content.eyebrow": { "type": "string", "required": true, "label": "Eyebrow", "translatable": true, "recommendedLength": 48 },
+    "content.headline": { "type": "string", "required": true, "label": "Headline", "translatable": true, "recommendedLength": 80 },
+    "content.body": { "type": "string", "required": true, "label": "Body", "translatable": true, "recommendedLength": 320 },
+    "content.cta": { "type": "string", "required": false, "label": "CTA label", "translatable": true, "recommendedLength": 24 },
+    "images.hero.background": {
+      "type": "media", "required": true, "label": "Hero background", "mode": "background-cover",
+      "realLocation": true, "allowOutpaint": false,
+      "a11y": { "requiredAlt": true },
+      "fields": { "src": "string", "alt": "string", "focalPoint": { "x": "number", "y": "number" } }
+    }
+  }
+}

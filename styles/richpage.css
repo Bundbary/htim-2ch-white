@@ -1,0 +1,103 @@
+/* rich-page template — scrollable block arc. Uses engine theme/skin tokens so skins restyle it. */
+.lh-richpage { display: flex; flex-direction: column; min-height: 100%; }
+.lh-richpage .lh-rich {
+  flex: 1; overflow-y: auto; width: min(760px, 100%); margin: 0 auto;
+  padding: clamp(16px, 4vw, 40px) clamp(16px, 5vw, 48px) 96px;
+  color: var(--lh-text, #0b2545);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex; flex-direction: column; gap: clamp(20px, 4vw, 40px);
+}
+.lh-rich .rb-screen-title { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; opacity: .55; margin: 0; }
+.lh-rich h1 { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(1.7rem, 4.5vw, 2.6rem); line-height: 1.12; margin: 0 0 .3em; }
+.lh-rich h2 { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(1.3rem, 3.4vw, 1.8rem); line-height: 1.18; margin: 0 0 .4em; }
+.lh-rich p { line-height: 1.55; margin: 0 0 .6em; }
+.lh-rich .rb-kicker { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--htim-cta, #f4a261); margin: 0 0 .3em; }
+.lh-rich .rb-prompt { font-size: 1.1rem; font-weight: 600; }
+.lh-rich .rb { scroll-margin-top: 12px; }
+
+/* card-ish blocks sit on a faint surface so the arc reads as distinct beats */
+.rb-stakes, .rb-concept, .rb-framework, .rb-worked, .rb-scenario, .rb-check, .rb-commitment {
+  background: color-mix(in oklab, var(--lh-surface-strong, #0b2545) 6%, transparent);
+  border: 1px solid color-mix(in oklab, var(--lh-text, #0b2545) 12%, transparent);
+  border-radius: 14px; padding: clamp(16px, 3vw, 26px);
+}
+
+/* hero */
+.rb-hero { position: relative; border-radius: 16px; overflow: hidden; min-height: 300px; display: flex; align-items: flex-end; color: #fff; }
+.rb-hero .rb-hero-bg { position: absolute; inset: 0; margin: 0; }
+.rb-hero .rb-hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+.rb-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.72), rgba(0,0,0,.15) 60%, transparent); }
+.rb-hero .rb-hero-text { position: relative; z-index: 1; padding: clamp(18px, 4vw, 34px);
+  /* panel opacity/blur ride the shared card tokens; default transparent → the ::after scrim governs
+     (unchanged look) until the author dials in a navy backing + frost via the panel sliders. */
+  background: var(--lh-panel-surface, transparent); border-radius: 14px;
+  -webkit-backdrop-filter: var(--lh-panel-blur, none); backdrop-filter: var(--lh-panel-blur, none); }
+.rb-hero h1 { color: #fff; }
+.rb-hero .rb-deck { font-size: 1.05rem; opacity: .92; }
+.rb-hero .rb-protag { font-size: .85rem; opacity: .8; margin: 0; }
+
+/* images */
+.rb-img { margin: .4em 0 0; border-radius: 10px; overflow: hidden; }
+.rb-img img { display: block; width: 100%; height: auto; }
+.rb-img-full img { aspect-ratio: 16/9; object-fit: cover; }
+
+/* prediction / scenario / graded options */
+.rb-opt { display: block; width: 100%; text-align: left; cursor: pointer; margin: .35em 0; padding: .7em .9em;
+  border: 1px solid color-mix(in oklab, var(--lh-text,#0b2545) 22%, transparent); border-radius: 10px;
+  background: color-mix(in oklab, #fff 50%, transparent); color: inherit; font: inherit; transition: border-color .15s, background .15s; }
+.rb-opt:hover { border-color: var(--htim-cta, #f4a261); }
+.rb-opt.open { border-color: var(--htim-cta, #f4a261); background: color-mix(in oklab, var(--htim-cta,#f4a261) 8%, transparent); }
+.rb-opt-label { display: block; font-weight: 600; }
+.rb-reveal { display: block; margin-top: .5em; font-size: .92rem; opacity: .9; }
+.rb-opt-scenario .rb-because { display: block; margin-bottom: .35em; }
+.rb-opt-scenario .rb-then { display: block; }
+.rb-opt.rb-strong { border-color: var(--htim-success, #2a9d8f); }
+.rb-opt-graded.rb-right { border-color: var(--htim-success, #2a9d8f); background: color-mix(in oklab, var(--htim-success,#2a9d8f) 12%, transparent); }
+.rb-opt-graded.rb-wrong { border-color: #e76f51; background: color-mix(in oklab, #e76f51 12%, transparent); }
+
+/* stats */
+.rb-stats { display: flex; flex-wrap: wrap; gap: 16px; margin-top: .8em; }
+.rb-stat { flex: 1 1 200px; border-left: 3px solid var(--htim-cta, #f4a261); padding-left: 12px; }
+.rb-stat-v { font-size: 1.9rem; font-weight: 800; font-family: "Source Serif 4", Georgia, serif; }
+.rb-stat-l { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+
+/* concept / framework / quotes */
+.rb-objective { font-size: .95rem; } .rb-objective span { font-weight: 700; }
+.rb-pullquote, .rb-breath blockquote { font-family: "Source Serif 4", Georgia, serif; font-size: 1.2rem; font-style: italic;
+  border-left: 3px solid var(--htim-cta, #f4a261); padding-left: 14px; margin: .6em 0; }
+.rb-breath { text-align: center; padding: clamp(20px,5vw,48px) 0; }
+.rb-breath blockquote { border: 0; font-size: clamp(1.3rem, 3.6vw, 1.9rem); max-width: 28ch; margin-inline: auto; }
+.rb-model { background: color-mix(in oklab, var(--htim-cta,#f4a261) 9%, transparent); border-radius: 10px; padding: 12px 14px; margin: .6em 0; }
+.rb-model-t { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; margin: 0 0 .3em; }
+.rb-why summary, .rb-remediation summary { cursor: pointer; font-weight: 600; font-size: .9rem; }
+.rb-steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.rb-steps li { display: flex; gap: 12px; }
+.rb-step-n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--htim-cta,#f4a261); color: #0b2545; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.rb-steps p { margin: .15em 0 0; opacity: .9; }
+
+/* practice tiers + inputs */
+.rb-tier { padding: .6em 0; border-top: 1px dashed color-mix(in oklab, var(--lh-text,#0b2545) 18%, transparent); }
+.rb-tier:first-of-type { border-top: 0; }
+.rb-tier-l { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; opacity: .65; margin: 0 0 .2em; }
+.rb-hint { font-size: .9rem; opacity: .75; }
+.rb-input { width: 100%; box-sizing: border-box; font: inherit; padding: .5em .6em; border-radius: 8px;
+  border: 1px solid color-mix(in oklab, var(--lh-text,#0b2545) 25%, transparent); background: color-mix(in oklab, #fff 60%, transparent); color: inherit; }
+.rb-revealbtn { margin-top: .5em; font: inherit; font-size: .85rem; cursor: pointer; padding: .35em .7em; border-radius: 8px;
+  border: 1px solid var(--htim-cta,#f4a261); background: transparent; color: inherit; }
+.rb-answer { margin-top: .5em; background: color-mix(in oklab, var(--htim-success,#2a9d8f) 10%, transparent); border-radius: 8px; padding: 10px 12px; }
+.rb-answer-l { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; opacity: .7; margin: 0 0 .2em; }
+.rb-graded { margin-top: .8em; } .rb-graded-l { font-weight: 600; margin-bottom: .3em; }
+.rb-question { font-weight: 600; }
+
+/* commitment */
+.rb-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: .4em 0; }
+.rb-chip { font-size: .82rem; border: 1px solid color-mix(in oklab, var(--lh-text,#0b2545) 25%, transparent); border-radius: 999px; padding: 4px 11px; }
+.rb-leadin { font-weight: 600; }
+
+/* advance */
+.lh-rich-advance { position: sticky; bottom: 0; padding: 14px; text-align: center; background: linear-gradient(0deg, var(--lh-surface-strong,#0b2545), transparent); }
+.lh-richpage .lh-cta { font: inherit; font-weight: 700; cursor: pointer; padding: .7em 1.6em; border-radius: 10px; border: 0; background: var(--htim-cta,#f4a261); color: #0b2545; }
+
+/* Engage framing screens (chapter_open/close, between_chapter, conclusion, completion, final_assessment) */
+.rb-frame { padding: clamp(20px, 4vw, 40px); }
+.rb-frame-h { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.12; margin: .15em 0 .5em; }

@@ -1,0 +1,37 @@
+{
+  "_about": "Drive + expectations for htim-fixture-2q.json. Not consumed by the engine — consumed by the test driver (yoga1 module test) and win1's C5 auto-driver / parity oracle. `drive` = which option id to pick per question per attempt; `expect.intents` = the emitTracking lifecycle to assert (mountAssessment-contract-v1 §6); `expect.scorm` = the cmi.* end-state the LMS shim must see (the SCORM-1.2 nuance: a later `completed` must NOT overwrite passed/failed).",
+
+  "masteryScorePct": 100,
+  "maxRetakes": 1,
+
+  "drive": {
+    "attempt1": { "q1": "a", "q2": "a" },
+    "attempt2": { "q1": "a", "q2": "b" }
+  },
+
+  "expect": {
+    "attempt1": {
+      "result": { "correctCount": 1, "score": { "raw": 1, "min": 0, "max": 2, "scaled": 0.5 }, "passed": false, "completed": false },
+      "intents": [
+        { "verb": "attempted", "object": { "type": "quiz" } },
+        { "verb": "answered", "object": { "type": "interaction", "id": "q1" }, "result": { "success": true } },
+        { "verb": "answered", "object": { "type": "interaction", "id": "q2" }, "result": { "success": false } },
+        { "verb": "scored", "object": { "type": "quiz" }, "result": { "score": { "raw": 1, "min": 0, "max": 2, "scaled": 0.5 } } },
+        { "verb": "failed", "object": { "type": "quiz" }, "result": { "success": false }, "affectsCompletion": true }
+      ],
+      "scorm": { "lesson_status": "failed", "score": { "raw": 1, "min": 0, "max": 2 }, "no_completion_overwrite": true }
+    },
+    "attempt2": {
+      "result": { "correctCount": 2, "score": { "raw": 2, "min": 0, "max": 2, "scaled": 1.0 }, "passed": true, "completed": true },
+      "intents": [
+        { "verb": "attempted", "object": { "type": "quiz" } },
+        { "verb": "answered", "object": { "type": "interaction", "id": "q1" }, "result": { "success": true } },
+        { "verb": "answered", "object": { "type": "interaction", "id": "q2" }, "result": { "success": true } },
+        { "verb": "scored", "object": { "type": "quiz" }, "result": { "score": { "raw": 2, "min": 0, "max": 2, "scaled": 1.0 } } },
+        { "verb": "passed", "object": { "type": "quiz" }, "result": { "success": true }, "affectsCompletion": true },
+        { "verb": "completed", "object": { "type": "quiz" }, "result": { "completion": true }, "affectsCompletion": true }
+      ],
+      "scorm": { "lesson_status": "passed", "score": { "raw": 2, "min": 0, "max": 2 } }
+    }
+  }
+}

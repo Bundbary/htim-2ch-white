@@ -1,0 +1,222 @@
+/* ============================================================================
+   SKIN: VAPOR — dreamy glassmorphism, soft pastels, airy and calming
+   Lavender / peach / mint pastel wash; deep-plum text. Frosted translucent
+   glass chrome (backdrop blur, semi-transparent white), big rounding. Hero photo
+   behind a low-opacity multi-stop pastel gradient. Light airy Inter type.
+   ========================================================================== */
+
+body.skin-vapor {
+  --lh-surface-strong: #f3edff;
+  --lh-text: #3d2c52;
+  --lh-muted: #6b5a82;
+  --lh-card: rgba(255,255,255,.55);
+  --lh-border: rgba(255,255,255,.6);
+  --htim-cta: #c8b6ff;
+  --vp-lav: #c8b6ff;
+  --vp-peach: #ffd6c0;
+  --vp-mint: #c0f0e0;
+}
+
+/* chrome: frosted glass, soft */
+body.skin-vapor .lh-header {
+  background: rgba(255,255,255,.35);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,.5);
+}
+body.skin-vapor .lh-brand { font-weight: 600; color: var(--lh-text); }
+body.skin-vapor .lh-logo { --lh-logo-color: #8a6fc4; }
+body.skin-vapor .lh-progress { font-weight: 500; color: var(--lh-muted); }
+body.skin-vapor .lh-menu {
+  background: rgba(255,255,255,.45);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 18px; color: var(--lh-text); font-weight: 500;
+}
+
+/* hero: photo behind a soft low-opacity lavender -> peach -> mint wash */
+body.skin-vapor .lh-hero {
+  align-items: center;
+  background-image:
+    linear-gradient(135deg,
+      color-mix(in oklab, var(--vp-lav) calc(45% * var(--lh-tint,100)/100), transparent),
+      color-mix(in oklab, var(--vp-peach) calc(38% * var(--lh-tint,100)/100), transparent) 50%,
+      color-mix(in oklab, var(--vp-mint) calc(45% * var(--lh-tint,100)/100), transparent)),
+    var(--lh-hero-bg-image);
+  background-size: auto, var(--lh-hero-bg-size);
+  background-position: center, var(--lh-hero-bg-pos);
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* card: frosted glass, very rounded, soft shadow + subtle border */
+body.skin-vapor {
+  --lh-card-base: #fff; --lh-card-opacity: 50%;
+  --lh-card-blur: blur(22px) saturate(1.3);
+  --lh-card-border: 1px solid rgba(255,255,255,.65);
+  --lh-card-shadow: 0 18px 50px rgba(120,90,180,.22);
+}
+body.skin-vapor .lh-card {
+  border-radius: 28px;
+  padding: clamp(22px, min(3.8vw, 3.8vh), 48px);
+}
+body.skin-vapor .lh-eyebrow {
+  color: var(--lh-muted); font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase;
+  font-size: .74rem; opacity: .9;
+}
+body.skin-vapor h1 {
+  font-family: 'Inter', system-ui, sans-serif; font-weight: 600;
+  color: var(--lh-text);
+  font-size: clamp(1.6rem, min(4.6vw, 5.4vh), 3.5rem);
+  line-height: 1.08; letter-spacing: -.01em;
+}
+body.skin-vapor .lh-body {
+  color: var(--lh-text); font-weight: 400;
+  font-size: clamp(.95rem, min(1.8vw, 2.2vh), 1.15rem);
+  max-width: 54ch; line-height: 1.6; opacity: .92;
+}
+
+/* CTA: soft frosted pastel gradient */
+body.skin-vapor .lh-cta {
+  background: linear-gradient(120deg, var(--vp-lav), var(--vp-peach));
+  color: #3d2c52; font-weight: 600;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 22px;
+  box-shadow: 0 8px 22px rgba(120,90,180,.25);
+  padding: .7rem 1.5rem;
+  transition: transform .15s, box-shadow .15s;
+}
+body.skin-vapor .lh-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(120,90,180,.32); }
+
+/* nav: frosted footer */
+body.skin-vapor #lh-navbar {
+  background: rgba(255,255,255,.35);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255,255,255,.5);
+}
+body.skin-vapor #lh-navbar button {
+  background: rgba(255,255,255,.45);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 18px; color: var(--lh-text); font-weight: 500;
+}
+body.skin-vapor #lh-navlabel { font-weight: 500; color: var(--lh-muted); }
+
+/* Skin-local theme variants — generated for layout-library exploration.
+   These do not modify the base htim-* themes; each selector is scoped to this skin. */
+body.skin-vapor.theme-vapor-dawn {
+  --lh-surface-strong: #f7e9ff;
+  --lh-text: #24153d;
+  --lh-muted: color-mix(in oklab, #24153d 72%, transparent);
+  --lh-card-base: #fff7ff;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #fff7ff 92%, transparent);
+  --lh-header: color-mix(in oklab, #fff7ff 94%, transparent);
+  --lh-border: color-mix(in oklab, #ff7ad9 55%, transparent);
+  --lh-accent: #ff7ad9;
+  --htim-cta: #ff7ad9;
+  --lh-logo-color: #ff7ad9;
+  --skin-theme-accent-2: #67e8f9;
+  background: #f7e9ff;
+  color: #24153d;
+}
+body.skin-vapor.theme-vapor-dawn .lh-header,
+body.skin-vapor.theme-vapor-dawn #lh-navbar {
+  background: color-mix(in oklab, #fff7ff 96%, transparent);
+  color: #24153d;
+  border-color: color-mix(in oklab, #ff7ad9 70%, transparent);
+}
+body.skin-vapor.theme-vapor-dawn .lh-card,
+body.skin-vapor.theme-vapor-dawn .card,
+body.skin-vapor.theme-vapor-dawn .panel {
+  background: color-mix(in oklab, #fff7ff 94%, transparent);
+  color: #24153d;
+  border-color: color-mix(in oklab, #ff7ad9 70%, transparent);
+}
+body.skin-vapor.theme-vapor-dawn h1,
+body.skin-vapor.theme-vapor-dawn .display,
+body.skin-vapor.theme-vapor-dawn .lh-brand,
+body.skin-vapor.theme-vapor-dawn #lh-navlabel { color: #24153d; }
+body.skin-vapor.theme-vapor-dawn .lh-body,
+body.skin-vapor.theme-vapor-dawn .body,
+body.skin-vapor.theme-vapor-dawn .navtitle { color: color-mix(in oklab, #24153d 78%, transparent); }
+body.skin-vapor.theme-vapor-dawn .lh-eyebrow,
+body.skin-vapor.theme-vapor-dawn .eyebrow,
+body.skin-vapor.theme-vapor-dawn .lh-progress { color: #ff7ad9; }
+body.skin-vapor.theme-vapor-dawn .lh-cta,
+body.skin-vapor.theme-vapor-dawn .cta,
+body.skin-vapor.theme-vapor-dawn .pill,
+body.skin-vapor.theme-vapor-dawn .choice,
+body.skin-vapor.theme-vapor-dawn .option,
+body.skin-vapor.theme-vapor-dawn #lh-navbar button {
+  color: #24153d;
+  background: color-mix(in oklab, #ff7ad9 16%, transparent);
+  border-color: color-mix(in oklab, #ff7ad9 70%, transparent);
+}
+body.skin-vapor.theme-vapor-dawn .lh-cta,
+body.skin-vapor.theme-vapor-dawn .cta {
+  color: #f7e9ff;
+  background: #ff7ad9;
+}
+body.skin-vapor.theme-vapor-dawn .mark {
+  background: linear-gradient(135deg, #ff7ad9, #67e8f9);
+  color: #f7e9ff;
+}
+
+body.skin-vapor.theme-vapor-dusk {
+  --lh-surface-strong: #16102b;
+  --lh-text: #f2e8ff;
+  --lh-muted: color-mix(in oklab, #f2e8ff 72%, transparent);
+  --lh-card-base: #241a42;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #241a42 92%, transparent);
+  --lh-header: color-mix(in oklab, #241a42 94%, transparent);
+  --lh-border: color-mix(in oklab, #a78bfa 55%, transparent);
+  --lh-accent: #a78bfa;
+  --htim-cta: #a78bfa;
+  --lh-logo-color: #a78bfa;
+  --skin-theme-accent-2: #22d3ee;
+  background: #16102b;
+  color: #f2e8ff;
+}
+body.skin-vapor.theme-vapor-dusk .lh-header,
+body.skin-vapor.theme-vapor-dusk #lh-navbar {
+  background: color-mix(in oklab, #241a42 96%, transparent);
+  color: #f2e8ff;
+  border-color: color-mix(in oklab, #a78bfa 70%, transparent);
+}
+body.skin-vapor.theme-vapor-dusk .lh-card,
+body.skin-vapor.theme-vapor-dusk .card,
+body.skin-vapor.theme-vapor-dusk .panel {
+  background: color-mix(in oklab, #241a42 94%, transparent);
+  color: #f2e8ff;
+  border-color: color-mix(in oklab, #a78bfa 70%, transparent);
+}
+body.skin-vapor.theme-vapor-dusk h1,
+body.skin-vapor.theme-vapor-dusk .display,
+body.skin-vapor.theme-vapor-dusk .lh-brand,
+body.skin-vapor.theme-vapor-dusk #lh-navlabel { color: #f2e8ff; }
+body.skin-vapor.theme-vapor-dusk .lh-body,
+body.skin-vapor.theme-vapor-dusk .body,
+body.skin-vapor.theme-vapor-dusk .navtitle { color: color-mix(in oklab, #f2e8ff 78%, transparent); }
+body.skin-vapor.theme-vapor-dusk .lh-eyebrow,
+body.skin-vapor.theme-vapor-dusk .eyebrow,
+body.skin-vapor.theme-vapor-dusk .lh-progress { color: #a78bfa; }
+body.skin-vapor.theme-vapor-dusk .lh-cta,
+body.skin-vapor.theme-vapor-dusk .cta,
+body.skin-vapor.theme-vapor-dusk .pill,
+body.skin-vapor.theme-vapor-dusk .choice,
+body.skin-vapor.theme-vapor-dusk .option,
+body.skin-vapor.theme-vapor-dusk #lh-navbar button {
+  color: #f2e8ff;
+  background: color-mix(in oklab, #a78bfa 16%, transparent);
+  border-color: color-mix(in oklab, #a78bfa 70%, transparent);
+}
+body.skin-vapor.theme-vapor-dusk .lh-cta,
+body.skin-vapor.theme-vapor-dusk .cta {
+  color: #16102b;
+  background: #a78bfa;
+}
+body.skin-vapor.theme-vapor-dusk .mark {
+  background: linear-gradient(135deg, #a78bfa, #22d3ee);
+  color: #16102b;
+}

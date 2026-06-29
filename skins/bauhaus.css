@@ -1,0 +1,226 @@
+/* ============================================================================
+   SKIN: BAUHAUS — geometric modernism, primary blocks, asymmetric accents
+   Off-white ground; primary red / blue / yellow + black. Flat color-block hero
+   scrim (a solid primary band, not a gradient). Cards carry a thick colored TOP
+   bar and a geometric ::before circle. Eyebrow in a color block; squared CTA.
+   ========================================================================== */
+
+body.skin-bauhaus {
+  --lh-surface-strong: #f4f1ea;
+  --lh-text: #1a1a1a;
+  --lh-muted: #1d3557;
+  --lh-card: #ffffff;
+  --lh-border: #1a1a1a;
+  --htim-cta: #e63946;
+  --bh-red: #e63946;
+  --bh-blue: #1d3557;
+  --bh-yellow: #f4c430;
+}
+
+/* chrome: structured, black rule, color accent */
+body.skin-bauhaus .lh-header {
+  background: #f4f1ea; backdrop-filter: none;
+  border-bottom: 3px solid #1a1a1a;
+}
+body.skin-bauhaus .lh-brand { font-weight: 800; letter-spacing: -.01em; }
+body.skin-bauhaus .lh-logo { --lh-logo-color: #e63946; }
+body.skin-bauhaus .lh-progress {
+  font-weight: 800; color: #fff;
+  background: var(--bh-blue); padding: .25rem .55rem; border-radius: 0;
+}
+body.skin-bauhaus .lh-menu {
+  background: var(--bh-yellow); color: #1a1a1a;
+  border: 2px solid #1a1a1a; border-radius: 0;
+  font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+}
+
+/* hero: photo under a FLAT primary color-block band (bottom), not a soft gradient */
+body.skin-bauhaus .lh-hero {
+  align-items: end; justify-items: start;
+  background-image:
+    linear-gradient(0deg, color-mix(in oklab, var(--bh-blue) calc(90% * var(--lh-tint,100)/100), transparent) 0 30%, transparent 30%),
+    var(--lh-hero-bg-image);
+  background-size: auto, var(--lh-hero-bg-size);
+  background-position: bottom, var(--lh-hero-bg-pos);
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* card: white, thick colored TOP bar, asymmetric geometric circle accent */
+body.skin-bauhaus {
+  --lh-card-base: #fff; --lh-card-opacity: 100%;
+  --lh-card-blur: none;
+  --lh-card-border: 2px solid #1a1a1a;
+  --lh-card-border-t: 12px solid var(--bh-red);
+  --lh-card-shadow: 8px 8px 0 var(--bh-yellow);
+}
+body.skin-bauhaus .lh-card {
+  position: relative;
+  border-radius: 0;
+  padding: clamp(20px, min(3.6vw, 3.6vh), 44px);
+}
+/* geometric accent: a yellow circle breaking the corner, asymmetric */
+body.skin-bauhaus .lh-card::before {
+  content: ""; position: absolute; top: -26px; right: 24px;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--bh-blue); border: 3px solid #1a1a1a;
+}
+body.skin-bauhaus .lh-eyebrow {
+  display: inline-block;
+  background: var(--bh-red); color: #fff;
+  font-weight: 800; text-transform: uppercase; letter-spacing: .16em;
+  font-size: .74rem; padding: .3rem .6rem; margin-bottom: .55rem;
+}
+body.skin-bauhaus h1 {
+  font-family: 'Inter', system-ui, sans-serif; font-weight: 800;
+  color: #1a1a1a; text-transform: uppercase;
+  font-size: clamp(1.7rem, min(5.2vw, 6vh), 3.9rem);
+  line-height: 1.0; letter-spacing: -.02em;
+}
+body.skin-bauhaus .lh-body {
+  color: #2a2a2a; font-weight: 500;
+  font-size: clamp(.95rem, min(1.8vw, 2.2vh), 1.15rem);
+  max-width: 54ch; line-height: 1.5;
+}
+
+/* CTA: bold primary red, squared */
+body.skin-bauhaus .lh-cta {
+  background: var(--bh-red); color: #fff;
+  border: 2px solid #1a1a1a; border-radius: 0;
+  box-shadow: 4px 4px 0 #1a1a1a;
+  font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+  padding: .7rem 1.4rem;
+  transition: transform .1s, box-shadow .1s;
+}
+body.skin-bauhaus .lh-cta:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #1a1a1a; }
+
+/* nav: structured footer with primary bar accent */
+body.skin-bauhaus #lh-navbar {
+  background: #f4f1ea; backdrop-filter: none;
+  border-top: 3px solid #1a1a1a;
+}
+body.skin-bauhaus #lh-navbar button {
+  background: #fff; color: #1a1a1a;
+  border: 2px solid #1a1a1a; border-radius: 0; font-weight: 800;
+}
+body.skin-bauhaus #lh-navbar button:hover { background: var(--bh-yellow); }
+body.skin-bauhaus #lh-navlabel { font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--bh-blue); }
+
+/* Skin-local theme variants — generated for layout-library exploration.
+   These do not modify the base htim-* themes; each selector is scoped to this skin. */
+body.skin-bauhaus.theme-bauhaus-primary {
+  --lh-surface-strong: #f7f3e8;
+  --lh-text: #111111;
+  --lh-muted: color-mix(in oklab, #111111 72%, transparent);
+  --lh-card-base: #fffdf4;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #fffdf4 92%, transparent);
+  --lh-header: color-mix(in oklab, #fffdf4 94%, transparent);
+  --lh-border: color-mix(in oklab, #e11d28 55%, transparent);
+  --lh-accent: #e11d28;
+  --htim-cta: #e11d28;
+  --lh-logo-color: #e11d28;
+  --skin-theme-accent-2: #0057b8;
+  background: #f7f3e8;
+  color: #111111;
+}
+body.skin-bauhaus.theme-bauhaus-primary .lh-header,
+body.skin-bauhaus.theme-bauhaus-primary #lh-navbar {
+  background: color-mix(in oklab, #fffdf4 96%, transparent);
+  color: #111111;
+  border-color: color-mix(in oklab, #e11d28 70%, transparent);
+}
+body.skin-bauhaus.theme-bauhaus-primary .lh-card,
+body.skin-bauhaus.theme-bauhaus-primary .card,
+body.skin-bauhaus.theme-bauhaus-primary .panel {
+  background: color-mix(in oklab, #fffdf4 94%, transparent);
+  color: #111111;
+  border-color: color-mix(in oklab, #e11d28 70%, transparent);
+}
+body.skin-bauhaus.theme-bauhaus-primary h1,
+body.skin-bauhaus.theme-bauhaus-primary .display,
+body.skin-bauhaus.theme-bauhaus-primary .lh-brand,
+body.skin-bauhaus.theme-bauhaus-primary #lh-navlabel { color: #111111; }
+body.skin-bauhaus.theme-bauhaus-primary .lh-body,
+body.skin-bauhaus.theme-bauhaus-primary .body,
+body.skin-bauhaus.theme-bauhaus-primary .navtitle { color: color-mix(in oklab, #111111 78%, transparent); }
+body.skin-bauhaus.theme-bauhaus-primary .lh-eyebrow,
+body.skin-bauhaus.theme-bauhaus-primary .eyebrow,
+body.skin-bauhaus.theme-bauhaus-primary .lh-progress { color: #e11d28; }
+body.skin-bauhaus.theme-bauhaus-primary .lh-cta,
+body.skin-bauhaus.theme-bauhaus-primary .cta,
+body.skin-bauhaus.theme-bauhaus-primary .pill,
+body.skin-bauhaus.theme-bauhaus-primary .choice,
+body.skin-bauhaus.theme-bauhaus-primary .option,
+body.skin-bauhaus.theme-bauhaus-primary #lh-navbar button {
+  color: #111111;
+  background: color-mix(in oklab, #e11d28 16%, transparent);
+  border-color: color-mix(in oklab, #e11d28 70%, transparent);
+}
+body.skin-bauhaus.theme-bauhaus-primary .lh-cta,
+body.skin-bauhaus.theme-bauhaus-primary .cta {
+  color: #f7f3e8;
+  background: #e11d28;
+}
+body.skin-bauhaus.theme-bauhaus-primary .mark {
+  background: linear-gradient(135deg, #e11d28, #0057b8);
+  color: #f7f3e8;
+}
+
+body.skin-bauhaus.theme-bauhaus-night {
+  --lh-surface-strong: #0d0d0f;
+  --lh-text: #f6f1df;
+  --lh-muted: color-mix(in oklab, #f6f1df 72%, transparent);
+  --lh-card-base: #1a1a1f;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #1a1a1f 92%, transparent);
+  --lh-header: color-mix(in oklab, #1a1a1f 94%, transparent);
+  --lh-border: color-mix(in oklab, #f6c900 55%, transparent);
+  --lh-accent: #f6c900;
+  --htim-cta: #f6c900;
+  --lh-logo-color: #f6c900;
+  --skin-theme-accent-2: #e11d28;
+  background: #0d0d0f;
+  color: #f6f1df;
+}
+body.skin-bauhaus.theme-bauhaus-night .lh-header,
+body.skin-bauhaus.theme-bauhaus-night #lh-navbar {
+  background: color-mix(in oklab, #1a1a1f 96%, transparent);
+  color: #f6f1df;
+  border-color: color-mix(in oklab, #f6c900 70%, transparent);
+}
+body.skin-bauhaus.theme-bauhaus-night .lh-card,
+body.skin-bauhaus.theme-bauhaus-night .card,
+body.skin-bauhaus.theme-bauhaus-night .panel {
+  background: color-mix(in oklab, #1a1a1f 94%, transparent);
+  color: #f6f1df;
+  border-color: color-mix(in oklab, #f6c900 70%, transparent);
+}
+body.skin-bauhaus.theme-bauhaus-night h1,
+body.skin-bauhaus.theme-bauhaus-night .display,
+body.skin-bauhaus.theme-bauhaus-night .lh-brand,
+body.skin-bauhaus.theme-bauhaus-night #lh-navlabel { color: #f6f1df; }
+body.skin-bauhaus.theme-bauhaus-night .lh-body,
+body.skin-bauhaus.theme-bauhaus-night .body,
+body.skin-bauhaus.theme-bauhaus-night .navtitle { color: color-mix(in oklab, #f6f1df 78%, transparent); }
+body.skin-bauhaus.theme-bauhaus-night .lh-eyebrow,
+body.skin-bauhaus.theme-bauhaus-night .eyebrow,
+body.skin-bauhaus.theme-bauhaus-night .lh-progress { color: #f6c900; }
+body.skin-bauhaus.theme-bauhaus-night .lh-cta,
+body.skin-bauhaus.theme-bauhaus-night .cta,
+body.skin-bauhaus.theme-bauhaus-night .pill,
+body.skin-bauhaus.theme-bauhaus-night .choice,
+body.skin-bauhaus.theme-bauhaus-night .option,
+body.skin-bauhaus.theme-bauhaus-night #lh-navbar button {
+  color: #f6f1df;
+  background: color-mix(in oklab, #f6c900 16%, transparent);
+  border-color: color-mix(in oklab, #f6c900 70%, transparent);
+}
+body.skin-bauhaus.theme-bauhaus-night .lh-cta,
+body.skin-bauhaus.theme-bauhaus-night .cta {
+  color: #0d0d0f;
+  background: #f6c900;
+}
+body.skin-bauhaus.theme-bauhaus-night .mark {
+  background: linear-gradient(135deg, #f6c900, #e11d28);
+  color: #0d0d0f;
+}

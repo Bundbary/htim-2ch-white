@@ -1,0 +1,581 @@
+{
+  "schemaVersion": "0.1.0",
+  "chapterId": "ch09",
+  "title": "Great Lakes Standard (Managers): Standards That Free the Team",
+  "slug": "great-lakes-standard-managers-standards-that-free-the-team",
+  "navigation": {
+    "linear": true
+  },
+  "pages": [
+    {
+      "id": "great-lakes-standard-managers-standards-that-free-the-team--open",
+      "title": "Great Lakes Standard (Managers): Standards That Free the Team",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP01-b01",
+      "title": "Two binders, zero judgment",
+      "templateId": "lh-s01",
+      "objective": "TO-8",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP01-b02",
+      "title": "Sofia has one afternoon to make the team more confident on the floor. Where should she start?",
+      "templateId": "lh-s01",
+      "objective": "TO-8",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP01-b03",
+      "title": "The cost of a vague standard",
+      "templateId": "lh-s01",
+      "objective": "TO-8",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP01-b04",
+      "title": "A system, not a rulebook",
+      "templateId": "lh-s01",
+      "objective": "TO-8",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP01-b05",
+      "title": "Building the system",
+      "templateId": "lh-s01",
+      "objective": "TO-8",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP01-b06-worked",
+      "title": "Sofia drafts the system's first page. Watch how she frames a breakfast billing dispute.",
+      "templateId": "lh-s01",
+      "objective": "TO-8",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP01-b06-partial",
+      "title": "Now you draft the line for a different case: a guest's room isn't ready at check-in. What can staff do without approval, and where does it stop?",
+      "templateId": "lh-s01",
+      "objective": "TO-8",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP01-b06-independent",
+      "title": "Draft one more: a guest with a confirmed reservation arrives during a sold-out night and there's truly no room. Write the owned move and the protective line.",
+      "templateId": "lh-s01",
+      "objective": "TO-8",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP01-b07",
+      "title": "The system meets the floor",
+      "templateId": "lh-s01",
+      "objective": "TO-8",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP01-b09",
+      "title": "What is actually going on here, and what do you do about it?",
+      "templateId": "lh-s01",
+      "objective": "TO-8",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP01-b10",
+      "title": "Build it where you stand",
+      "templateId": "lh-s01",
+      "objective": "TO-8",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP02-b01",
+      "title": "She's crying. Do I step in?",
+      "templateId": "lh-s01",
+      "objective": "EO-8.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP02-b02",
+      "title": "Sofia wants staff to act on moments like this without finding a manager first. What makes that possible?",
+      "templateId": "lh-s01",
+      "objective": "EO-8.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP02-b03",
+      "title": "What an unwritten 'yes' costs",
+      "templateId": "lh-s01",
+      "objective": "EO-8.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP02-b04",
+      "title": "Permission, in writing",
+      "templateId": "lh-s01",
+      "objective": "EO-8.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP02-b05",
+      "title": "The four authority levels",
+      "templateId": "lh-s01",
+      "objective": "EO-8.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP02-b06-worked",
+      "title": "Sofia writes a guideline for a celebration. Watch her place the situation at an authority level with a tolerance.",
+      "templateId": "lh-s01",
+      "objective": "EO-8.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP02-b06-partial",
+      "title": "Write a guideline for a returning guest. Name the authority level and any tolerance.",
+      "templateId": "lh-s01",
+      "objective": "EO-8.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP02-b06-independent",
+      "title": "Write a guideline for recovering a service slip. Name the authority level and the tolerance.",
+      "templateId": "lh-s01",
+      "objective": "EO-8.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP02-b07",
+      "title": "The guideline on a Friday night",
+      "templateId": "lh-s01",
+      "objective": "EO-8.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP02-b09",
+      "title": "What is actually going on here, and what do you do about it?",
+      "templateId": "lh-s01",
+      "objective": "EO-8.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP02-b10",
+      "title": "Put the level on the page",
+      "templateId": "lh-s01",
+      "objective": "EO-8.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP03-b01",
+      "title": "The scores look great. So why?",
+      "templateId": "lh-s01",
+      "objective": "EO-8.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP03-b02",
+      "title": "Sofia wants metrics that tell her the system is working before the reviews come in. Which kind helps most?",
+      "templateId": "lh-s01",
+      "objective": "EO-8.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP03-b03",
+      "title": "What a lagging metric hides",
+      "templateId": "lh-s01",
+      "objective": "EO-8.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP03-b04",
+      "title": "Measure the moment, not just the memory",
+      "templateId": "lh-s01",
+      "objective": "EO-8.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP03-b05",
+      "title": "Choosing and defending your metrics",
+      "templateId": "lh-s01",
+      "objective": "EO-8.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP03-b06-worked",
+      "title": "Sofia justifies one metric out loud. Watch her reasoning.",
+      "templateId": "lh-s01",
+      "objective": "EO-8.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP03-b06-partial",
+      "title": "Justify keeping a 'recoveries owned on the spot' metric. Name the behavior it rewards and one risk.",
+      "templateId": "lh-s01",
+      "objective": "EO-8.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP03-b06-independent",
+      "title": "A GM proposes 'number of five-star reviews' as the team's main metric. Justify keeping or cutting it.",
+      "templateId": "lh-s01",
+      "objective": "EO-8.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP03-b07",
+      "title": "Defending the metric set",
+      "templateId": "lh-s01",
+      "objective": "EO-8.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP03-b09",
+      "title": "What is actually going on here, and what do you do about it?",
+      "templateId": "lh-s01",
+      "objective": "EO-8.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP03-b10",
+      "title": "Count what you value",
+      "templateId": "lh-s01",
+      "objective": "EO-8.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP04-b01",
+      "title": "He just comped four nights",
+      "templateId": "lh-s01",
+      "objective": "EO-8.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP04-b02",
+      "title": "Sofia has to decide what to protect as non-negotiable and what to leave flexible. What's the right test?",
+      "templateId": "lh-s01",
+      "objective": "EO-8.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP04-b03",
+      "title": "The cost of lines nobody named",
+      "templateId": "lh-s01",
+      "objective": "EO-8.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP04-b04",
+      "title": "Name the lines that never bend",
+      "templateId": "lh-s01",
+      "objective": "EO-8.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP04-b05",
+      "title": "Holding the three, flexing the rest",
+      "templateId": "lh-s01",
+      "objective": "EO-8.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP04-b06-worked",
+      "title": "Sofia runs three decisions from a double-booked event room past the three lines. Watch the test in action.",
+      "templateId": "lh-s01",
+      "objective": "EO-8.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP04-b06-partial",
+      "title": "Appraise this decision: a server wants to take a menu item off the bill for slow service. Hold the line or flex, and why?",
+      "templateId": "lh-s01",
+      "objective": "EO-8.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP04-b06-independent",
+      "title": "Appraise this: a clerk wants to check a guest into a room that housekeeping hasn't finished cleaning, just to save them a wait. Hold the line or flex, and why?",
+      "templateId": "lh-s01",
+      "objective": "EO-8.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP04-b07",
+      "title": "Naming the lines with a manager",
+      "templateId": "lh-s01",
+      "objective": "EO-8.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP04-b09",
+      "title": "What is actually going on here, and what do you do about it?",
+      "templateId": "lh-s01",
+      "objective": "EO-8.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP04-b10",
+      "title": "Name the three, free the rest",
+      "templateId": "lh-s01",
+      "objective": "EO-8.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP05-b01",
+      "title": "The memo nobody remembered",
+      "templateId": "lh-s01",
+      "objective": "EO-8.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP05-b02",
+      "title": "Sofia wants the standard to actually stick with the team. What carries it furthest?",
+      "templateId": "lh-s01",
+      "objective": "EO-8.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP05-b03",
+      "title": "Why the rule didn't travel",
+      "templateId": "lh-s01",
+      "objective": "EO-8.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP05-b04",
+      "title": "Pick the story, then tell it",
+      "templateId": "lh-s01",
+      "objective": "EO-8.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP05-b05",
+      "title": "The four story types in the toolbox",
+      "templateId": "lh-s01",
+      "objective": "EO-8.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP05-b06-worked",
+      "title": "Sofia matches the story type to the standard, then builds it. Watch which type she picks and why.",
+      "templateId": "lh-s01",
+      "objective": "EO-8.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP05-b06-partial",
+      "title": "Sofia wants to teach a 'we listen to guests' standard. Pick the story type that fits from the toolbox, then build it from this seed: staff held a quiet room for guests whose twins had a birthday.",
+      "templateId": "lh-s01",
+      "objective": "EO-8.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP05-b06-independent",
+      "title": "Sofia is teaching a standard about staying steady when conditions turn rough. Choose the story type from the toolbox, then build a 60-second story from a snowstorm short-staffed arrival where one clerk welcomed a busload of stranded travelers warmly. Name the type, then sketch it and the takeaway.",
+      "templateId": "lh-s01",
+      "objective": "EO-8.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP05-b07",
+      "title": "Picking the story for pre-shift",
+      "templateId": "lh-s01",
+      "objective": "EO-8.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP05-b09",
+      "title": "What is actually going on here, and what do you do about it?",
+      "templateId": "lh-s01",
+      "objective": "EO-8.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "GLS-RP05-b10",
+      "title": "Carry one story to the floor",
+      "templateId": "lh-s01",
+      "objective": "EO-8.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "great-lakes-standard-managers-standards-that-free-the-team--close",
+      "title": "Chapter 8 recap",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    }
+  ]
+}

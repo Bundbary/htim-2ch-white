@@ -1,0 +1,240 @@
+/* ============================================================================
+   SKIN: TERMINAL — phosphor command-line (hacker console, fun but legible)
+   Near-black surface, phosphor-green type, monospace everywhere. Header is a
+   thin terminal title bar; hero is a heavily darkened green-tinted photo with
+   faint scanlines; cards are bordered "windows"; CTAs are bracket ghost buttons.
+   ========================================================================== */
+
+body.skin-terminal {
+  --lh-surface-strong: #0a0e0a;          /* near-black phosphor void */
+  --lh-text: #7CFFB2;                     /* phosphor green */
+  --lh-muted: color-mix(in oklab, #7CFFB2 70%, transparent);
+  --htim-cta: #7CFFB2;                    /* accent = green (ghost CTA recolors it) */
+  --lh-card: color-mix(in oklab, #0a0e0a 78%, transparent);
+  --lh-header: color-mix(in oklab, #0a0e0a 88%, transparent);
+  --lh-border: color-mix(in oklab, #7CFFB2 34%, transparent);
+  font-family: ui-monospace, 'Cascadia Code', Menlo, monospace;
+}
+
+/* mono everywhere — override the serif headline + sans defaults */
+body.skin-terminal .lh-brand,
+body.skin-terminal .lh-chapter,
+body.skin-terminal .lh-progress,
+body.skin-terminal .lh-menu,
+body.skin-terminal .lh-eyebrow,
+body.skin-terminal h1,
+body.skin-terminal .lh-body,
+body.skin-terminal .lh-cta,
+body.skin-terminal #lh-navbar button,
+body.skin-terminal #lh-navlabel {
+  font-family: ui-monospace, 'Cascadia Code', Menlo, monospace;
+}
+
+/* chrome: thin terminal title bar — hairline green rule, mono brand */
+body.skin-terminal .lh-header {
+  background: var(--lh-header);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--lh-border);
+  min-height: 44px;
+}
+body.skin-terminal .lh-brand { font-weight: 700; letter-spacing: .04em; }
+body.skin-terminal .lh-progress { font-size: .78rem; opacity: .7; }
+body.skin-terminal .lh-menu {
+  border-radius: 3px; font-size: .74rem;
+  text-transform: uppercase; letter-spacing: .12em;
+}
+
+/* hero: heavy black scrim + faint green tint, with subtle scanlines on top */
+body.skin-terminal .lh-hero {
+  align-items: end; justify-items: start;
+  background-image:
+    repeating-linear-gradient(180deg,
+      rgba(124,255,178,calc(.05 * var(--lh-tint,100)/100)) 0px, rgba(124,255,178,calc(.05 * var(--lh-tint,100)/100)) 1px,
+      transparent 1px, transparent 3px),
+    linear-gradient(180deg,
+      color-mix(in oklab, #0a0e0a calc(70% * var(--lh-tint,100)/100), transparent) 0%,
+      color-mix(in oklab, #0a0e0a calc(88% * var(--lh-tint,100)/100), transparent) 100%),
+    linear-gradient(0deg,
+      color-mix(in oklab, #7CFFB2 calc(12% * var(--lh-tint,100)/100), transparent),
+      color-mix(in oklab, #7CFFB2 calc(12% * var(--lh-tint,100)/100), transparent)),
+    var(--lh-hero-bg-image);
+  background-size: auto, auto, auto, var(--lh-hero-bg-size);
+  background-position: center, center, center, var(--lh-hero-bg-pos);
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+}
+
+/* card: a bordered terminal "window" — hairline green, translucent black fill */
+body.skin-terminal {
+  --lh-card-base: #0a0e0a; --lh-card-opacity: 78%;
+  --lh-card-blur: blur(4px);
+  --lh-card-border: 1px solid var(--lh-border);
+  --lh-card-shadow: 0 0 0 1px rgba(124,255,178,.08), 0 18px 50px rgba(0,0,0,.6);
+}
+body.skin-terminal .lh-card {
+  border-radius: 4px;
+  width: min(640px, 100%);
+  padding: clamp(18px, min(3.4vw, 3.4vh), 44px);
+  text-shadow: 0 0 6px rgba(124,255,178,.18);
+}
+/* eyebrow as a shell prompt — dim green, tracked, with a leading caret */
+body.skin-terminal .lh-eyebrow {
+  text-transform: uppercase; letter-spacing: .22em;
+  font-size: .74rem; font-weight: 400;
+  color: color-mix(in oklab, #7CFFB2 62%, transparent);
+}
+body.skin-terminal .lh-eyebrow::before { content: "> "; opacity: .8; }
+body.skin-terminal h1 {
+  font-weight: 700; letter-spacing: 0;
+  font-size: clamp(1.5rem, min(4.4vw, 5.2vh), 3rem); line-height: 1.1;
+}
+body.skin-terminal .lh-body {
+  font-size: clamp(.9rem, min(1.7vw, 2.1vh), 1.08rem);
+  line-height: 1.55; max-width: 60ch;
+}
+
+/* CTA: bracketed ghost button — transparent, green text, fills faint on hover */
+body.skin-terminal .lh-cta {
+  background: transparent;
+  color: var(--lh-text);
+  border: 1px solid var(--lh-text);
+  border-radius: 3px;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+  padding: .6rem 1.2rem;
+}
+body.skin-terminal .lh-cta::before { content: "[ "; }
+body.skin-terminal .lh-cta::after  { content: " ]"; }
+body.skin-terminal .lh-cta:hover:not(:disabled) {
+  background: color-mix(in oklab, #7CFFB2 14%, transparent);
+}
+
+/* nav: terminal status bar */
+body.skin-terminal #lh-navbar {
+  background: var(--lh-header);
+  border-top: 1px solid var(--lh-border);
+}
+body.skin-terminal #lh-navbar button {
+  background: transparent; border-radius: 3px;
+  border-color: var(--lh-border);
+  text-transform: uppercase; letter-spacing: .08em; font-size: .8rem;
+}
+body.skin-terminal #lh-navlabel { font-size: .78rem; opacity: .7; }
+
+/* Skin-local theme variants — generated for layout-library exploration.
+   These do not modify the base htim-* themes; each selector is scoped to this skin. */
+body.skin-terminal.theme-terminal-phosphor {
+  --lh-surface-strong: #020803;
+  --lh-text: #d7ffd6;
+  --lh-muted: color-mix(in oklab, #d7ffd6 72%, transparent);
+  --lh-card-base: #061506;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #061506 92%, transparent);
+  --lh-header: color-mix(in oklab, #061506 94%, transparent);
+  --lh-border: color-mix(in oklab, #4dff70 55%, transparent);
+  --lh-accent: #4dff70;
+  --htim-cta: #4dff70;
+  --lh-logo-color: #4dff70;
+  --skin-theme-accent-2: #ffcc66;
+  background: #020803;
+  color: #d7ffd6;
+}
+body.skin-terminal.theme-terminal-phosphor .lh-header,
+body.skin-terminal.theme-terminal-phosphor #lh-navbar {
+  background: color-mix(in oklab, #061506 96%, transparent);
+  color: #d7ffd6;
+  border-color: color-mix(in oklab, #4dff70 70%, transparent);
+}
+body.skin-terminal.theme-terminal-phosphor .lh-card,
+body.skin-terminal.theme-terminal-phosphor .card,
+body.skin-terminal.theme-terminal-phosphor .panel {
+  background: color-mix(in oklab, #061506 94%, transparent);
+  color: #d7ffd6;
+  border-color: color-mix(in oklab, #4dff70 70%, transparent);
+}
+body.skin-terminal.theme-terminal-phosphor h1,
+body.skin-terminal.theme-terminal-phosphor .display,
+body.skin-terminal.theme-terminal-phosphor .lh-brand,
+body.skin-terminal.theme-terminal-phosphor #lh-navlabel { color: #d7ffd6; }
+body.skin-terminal.theme-terminal-phosphor .lh-body,
+body.skin-terminal.theme-terminal-phosphor .body,
+body.skin-terminal.theme-terminal-phosphor .navtitle { color: color-mix(in oklab, #d7ffd6 78%, transparent); }
+body.skin-terminal.theme-terminal-phosphor .lh-eyebrow,
+body.skin-terminal.theme-terminal-phosphor .eyebrow,
+body.skin-terminal.theme-terminal-phosphor .lh-progress { color: #4dff70; }
+body.skin-terminal.theme-terminal-phosphor .lh-cta,
+body.skin-terminal.theme-terminal-phosphor .cta,
+body.skin-terminal.theme-terminal-phosphor .pill,
+body.skin-terminal.theme-terminal-phosphor .choice,
+body.skin-terminal.theme-terminal-phosphor .option,
+body.skin-terminal.theme-terminal-phosphor #lh-navbar button {
+  color: #d7ffd6;
+  background: color-mix(in oklab, #4dff70 16%, transparent);
+  border-color: color-mix(in oklab, #4dff70 70%, transparent);
+}
+body.skin-terminal.theme-terminal-phosphor .lh-cta,
+body.skin-terminal.theme-terminal-phosphor .cta {
+  color: #020803;
+  background: #4dff70;
+}
+body.skin-terminal.theme-terminal-phosphor .mark {
+  background: linear-gradient(135deg, #4dff70, #ffcc66);
+  color: #020803;
+}
+
+body.skin-terminal.theme-terminal-amber {
+  --lh-surface-strong: #0d0802;
+  --lh-text: #ffe2a3;
+  --lh-muted: color-mix(in oklab, #ffe2a3 72%, transparent);
+  --lh-card-base: #1a1005;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #1a1005 92%, transparent);
+  --lh-header: color-mix(in oklab, #1a1005 94%, transparent);
+  --lh-border: color-mix(in oklab, #ffb000 55%, transparent);
+  --lh-accent: #ffb000;
+  --htim-cta: #ffb000;
+  --lh-logo-color: #ffb000;
+  --skin-theme-accent-2: #7dd3fc;
+  background: #0d0802;
+  color: #ffe2a3;
+}
+body.skin-terminal.theme-terminal-amber .lh-header,
+body.skin-terminal.theme-terminal-amber #lh-navbar {
+  background: color-mix(in oklab, #1a1005 96%, transparent);
+  color: #ffe2a3;
+  border-color: color-mix(in oklab, #ffb000 70%, transparent);
+}
+body.skin-terminal.theme-terminal-amber .lh-card,
+body.skin-terminal.theme-terminal-amber .card,
+body.skin-terminal.theme-terminal-amber .panel {
+  background: color-mix(in oklab, #1a1005 94%, transparent);
+  color: #ffe2a3;
+  border-color: color-mix(in oklab, #ffb000 70%, transparent);
+}
+body.skin-terminal.theme-terminal-amber h1,
+body.skin-terminal.theme-terminal-amber .display,
+body.skin-terminal.theme-terminal-amber .lh-brand,
+body.skin-terminal.theme-terminal-amber #lh-navlabel { color: #ffe2a3; }
+body.skin-terminal.theme-terminal-amber .lh-body,
+body.skin-terminal.theme-terminal-amber .body,
+body.skin-terminal.theme-terminal-amber .navtitle { color: color-mix(in oklab, #ffe2a3 78%, transparent); }
+body.skin-terminal.theme-terminal-amber .lh-eyebrow,
+body.skin-terminal.theme-terminal-amber .eyebrow,
+body.skin-terminal.theme-terminal-amber .lh-progress { color: #ffb000; }
+body.skin-terminal.theme-terminal-amber .lh-cta,
+body.skin-terminal.theme-terminal-amber .cta,
+body.skin-terminal.theme-terminal-amber .pill,
+body.skin-terminal.theme-terminal-amber .choice,
+body.skin-terminal.theme-terminal-amber .option,
+body.skin-terminal.theme-terminal-amber #lh-navbar button {
+  color: #ffe2a3;
+  background: color-mix(in oklab, #ffb000 16%, transparent);
+  border-color: color-mix(in oklab, #ffb000 70%, transparent);
+}
+body.skin-terminal.theme-terminal-amber .lh-cta,
+body.skin-terminal.theme-terminal-amber .cta {
+  color: #0d0802;
+  background: #ffb000;
+}
+body.skin-terminal.theme-terminal-amber .mark {
+  background: linear-gradient(135deg, #ffb000, #7dd3fc);
+  color: #0d0802;
+}

@@ -1,0 +1,189 @@
+/* ============================================================================
+   SKIN: FIELDBOOK — warm, structured, light-first
+   Solid header with chapter title + teal progress bar; content in a contained
+   solid card over a muted photo (maximum readability); calm, friendly pacing.
+   Token-driven so it adapts to any theme; designed light (htim-paper) first.
+   ========================================================================== */
+
+/* chrome: solid header, hairline rule, visible structure */
+body.skin-fieldbook .lh-header {
+  background: var(--lh-surface-strong);
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--lh-border);
+}
+body.skin-fieldbook .lh-chapter {
+  display: block;
+  font-size: .85rem; font-weight: 600;
+  opacity: .8;
+  padding-left: 14px; margin-left: 4px;
+  border-left: 1px solid var(--lh-border);
+}
+/* progress as a teal bar under the header (teal = positive; amber stays CTA-only) */
+body.skin-fieldbook .lh-header::after {
+  content: ""; position: absolute; left: 0; bottom: -2px; height: 3px;
+  width: var(--lh-progress-pct, 0%);
+  background: var(--htim-success);
+  transition: width .45s ease;
+}
+body.skin-fieldbook .lh-progress { font-size: .8rem; opacity: .65; }
+body.skin-fieldbook .lh-menu { border-radius: 10px; }
+
+/* hero: photo muted under a theme wash; content centered */
+body.skin-fieldbook .lh-hero {
+  align-items: center;
+  background-image:
+    linear-gradient(
+      color-mix(in oklab, var(--lh-surface-strong) calc(58% * var(--lh-tint,100)/100), transparent),
+      color-mix(in oklab, var(--lh-surface-strong) calc(80% * var(--lh-tint,100)/100), transparent)),
+    var(--lh-hero-bg-image);
+}
+
+/* content: SOLID card — text never sits on the photo */
+body.skin-fieldbook {
+  --lh-card-base: var(--lh-surface-strong); --lh-card-opacity: 90%;
+  --lh-card-blur: none;
+  --lh-card-border: 1px solid var(--lh-border);
+  --lh-card-shadow: 0 14px 44px rgba(0, 0, 0, .16);
+}
+body.skin-fieldbook .lh-card {
+  border-radius: 16px;
+  width: min(640px, 100%);
+  padding: clamp(20px, min(4vw, 4vh), 48px);
+}
+body.skin-fieldbook .lh-eyebrow { letter-spacing: .14em; font-size: .78rem; opacity: .85; }
+body.skin-fieldbook h1 { font-size: clamp(1.6rem, min(4.6vw, 5.4vh), 3.4rem); line-height: 1.12; }
+body.skin-fieldbook .lh-body { font-size: clamp(.95rem, min(1.8vw, 2.2vh), 1.15rem); max-width: 56ch; }
+
+/* nav: solid footer matching the header */
+body.skin-fieldbook #lh-navbar {
+  background: var(--lh-surface-strong);
+  backdrop-filter: none;
+  border-top: 1px solid var(--lh-border);
+}
+body.skin-fieldbook #lh-navbar button { border-radius: 10px; }
+
+/* calm: no kinetic text reveals in this skin, regardless of page style */
+body.skin-fieldbook .lh-eyebrow,
+body.skin-fieldbook h1,
+body.skin-fieldbook .lh-body,
+body.skin-fieldbook .lh-cta { animation: none !important; }
+
+/* Skin-local theme variants — generated for layout-library exploration.
+   These do not modify the base htim-* themes; each selector is scoped to this skin. */
+body.skin-fieldbook.theme-fieldbook-sage {
+  --lh-surface-strong: #eef3e7;
+  --lh-text: #183327;
+  --lh-muted: color-mix(in oklab, #183327 72%, transparent);
+  --lh-card-base: #f9f5ea;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #f9f5ea 92%, transparent);
+  --lh-header: color-mix(in oklab, #f9f5ea 94%, transparent);
+  --lh-border: color-mix(in oklab, #2f7d68 55%, transparent);
+  --lh-accent: #2f7d68;
+  --htim-cta: #2f7d68;
+  --lh-logo-color: #2f7d68;
+  --skin-theme-accent-2: #b8753a;
+  background: #eef3e7;
+  color: #183327;
+}
+body.skin-fieldbook.theme-fieldbook-sage .lh-header,
+body.skin-fieldbook.theme-fieldbook-sage #lh-navbar {
+  background: color-mix(in oklab, #f9f5ea 96%, transparent);
+  color: #183327;
+  border-color: color-mix(in oklab, #2f7d68 70%, transparent);
+}
+body.skin-fieldbook.theme-fieldbook-sage .lh-card,
+body.skin-fieldbook.theme-fieldbook-sage .card,
+body.skin-fieldbook.theme-fieldbook-sage .panel {
+  background: color-mix(in oklab, #f9f5ea 94%, transparent);
+  color: #183327;
+  border-color: color-mix(in oklab, #2f7d68 70%, transparent);
+}
+body.skin-fieldbook.theme-fieldbook-sage h1,
+body.skin-fieldbook.theme-fieldbook-sage .display,
+body.skin-fieldbook.theme-fieldbook-sage .lh-brand,
+body.skin-fieldbook.theme-fieldbook-sage #lh-navlabel { color: #183327; }
+body.skin-fieldbook.theme-fieldbook-sage .lh-body,
+body.skin-fieldbook.theme-fieldbook-sage .body,
+body.skin-fieldbook.theme-fieldbook-sage .navtitle { color: color-mix(in oklab, #183327 78%, transparent); }
+body.skin-fieldbook.theme-fieldbook-sage .lh-eyebrow,
+body.skin-fieldbook.theme-fieldbook-sage .eyebrow,
+body.skin-fieldbook.theme-fieldbook-sage .lh-progress { color: #2f7d68; }
+body.skin-fieldbook.theme-fieldbook-sage .lh-cta,
+body.skin-fieldbook.theme-fieldbook-sage .cta,
+body.skin-fieldbook.theme-fieldbook-sage .pill,
+body.skin-fieldbook.theme-fieldbook-sage .choice,
+body.skin-fieldbook.theme-fieldbook-sage .option,
+body.skin-fieldbook.theme-fieldbook-sage #lh-navbar button {
+  color: #183327;
+  background: color-mix(in oklab, #2f7d68 16%, transparent);
+  border-color: color-mix(in oklab, #2f7d68 70%, transparent);
+}
+body.skin-fieldbook.theme-fieldbook-sage .lh-cta,
+body.skin-fieldbook.theme-fieldbook-sage .cta {
+  color: #eef3e7;
+  background: #2f7d68;
+}
+body.skin-fieldbook.theme-fieldbook-sage .mark {
+  background: linear-gradient(135deg, #2f7d68, #b8753a);
+  color: #eef3e7;
+}
+
+body.skin-fieldbook.theme-fieldbook-clay {
+  --lh-surface-strong: #f4eadf;
+  --lh-text: #3c251a;
+  --lh-muted: color-mix(in oklab, #3c251a 72%, transparent);
+  --lh-card-base: #fff7ed;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #fff7ed 92%, transparent);
+  --lh-header: color-mix(in oklab, #fff7ed 94%, transparent);
+  --lh-border: color-mix(in oklab, #a55335 55%, transparent);
+  --lh-accent: #a55335;
+  --htim-cta: #a55335;
+  --lh-logo-color: #a55335;
+  --skin-theme-accent-2: #356d73;
+  background: #f4eadf;
+  color: #3c251a;
+}
+body.skin-fieldbook.theme-fieldbook-clay .lh-header,
+body.skin-fieldbook.theme-fieldbook-clay #lh-navbar {
+  background: color-mix(in oklab, #fff7ed 96%, transparent);
+  color: #3c251a;
+  border-color: color-mix(in oklab, #a55335 70%, transparent);
+}
+body.skin-fieldbook.theme-fieldbook-clay .lh-card,
+body.skin-fieldbook.theme-fieldbook-clay .card,
+body.skin-fieldbook.theme-fieldbook-clay .panel {
+  background: color-mix(in oklab, #fff7ed 94%, transparent);
+  color: #3c251a;
+  border-color: color-mix(in oklab, #a55335 70%, transparent);
+}
+body.skin-fieldbook.theme-fieldbook-clay h1,
+body.skin-fieldbook.theme-fieldbook-clay .display,
+body.skin-fieldbook.theme-fieldbook-clay .lh-brand,
+body.skin-fieldbook.theme-fieldbook-clay #lh-navlabel { color: #3c251a; }
+body.skin-fieldbook.theme-fieldbook-clay .lh-body,
+body.skin-fieldbook.theme-fieldbook-clay .body,
+body.skin-fieldbook.theme-fieldbook-clay .navtitle { color: color-mix(in oklab, #3c251a 78%, transparent); }
+body.skin-fieldbook.theme-fieldbook-clay .lh-eyebrow,
+body.skin-fieldbook.theme-fieldbook-clay .eyebrow,
+body.skin-fieldbook.theme-fieldbook-clay .lh-progress { color: #a55335; }
+body.skin-fieldbook.theme-fieldbook-clay .lh-cta,
+body.skin-fieldbook.theme-fieldbook-clay .cta,
+body.skin-fieldbook.theme-fieldbook-clay .pill,
+body.skin-fieldbook.theme-fieldbook-clay .choice,
+body.skin-fieldbook.theme-fieldbook-clay .option,
+body.skin-fieldbook.theme-fieldbook-clay #lh-navbar button {
+  color: #3c251a;
+  background: color-mix(in oklab, #a55335 16%, transparent);
+  border-color: color-mix(in oklab, #a55335 70%, transparent);
+}
+body.skin-fieldbook.theme-fieldbook-clay .lh-cta,
+body.skin-fieldbook.theme-fieldbook-clay .cta {
+  color: #f4eadf;
+  background: #a55335;
+}
+body.skin-fieldbook.theme-fieldbook-clay .mark {
+  background: linear-gradient(135deg, #a55335, #356d73);
+  color: #f4eadf;
+}

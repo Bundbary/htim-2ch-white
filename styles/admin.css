@@ -1,0 +1,131 @@
+/* LH-S01 — admin editing panel (AUTHORING PROFILE ONLY).
+   The learner/published build omits this stylesheet together with admin.js and
+   editor-bridge.js. Scoped to #lh-admin / .lh-admin-* so load order vs skins is moot. */
+
+    /* Admin JSON-utility hatch (authoring profile only). Floating: draggable + resizable.
+       Docked: full-height right column OUTSIDE the course (course shrinks via --lh-dock). */
+    #lh-admin { position: fixed; inset: auto 12px 12px auto; z-index: 8; width: min(460px, 92vw); height: min(520px, 80vh);
+      display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px;
+      background: color-mix(in oklab, #061525 92%, transparent); border: 1px solid var(--lh-border);
+      box-shadow: 0 20px 60px rgba(0,0,0,.5); color: #fff; backdrop-filter: blur(10px);
+      resize: both; overflow: auto; min-width: 320px; min-height: 260px;
+      --lh-admin-fs: 1rem; font-size: var(--lh-admin-fs); }
+    body.lh-admin-docked { --lh-dock: min(440px, 38vw); }
+    body.lh-admin-docked #lh-app { width: calc(100% - var(--lh-dock)); }
+    body.lh-admin-docked #lh-admin { inset: 0 0 0 auto !important; width: var(--lh-dock); height: 100dvh; max-height: none;
+      border-radius: 0; resize: none; border-width: 0 0 0 1px; }
+    .lh-admin-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; cursor: grab; user-select: none; }
+    body.lh-admin-docked .lh-admin-head { cursor: default; }
+    .lh-admin-warn { opacity: .5; flex-basis: 100%; margin-left: 0; font-size: .82em; text-align: right; }
+    .lh-admin-head select, .lh-admin-head button, .lh-admin-head a.lh-admin-home { background: transparent; border: 1px solid var(--lh-border); color: inherit;
+      border-radius: 8px; cursor: pointer; padding: .15rem .45rem; }
+    .lh-admin-head a.lh-admin-home { text-decoration: none; }
+    .lh-admin-head a.lh-admin-home:hover { background: color-mix(in oklab, #fff 10%, transparent); }
+    .lh-admin-head select option { color: #0B2545; }
+    .lh-admin-status { opacity: .85; min-height: 1.1em; }
+    .lh-admin-status.ok { color: var(--htim-success); opacity: 1; }
+    .lh-admin-status.err { color: #E76F51; opacity: 1; }
+    #lh-admin-json { flex: 0 0 auto; width: 100%; max-width: 100%; height: 240px; min-height: 110px;
+      resize: vertical; font-family: "JetBrains Mono", ui-monospace, monospace; line-height: 1.45;
+      background: #03101f; color: #cfe3ff; border: 1px solid var(--lh-border); border-radius: 8px; padding: 8px; }
+    .lh-admin-tabs { display: flex; align-items: center; gap: 4px; }
+    .lh-admin-tab { padding: .35rem .8rem; border-radius: 8px 8px 0 0; cursor: pointer;
+      border: 1px solid var(--lh-border); border-bottom: none; background: transparent; color: inherit; opacity: .65; position: relative; }
+    .lh-admin-tab.active { opacity: 1; background: color-mix(in oklab, #fff 7%, transparent); font-weight: 700; }
+    .lh-admin-tab.dirty::after { content: "●"; color: var(--htim-cta); margin-left: 6px; vertical-align: middle; }
+    .lh-admin-viewtoggle { margin-left: auto; display: flex; gap: 2px; }
+    .lh-admin-view { padding: .25rem .6rem; border: 1px solid var(--lh-border); background: transparent; color: inherit; cursor: pointer; }
+    .lh-admin-view:first-child { border-radius: 8px 0 0 8px; } .lh-admin-view:last-child { border-radius: 0 8px 8px 0; }
+    .lh-admin-view.active { background: color-mix(in oklab, #fff 12%, transparent); font-weight: 700; }
+    .lh-admin-pagerow { }
+    .lh-admin-dim { opacity: .55; }
+    #lh-admin-dlmodal { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
+      background: rgba(3,16,31,.6); backdrop-filter: blur(5px); }
+    .lh-admin-dlcard { width: min(380px, 92vw); display: grid; gap: 8px; padding: 18px; border-radius: 14px;
+      background: color-mix(in oklab, #061525 94%, transparent); border: 1px solid var(--lh-border); color: #fff;
+      box-shadow: 0 24px 70px rgba(0,0,0,.5); }
+    .lh-admin-dlcard h3 { margin: 0 0 4px; }
+    .lh-admin-dlcard button { padding: .6rem .8rem; border-radius: 10px; border: 1px solid var(--lh-border);
+      background: color-mix(in oklab, #fff 8%, transparent); color: inherit; cursor: pointer; text-align: left; }
+    .lh-admin-dlcard .lh-admin-dim { opacity: .55; }
+    #lh-dl-cancel { opacity: .7; text-align: center; }
+    .lh-admin-modalwrap { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
+      background: rgba(3,16,31,.6); backdrop-filter: blur(5px); }
+    .lh-admin-navlist { display: grid; gap: 4px; }
+    /* Images tool: a thumbnail + replace/alt per slot (logo, hero) */
+    .lh-admin-imagelist { display: grid; gap: 8px; }
+    .lh-admin-imgslot { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: start; }
+    .lh-admin-imgthumb { width: 64px; height: 48px; border-radius: 6px; border: 1px solid var(--lh-border);
+      background: color-mix(in oklab, #000 30%, transparent); display: grid; place-items: center; overflow: hidden; }
+    .lh-admin-imgthumb img { width: 100%; height: 100%; object-fit: contain; }
+    .lh-admin-imgmeta { display: grid; gap: 5px; }
+    .lh-admin-imglabel { font-weight: 700; opacity: .85; }
+    .lh-admin-imgreplace { padding: .35rem .6rem; border-radius: 8px; border: 1px solid var(--lh-border);
+      background: color-mix(in oklab, #fff 6%, transparent); cursor: pointer; justify-self: start; }
+    .lh-admin-imgreplace input { display: none; }
+    .lh-admin-imgalt { padding: .35rem .5rem; border-radius: 8px; border: 1px solid var(--lh-border);
+      background: #03101f; color: inherit; }
+    .lh-admin-navlist button { text-align: left; padding: .4rem .6rem; border-radius: 8px;
+      border: 1px solid var(--lh-border); background: color-mix(in oklab, #fff 6%, transparent); color: inherit; cursor: pointer; }
+    /* simple hover states everywhere in the admin */
+    #lh-admin button:hover, .lh-admin-dlcard button:hover, #lh-admin-reopen:hover {
+      background: color-mix(in oklab, #fff 16%, transparent); border-color: color-mix(in oklab, #fff 45%, transparent); }
+    #lh-admin-apply:hover { background: color-mix(in oklab, var(--htim-cta) 88%, white); }
+    #lh-admin-reopen.lh-admin-on { background: color-mix(in oklab, var(--htim-cta) 55%, #061525); }
+    .lh-admin-help { line-height: 1.5; background: color-mix(in oklab, #fff 6%, transparent);
+      border: 1px solid var(--lh-border); border-radius: 8px; padding: 8px 10px; }
+    .lh-admin-help code { background: #03101f; padding: 0 4px; border-radius: 4px; }
+    .lh-admin-form { flex: 1; overflow: auto; display: grid; gap: 11px; align-content: start; }
+    .lh-admin-frow { display: grid; gap: 4px; opacity: .95; }
+    .lh-admin-compareskins { width: 100%; margin-top: 2px; padding: 7px 10px; border-radius: 8px;
+      border: 1px solid var(--lh-border); background: color-mix(in oklab, var(--htim-cta) 16%, #061525);
+      color: #fff; cursor: pointer; font: inherit; text-align: center; }
+    .lh-admin-frow span { opacity: .62; font-size: .86em; letter-spacing: .01em; }
+    .lh-admin-frow.lh-admin-check { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .lh-admin-frow.lh-admin-check span { flex: 1; }
+    .lh-admin-frow.lh-admin-check input[type="checkbox"] { width: 18px; height: 18px; flex: none; margin: 0; cursor: pointer; accent-color: var(--htim-cta); }
+    .lh-admin-frow input, .lh-admin-frow textarea, .lh-admin-frow select {
+      background: #03101f; color: #cfe3ff; border: 1px solid var(--lh-border); border-radius: 8px; padding: 6px 8px; font-family: inherit; }
+    .lh-admin-frow textarea { font-family: "JetBrains Mono", ui-monospace, monospace; resize: vertical; }
+    .lh-admin-fctl { display: flex; gap: 6px; }
+    .lh-admin-fctl button { padding: .25rem .6rem; border-radius: 8px; border: 1px solid var(--lh-border);
+      background: color-mix(in oklab, #fff 7%, transparent); color: inherit; cursor: pointer; }
+    .lh-admin-fgroup { border: 1px solid var(--lh-border); border-radius: 10px; padding: 9px 10px; display: grid; gap: 10px;
+      background: color-mix(in oklab, #fff 2.5%, transparent); }
+    .lh-admin-fgroup > summary { cursor: pointer; font-weight: 700; opacity: .96; user-select: none; font-size: 1.02em;
+      letter-spacing: .01em; padding-bottom: 2px; color: color-mix(in oklab, var(--htim-cta) 55%, #fff); }
+    .lh-admin-posgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: 88px; }
+    .lh-admin-posgrid button { aspect-ratio: 1; padding: 0; border: 1px solid var(--lh-border); border-radius: 5px;
+      background: color-mix(in oklab, #fff 6%, transparent); cursor: pointer; }
+    .lh-admin-posgrid button:hover { border-color: color-mix(in oklab, #fff 45%, transparent); }
+    .lh-admin-posgrid button.on { background: var(--htim-cta); border-color: var(--htim-cta); }
+    .lh-admin-sliderrow { display: flex; align-items: center; gap: 8px; }
+    .lh-admin-sliderrow input[type=range] { flex: 1; accent-color: var(--htim-success); }
+    .lh-admin-sliderrow output { font-family: "JetBrains Mono", ui-monospace, monospace; opacity: .85; min-width: 3.2em; text-align: right; }
+    .lh-admin-focal { position: relative; cursor: crosshair; border: 1px solid var(--lh-border); border-radius: 8px; overflow: hidden; }
+    .lh-admin-focal img { display: block; width: 100%; height: auto; }
+    .lh-admin-focal-dot { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; pointer-events: none;
+      border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(0,0,0,.65), inset 0 0 0 1.5px rgba(0,0,0,.65); }
+    .lh-admin-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    #lh-admin details.lh-admin-tool { border: 1px solid var(--lh-border); border-radius: 10px; padding: 6px 8px; display: grid; gap: 8px; }
+    #lh-admin details.lh-admin-tool > summary { cursor: pointer; font-weight: 700; opacity: .85; user-select: none; }
+    .lh-admin-qicon { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 50%;
+      border: 1px solid var(--lh-border); background: color-mix(in oklab, #fff 10%, transparent); margin-right: 4px; }
+    #lh-admin-reopen { position: fixed; top: 0; left: 0; z-index: 9; width: 34px; height: 34px; padding: 0;
+      display: grid; place-items: center; border: 1px solid var(--lh-border); border-top: none; border-left: none;
+      border-radius: 0 0 10px 0; cursor: pointer;
+      background: color-mix(in oklab, #061525 80%, transparent); color: #fff; backdrop-filter: blur(8px); }
+    .lh-admin-actions button { padding: .4rem .7rem; border-radius: 8px; border: 1px solid var(--lh-border);
+      background: color-mix(in oklab, #fff 8%, transparent); color: inherit; cursor: pointer; }
+    #lh-admin-apply { background: var(--htim-cta); color: #0B2545; font-weight: 800; border-color: var(--htim-cta); }
+    /* Save arms (green-ish) when there are unsaved edits, and greys out the instant a save lands. */
+    #lh-admin-save:not(:disabled) { background: color-mix(in oklab, #3fb950 30%, transparent); border-color: color-mix(in oklab, #3fb950 55%, transparent); font-weight: 700; }
+    .lh-admin-actions button:disabled { opacity: .4; cursor: default; }
+    .lh-admin-actions button:disabled:hover { background: color-mix(in oklab, #fff 8%, transparent); border-color: var(--lh-border); }
+
+    /* reset-to-skin button (opacity/blur sliders) */
+    .lh-admin-resetbtn { padding: .3rem .6rem; border-radius: 8px; border: 1px solid var(--lh-border);
+      background: transparent; color: inherit; cursor: pointer; }
+    .lh-admin-resetbtn:hover { background: color-mix(in oklab, #fff 8%, transparent); border-color: var(--htim-cta); }
+    .lh-admin-inherit { display: block; opacity: .5; font-style: italic; margin: -2px 0 6px; }
+    .lh-admin-inherit[hidden] { display: none; }

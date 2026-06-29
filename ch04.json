@@ -1,0 +1,591 @@
+{
+  "schemaVersion": "0.1.0",
+  "chapterId": "ch04",
+  "title": "Northern Strong: All In, No Matter the Conditions",
+  "slug": "northern-strong-all-in-no-matter-the-conditions",
+  "navigation": {
+    "linear": true
+  },
+  "pages": [
+    {
+      "id": "northern-strong-all-in-no-matter-the-conditions--open",
+      "title": "Northern Strong: All In, No Matter the Conditions",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO31-RP01-b01",
+      "title": "\"You're the only one here?\"",
+      "templateId": "lh-s01",
+      "objective": "EO-3.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO31-RP01-b02",
+      "title": "Short-staffed, storm outside, late arrivals still coming. What does Marcus do with the standard tonight?",
+      "templateId": "lh-s01",
+      "objective": "EO-3.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO31-RP01-b03",
+      "title": "What a lowered bar costs",
+      "templateId": "lh-s01",
+      "objective": "EO-3.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO31-RP01-b04",
+      "title": "The standard doesn't move with the weather",
+      "templateId": "lh-s01",
+      "objective": "EO-3.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO31-RP01-b05",
+      "title": "How Marcus holds the floor",
+      "templateId": "lh-s01",
+      "objective": "EO-3.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO31-RP01-b06-worked",
+      "title": "Two guests are waiting and Marcus is alone at the desk. How does he keep the standard?",
+      "templateId": "lh-s01",
+      "objective": "EO-3.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO31-RP01-b06-partial",
+      "title": "The luggage cart is in use and a tired couple has three bags. Marcus is solo. What does he do?",
+      "templateId": "lh-s01",
+      "objective": "EO-3.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO31-RP01-b06-independent",
+      "title": "A guest arrives soaked and frustrated at midnight, with nobody else on the floor to help. Write Marcus's opening move.",
+      "templateId": "lh-s01",
+      "objective": "EO-3.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO31-RP01-b07",
+      "title": "The 1 a.m. arrival",
+      "templateId": "lh-s01",
+      "objective": "EO-3.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO31-RP01-b09",
+      "title": "Systems are crawling and a line is building. How do you keep the standard?",
+      "templateId": "lh-s01",
+      "objective": "EO-3.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO31-RP01-b10",
+      "title": "Your standard, no matter the conditions",
+      "templateId": "lh-s01",
+      "objective": "EO-3.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO32-RP02-b01",
+      "title": "\"Can you help me with this?\"",
+      "templateId": "lh-s01",
+      "objective": "EO-3.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO32-RP02-b02",
+      "title": "The problem isn't Marcus's job on paper. What does he do?",
+      "templateId": "lh-s01",
+      "objective": "EO-3.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO32-RP02-b03",
+      "title": "What the handoff costs",
+      "templateId": "lh-s01",
+      "objective": "EO-3.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO32-RP02-b04",
+      "title": "Pick it up and carry it to done",
+      "templateId": "lh-s01",
+      "objective": "EO-3.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO32-RP02-b05",
+      "title": "How Marcus carries it through",
+      "templateId": "lh-s01",
+      "objective": "EO-3.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO32-RP02-b06-worked",
+      "title": "A guest's room key won't work and it's an issue maintenance usually handles. Maintenance is off. How does Marcus own it?",
+      "templateId": "lh-s01",
+      "objective": "EO-3.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO32-RP02-b06-partial",
+      "title": "A guest reports the lobby coffee station is empty at 6 a.m., normally a kitchen task. Kitchen isn't in yet. What does Marcus do?",
+      "templateId": "lh-s01",
+      "objective": "EO-3.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO32-RP02-b06-independent",
+      "title": "A guest's late dinner order never arrived and the kitchen line is slammed. Write how Marcus takes ownership end to end.",
+      "templateId": "lh-s01",
+      "objective": "EO-3.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO32-RP02-b07",
+      "title": "The thermostat at 2 a.m.",
+      "templateId": "lh-s01",
+      "objective": "EO-3.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO32-RP02-b09",
+      "title": "A guest's bag went to the wrong property and it's not your area. How do you own it?",
+      "templateId": "lh-s01",
+      "objective": "EO-3.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO32-RP02-b10",
+      "title": "Own it all the way through",
+      "templateId": "lh-s01",
+      "objective": "EO-3.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO33-RP03-b01",
+      "title": "\"This isn't the room we booked.\"",
+      "templateId": "lh-s01",
+      "objective": "EO-3.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO33-RP03-b02",
+      "title": "The guest is upset before Marcus can explain. What does he do first?",
+      "templateId": "lh-s01",
+      "objective": "EO-3.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO33-RP03-b03",
+      "title": "What skipping the order costs",
+      "templateId": "lh-s01",
+      "objective": "EO-3.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO33-RP03-b04",
+      "title": "Lower the heat before you offer the fix",
+      "templateId": "lh-s01",
+      "objective": "EO-3.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO33-RP03-b05",
+      "title": "Marcus's de-escalation order",
+      "templateId": "lh-s01",
+      "objective": "EO-3.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO33-RP03-b06-worked",
+      "title": "A guest is angry their late dinner never came. How does Marcus de-escalate?",
+      "templateId": "lh-s01",
+      "objective": "EO-3.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO33-RP03-b06-partial",
+      "title": "A guest is upset their early check-in isn't ready. Write what Marcus does, then his first sentence.",
+      "templateId": "lh-s01",
+      "objective": "EO-3.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO33-RP03-b06-independent",
+      "title": "A guest is heated that the pool closed early and ruined their kids' evening. Write Marcus's full de-escalation, in order.",
+      "templateId": "lh-s01",
+      "objective": "EO-3.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO33-RP03-b07",
+      "title": "The wrong-room recovery",
+      "templateId": "lh-s01",
+      "objective": "EO-3.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO33-RP03-b09",
+      "title": "A guest is furious about a sleepless night from hallway noise. How do you de-escalate?",
+      "templateId": "lh-s01",
+      "objective": "EO-3.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO33-RP03-b10",
+      "title": "Lower your voice, acknowledge, then offer the fix",
+      "templateId": "lh-s01",
+      "objective": "EO-3.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO34-RP04-b01",
+      "title": "\"Slow night. Why bother?\"",
+      "templateId": "lh-s01",
+      "objective": "EO-3.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO34-RP04-b02",
+      "title": "What's the real difference between consistent excellence and mood-driven service?",
+      "templateId": "lh-s01",
+      "objective": "EO-3.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO34-RP04-b03",
+      "title": "What inconsistency costs",
+      "templateId": "lh-s01",
+      "objective": "EO-3.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO34-RP04-b04",
+      "title": "The standard isn't a mood",
+      "templateId": "lh-s01",
+      "objective": "EO-3.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO34-RP04-b05",
+      "title": "Telling the two apart",
+      "templateId": "lh-s01",
+      "objective": "EO-3.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO34-RP04-b06-worked",
+      "title": "True or false: 'Everyone has off days, so some inconsistency in guest service is just human.' Explain.",
+      "templateId": "lh-s01",
+      "objective": "EO-3.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO34-RP04-b06-partial",
+      "title": "True or false: 'A colleague who's warm on busy nights and curt on slow ones is delivering the standard.' Explain.",
+      "templateId": "lh-s01",
+      "objective": "EO-3.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO34-RP04-b06-independent",
+      "title": "True or false: 'If the storm nights are rough, lowering service on them is just being realistic.' Explain your reasoning.",
+      "templateId": "lh-s01",
+      "objective": "EO-3.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO34-RP04-b07",
+      "title": "The slow Tuesday",
+      "templateId": "lh-s01",
+      "objective": "EO-3.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO34-RP04-b09",
+      "title": "Is a colder welcome on a rough night still the standard, or is it mood-driven service?",
+      "templateId": "lh-s01",
+      "objective": "EO-3.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-EO34-RP04-b10",
+      "title": "Same standard, every shift",
+      "templateId": "lh-s01",
+      "objective": "EO-3.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-TO3-RP05-b01",
+      "title": "A busload, all at the door",
+      "templateId": "lh-s01",
+      "objective": "TO-3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-TO3-RP05-b02",
+      "title": "Short-staffed, storm-stranded crowd, problems piling up. What does commitment-led service look like here?",
+      "templateId": "lh-s01",
+      "objective": "TO-3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-TO3-RP05-b03",
+      "title": "What this night decides",
+      "templateId": "lh-s01",
+      "objective": "TO-3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-TO3-RP05-b04",
+      "title": "Commitment-led service, all at once",
+      "templateId": "lh-s01",
+      "objective": "TO-3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-TO3-RP05-b05",
+      "title": "The all-in arc",
+      "templateId": "lh-s01",
+      "objective": "TO-3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-TO3-RP05-b06-worked",
+      "title": "Three travelers reach the desk at once: one furious about a wrong room, one needing bags carried, one with a key that won't work. Marcus is solo. How does he run all three moves?",
+      "templateId": "lh-s01",
+      "objective": "TO-3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-TO3-RP05-b06-partial",
+      "title": "A stranded guest is near tears about a lost reservation in the storm chaos. Write Marcus's first two moves.",
+      "templateId": "lh-s01",
+      "objective": "TO-3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-TO3-RP05-b06-independent",
+      "title": "The crowd is thinning but one family still has no warm room and the kids are exhausted. Write how Marcus closes the night all in.",
+      "templateId": "lh-s01",
+      "objective": "TO-3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-TO3-RP05-b07",
+      "title": "The stranded busload",
+      "templateId": "lh-s01",
+      "objective": "TO-3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-TO3-RP05-b09",
+      "title": "Two goods are in tension: one guest's full recovery or the crowd's steady warmth. Which do you protect, and why?",
+      "templateId": "lh-s01",
+      "objective": "TO-3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "NS-TO3-RP05-b10",
+      "title": "All in, no matter the conditions",
+      "templateId": "lh-s01",
+      "objective": "TO-3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "northern-strong-all-in-no-matter-the-conditions--close",
+      "title": "Chapter 3 recap",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "bridge-3-4",
+      "title": "Clear the barriers first",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    }
+  ]
+}

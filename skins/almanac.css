@@ -1,0 +1,246 @@
+/* ============================================================================
+   SKIN: ALMANAC — vintage field-guide / old almanac; earthy, trustworthy
+   Aged paper, sepia ink, ochre + forest-green accents. Letterpress serif,
+   widely-tracked ochre eyebrow; paper header with a thin ORNAMENTAL double
+   rule; chapter shown as a guide section; hero a muted printed plate; paper
+   cards with a hairline brown border + inset letterpress shadow; squared,
+   understated forest-green CTA.
+   ========================================================================== */
+
+body.skin-almanac {
+  --lh-surface-strong: #efe6d0;   /* aged paper */
+  --lh-card: #efe6d0;
+  --lh-header: #efe6d0;
+  --lh-text: #3d3328;             /* sepia ink */
+  --lh-muted: #7c6b54;
+  --lh-border: #8a7355;           /* brown hairline */
+  --htim-cta: #2e4a36;            /* forest green */
+  --htim-success: #2e4a36;
+  --alm-ochre: #b8860b;
+  --alm-green: #2e4a36;
+}
+
+/* chrome: solid aged-paper header with a thin ornamental double rule */
+body.skin-almanac .lh-header {
+  background: var(--lh-surface-strong);
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--lh-border);
+  box-shadow: 0 3px 0 -1px var(--lh-surface-strong),
+              0 4px 0 -1px var(--alm-ochre);   /* second hairline below */
+}
+body.skin-almanac .lh-brand,
+body.skin-almanac .lh-brand-text {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 700; letter-spacing: .01em;
+}
+/* chapter as a guide section label */
+body.skin-almanac .lh-chapter {
+  display: block;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-style: italic; font-size: .85rem;
+  color: var(--alm-green);
+  padding-left: 12px; margin-left: 4px;
+  border-left: 1px solid var(--lh-border);
+}
+body.skin-almanac .lh-progress {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: .8rem; color: var(--alm-ochre); font-weight: 700;
+}
+body.skin-almanac .lh-menu {
+  background: transparent;
+  border: 1px solid var(--alm-green);
+  border-radius: 3px;
+  color: var(--alm-green); font-weight: 700;
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+
+/* hero: photo strongly muted under a heavy paper/sepia wash (printed plate) */
+body.skin-almanac .lh-hero {
+  align-items: end;
+  background-image:
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--lh-surface-strong) calc(55% * var(--lh-tint,100)/100), transparent) 0%,
+      color-mix(in oklab, var(--lh-surface-strong) calc(82% * var(--lh-tint,100)/100), transparent) 100%),
+    var(--lh-hero-bg-image);
+  background-blend-mode: multiply, normal;
+}
+
+/* content: paper card, hairline brown border + slight inset letterpress shadow */
+body.skin-almanac {
+  --lh-card-base: var(--lh-surface-strong); --lh-card-opacity: 100%;
+  --lh-card-blur: none;
+  --lh-card-border: 1px solid var(--lh-border);
+  --lh-card-shadow: inset 0 0 0 1px color-mix(in oklab, var(--lh-surface-strong) 70%, #fff),
+              inset 0 2px 6px color-mix(in oklab, var(--lh-text) 14%, transparent),
+              0 10px 30px rgba(61, 51, 40, .18);
+}
+body.skin-almanac .lh-card {
+  border-radius: 4px;
+  width: min(600px, 100%);
+  padding: clamp(20px, min(4vw, 4vh), 44px);
+}
+/* widely-tracked uppercase ochre eyebrow */
+body.skin-almanac .lh-eyebrow {
+  font-family: 'Source Serif 4', Georgia, serif;
+  text-transform: uppercase; font-weight: 700;
+  letter-spacing: .28em; font-size: .72rem;
+  color: var(--alm-ochre);
+}
+body.skin-almanac h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 700; letter-spacing: -.005em;
+  font-size: clamp(1.7rem, min(4.8vw, 5.6vh), 3.5rem);
+  line-height: 1.1;
+}
+body.skin-almanac .lh-body {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(.98rem, min(1.85vw, 2.25vh), 1.18rem);
+  max-width: 58ch; line-height: 1.55;
+}
+/* CTA: forest-green, squared, understated */
+body.skin-almanac .lh-cta {
+  background: var(--alm-green);
+  color: var(--lh-surface-strong);
+  border: 1px solid color-mix(in oklab, var(--alm-green) 70%, #000);
+  border-radius: 3px;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 700; letter-spacing: .02em;
+  padding: .62rem 1.3rem;
+}
+
+/* nav: solid paper footer with hairline rule */
+body.skin-almanac #lh-navbar {
+  background: var(--lh-surface-strong);
+  backdrop-filter: none;
+  border-top: 1px solid var(--lh-border);
+}
+body.skin-almanac #lh-navbar button {
+  border-radius: 3px;
+  border: 1px solid var(--lh-border);
+  font-family: 'Source Serif 4', Georgia, serif;
+  color: var(--lh-text);
+}
+body.skin-almanac #lh-navlabel {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-style: italic; color: var(--alm-ochre);
+}
+
+/* Skin-local theme variants — generated for layout-library exploration.
+   These do not modify the base htim-* themes; each selector is scoped to this skin. */
+body.skin-almanac.theme-almanac-forest {
+  --lh-surface-strong: #efe6cf;
+  --lh-text: #20341f;
+  --lh-muted: color-mix(in oklab, #20341f 72%, transparent);
+  --lh-card-base: #fbf4df;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #fbf4df 92%, transparent);
+  --lh-header: color-mix(in oklab, #fbf4df 94%, transparent);
+  --lh-border: color-mix(in oklab, #5f7d3a 55%, transparent);
+  --lh-accent: #5f7d3a;
+  --htim-cta: #5f7d3a;
+  --lh-logo-color: #5f7d3a;
+  --skin-theme-accent-2: #a36a2f;
+  background: #efe6cf;
+  color: #20341f;
+}
+body.skin-almanac.theme-almanac-forest .lh-header,
+body.skin-almanac.theme-almanac-forest #lh-navbar {
+  background: color-mix(in oklab, #fbf4df 96%, transparent);
+  color: #20341f;
+  border-color: color-mix(in oklab, #5f7d3a 70%, transparent);
+}
+body.skin-almanac.theme-almanac-forest .lh-card,
+body.skin-almanac.theme-almanac-forest .card,
+body.skin-almanac.theme-almanac-forest .panel {
+  background: color-mix(in oklab, #fbf4df 94%, transparent);
+  color: #20341f;
+  border-color: color-mix(in oklab, #5f7d3a 70%, transparent);
+}
+body.skin-almanac.theme-almanac-forest h1,
+body.skin-almanac.theme-almanac-forest .display,
+body.skin-almanac.theme-almanac-forest .lh-brand,
+body.skin-almanac.theme-almanac-forest #lh-navlabel { color: #20341f; }
+body.skin-almanac.theme-almanac-forest .lh-body,
+body.skin-almanac.theme-almanac-forest .body,
+body.skin-almanac.theme-almanac-forest .navtitle { color: color-mix(in oklab, #20341f 78%, transparent); }
+body.skin-almanac.theme-almanac-forest .lh-eyebrow,
+body.skin-almanac.theme-almanac-forest .eyebrow,
+body.skin-almanac.theme-almanac-forest .lh-progress { color: #5f7d3a; }
+body.skin-almanac.theme-almanac-forest .lh-cta,
+body.skin-almanac.theme-almanac-forest .cta,
+body.skin-almanac.theme-almanac-forest .pill,
+body.skin-almanac.theme-almanac-forest .choice,
+body.skin-almanac.theme-almanac-forest .option,
+body.skin-almanac.theme-almanac-forest #lh-navbar button {
+  color: #20341f;
+  background: color-mix(in oklab, #5f7d3a 16%, transparent);
+  border-color: color-mix(in oklab, #5f7d3a 70%, transparent);
+}
+body.skin-almanac.theme-almanac-forest .lh-cta,
+body.skin-almanac.theme-almanac-forest .cta {
+  color: #efe6cf;
+  background: #5f7d3a;
+}
+body.skin-almanac.theme-almanac-forest .mark {
+  background: linear-gradient(135deg, #5f7d3a, #a36a2f);
+  color: #efe6cf;
+}
+
+body.skin-almanac.theme-almanac-indigo {
+  --lh-surface-strong: #ede7d4;
+  --lh-text: #1e2540;
+  --lh-muted: color-mix(in oklab, #1e2540 72%, transparent);
+  --lh-card-base: #f8f1dc;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #f8f1dc 92%, transparent);
+  --lh-header: color-mix(in oklab, #f8f1dc 94%, transparent);
+  --lh-border: color-mix(in oklab, #4a5d9d 55%, transparent);
+  --lh-accent: #4a5d9d;
+  --htim-cta: #4a5d9d;
+  --lh-logo-color: #4a5d9d;
+  --skin-theme-accent-2: #b7791f;
+  background: #ede7d4;
+  color: #1e2540;
+}
+body.skin-almanac.theme-almanac-indigo .lh-header,
+body.skin-almanac.theme-almanac-indigo #lh-navbar {
+  background: color-mix(in oklab, #f8f1dc 96%, transparent);
+  color: #1e2540;
+  border-color: color-mix(in oklab, #4a5d9d 70%, transparent);
+}
+body.skin-almanac.theme-almanac-indigo .lh-card,
+body.skin-almanac.theme-almanac-indigo .card,
+body.skin-almanac.theme-almanac-indigo .panel {
+  background: color-mix(in oklab, #f8f1dc 94%, transparent);
+  color: #1e2540;
+  border-color: color-mix(in oklab, #4a5d9d 70%, transparent);
+}
+body.skin-almanac.theme-almanac-indigo h1,
+body.skin-almanac.theme-almanac-indigo .display,
+body.skin-almanac.theme-almanac-indigo .lh-brand,
+body.skin-almanac.theme-almanac-indigo #lh-navlabel { color: #1e2540; }
+body.skin-almanac.theme-almanac-indigo .lh-body,
+body.skin-almanac.theme-almanac-indigo .body,
+body.skin-almanac.theme-almanac-indigo .navtitle { color: color-mix(in oklab, #1e2540 78%, transparent); }
+body.skin-almanac.theme-almanac-indigo .lh-eyebrow,
+body.skin-almanac.theme-almanac-indigo .eyebrow,
+body.skin-almanac.theme-almanac-indigo .lh-progress { color: #4a5d9d; }
+body.skin-almanac.theme-almanac-indigo .lh-cta,
+body.skin-almanac.theme-almanac-indigo .cta,
+body.skin-almanac.theme-almanac-indigo .pill,
+body.skin-almanac.theme-almanac-indigo .choice,
+body.skin-almanac.theme-almanac-indigo .option,
+body.skin-almanac.theme-almanac-indigo #lh-navbar button {
+  color: #1e2540;
+  background: color-mix(in oklab, #4a5d9d 16%, transparent);
+  border-color: color-mix(in oklab, #4a5d9d 70%, transparent);
+}
+body.skin-almanac.theme-almanac-indigo .lh-cta,
+body.skin-almanac.theme-almanac-indigo .cta {
+  color: #ede7d4;
+  background: #4a5d9d;
+}
+body.skin-almanac.theme-almanac-indigo .mark {
+  background: linear-gradient(135deg, #4a5d9d, #b7791f);
+  color: #ede7d4;
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tincan xmlns="http://projecttincan.com/tincan.xsd">
+  <activities>
+    <activity id="http://sdiclarity.com/xapi/htim-full-paged/lh-s01" type="http://adlnet.gov/expapi/activities/course">
+      <name>Hospitality That Includes Me (full)</name>
+      <launch lang="en-US">course.html</launch>
+    </activity>
+  </activities>
+</tincan>

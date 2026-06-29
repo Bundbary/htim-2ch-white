@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LH Course Runtime</title>
+  <!-- Inline emoji favicon: no file to fetch (avoids a /favicon.ico 404), works on any host + file://. -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <!-- file:// has no origin/server, so the masked logo (CORS-blocked locally) and module scripts
+       fail. Flag it BEFORE any CSS loads so the logo is swapped for text up front (no mask fetch,
+       no console error). -->
+  <script>if (location.protocol === 'file:') document.documentElement.classList.add('lh-file');</script>
+  <!-- Display = serif per brand (Tiempos; Source Serif 4 is the documented free fallback).
+       Fonts are SELF-HOSTED (styles/fonts.css → fonts/*.woff2), latin subsets only, so the
+       offline SCORM package needs no network. Both families are OFL-licensed (embeddable). -->
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/core.css">
+  <link rel="stylesheet" href="styles/richpage.css">
+  <!-- Skins load on demand: boot.js swaps a single <link id="lh-skin-css"> to skins/<id>.css
+       (appended after core so it wins the cascade). Catalog: skins/catalog.json. -->
+  <!-- Authoring profile only: learner build omits admin.css (with admin.js + editor-bridge.js). -->
+  <link rel="stylesheet" href="styles/admin.css">
+</head>
+<body class="feat-header feat-logo feat-progress feat-menu feat-back feat-reducedMotion">
+  <div id="lh-app"></div>
+  <script src="render.js"></script>
+  <script src="runtime/engine.js"></script>
+  <script src="runtime/contrast.js"></script>
+  <script src="runtime/schema.js"></script>
+  <script src="runtime/richpage.js"></script>
+  <!-- Client-side-adapt: the pure storyboard→lh-s01 transform as a browser module (window.LHAdapt). -->
+  <script type="module" src="scripts/adapt-core.mjs"></script>
+  <!-- Assessment engine seam: stub stands in for yoga1's capstone module (window.LHAssessment.mount). -->
+  <script src="runtime/assessment-stub.js"></script>
+  <script src="content/content-bundle.js"></script>
+  <script src="runtime/boot.js"></script>
+  <!-- Tracking is an ES module → CORS-blocked under file:// (and there's no LMS to track to when
+       opened as a local file). Load it ONLY over http(s) so file:// stays console-error-free. -->
+  <script>if (location.protocol !== 'file:') { var lhT = document.createElement('script'); lhT.type = 'module'; lhT.src = 'runtime/tracking-bridge.js'; document.head.appendChild(lhT); }</script>
+  <!-- Authoring profile only: co-review screen-anchor emitter (preview embed). Stripped from learner/SCORM. -->
+  <script src="runtime/coreview-bridge.js"></script>
+  <!-- Authoring profile only: the learner build omits editor-bridge.js + admin.js (build-profile split). -->
+  <script src="runtime/editor-bridge.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="runtime/admin.js"></script>
+  <!-- Authoring profile only: "Compare skins" popup (window.LHSkinGallery), launched from the Skin row. -->
+  <script src="runtime/skin-gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+{
+  "_comment": "Skin catalog — the open set of product looks. id → skins/<id>.css (scoped body.skin-<id>). Adding a skin = drop the CSS + an entry here; no runtime edits. family/blurb power the admin dropdown + the showroom gallery.",
+  "skins": [
+    {
+      "id": "beacon",
+      "label": "Beacon",
+      "themed": true,
+      "family": "Editorial / Premium",
+      "blurb": "Immersive navy cinematic — full-bleed photography, translucent chrome, serif editorial type.",
+      "themes": [
+        "htim-paper",
+        "beacon-gold",
+        "beacon-aurora"
+      ],
+      "defaultTheme": "htim-paper",
+      "themeLabels": {
+        "beacon-gold": "Beacon Gold",
+        "beacon-aurora": "Beacon Aurora"
+      }
+    },
+    {
+      "id": "fieldbook",
+      "label": "Fieldbook",
+      "themed": true,
+      "family": "Editorial / Premium",
+      "blurb": "Warm, structured, light-first — solid header, teal progress, contained card over a muted photo.",
+      "themes": [
+        "htim-paper",
+        "fieldbook-sage",
+        "fieldbook-clay"
+      ],
+      "defaultTheme": "htim-paper",
+      "themeLabels": {
+        "fieldbook-sage": "Fieldbook Sage",
+        "fieldbook-clay": "Fieldbook Clay"
+      }
+    },
+    {
+      "id": "console",
+      "label": "Console",
+      "themed": true,
+      "family": "Editorial / Premium",
+      "blurb": "Maximal photography, minimal chrome — text on a bottom scrim, sparse tight type.",
+      "themes": [
+        "htim-paper",
+        "console-amber",
+        "console-ice"
+      ],
+      "defaultTheme": "htim-paper",
+      "themeLabels": {
+        "console-amber": "Console Amber",
+        "console-ice": "Console Ice"
+      }
+    },
+    {
+      "id": "broadsheet",
+      "label": "Broadsheet",
+      "family": "Editorial / Premium",
+      "blurb": "Newspaper editorial — ink-on-cream, hairline rules, all-caps kicker, multi-weight serif.",
+      "themes": [
+        "broadsheet-ink",
+        "broadsheet-rose"
+      ],
+      "defaultTheme": "broadsheet-ink",
+      "themeLabels": {
+        "broadsheet-ink": "Broadsheet Ink",
+        "broadsheet-rose": "Broadsheet Rose"
+      }
+    },
+    {
+      "id": "atelier",
+      "label": "Atelier",
+      "family": "Editorial / Premium",
+      "blurb": "Luxury fashion — vast whitespace, huge thin serif, monochrome with one restrained accent.",
+      "themes": [
+        "atelier-ivory",
+        "atelier-nocturne"
+      ],
+      "defaultTheme": "atelier-ivory",
+      "themeLabels": {
+        "atelier-ivory": "Atelier Ivory",
+        "atelier-nocturne": "Atelier Nocturne"
+      }
+    },
+    {
+      "id": "gazette",
+      "label": "Gazette",
+      "family": "Editorial / Premium",
+      "blurb": "Magazine feature — warm paper, bold display headline, drop-cap energy, columnar calm.",
+      "themes": [
+        "gazette-morning",
+        "gazette-evening"
+      ],
+      "defaultTheme": "gazette-morning",
+      "themeLabels": {
+        "gazette-morning": "Gazette Morning",
+        "gazette-evening": "Gazette Evening"
+      }
+    },
+    {
+      "id": "terminal",
+      "label": "Terminal",
+      "family": "Tech / Modern",
+      "blurb": "Phosphor command-line — dark, monospace, green/amber glow, scanline chrome.",
+      "themes": [
+        "terminal-phosphor",
+        "terminal-amber"
+      ],
+      "defaultTheme": "terminal-phosphor",
+      "themeLabels": {
+        "terminal-phosphor": "Terminal Phosphor",
+        "terminal-amber": "Terminal Amber"
+      }
+    },
+    {
+      "id": "slate",
+      "label": "Slate",
+      "family": "Tech / Modern",
+      "blurb": "Clean SaaS — cool grays, crisp rounded cards, subtle shadow, confident sans.",
+      "themes": [
+        "slate-cobalt",
+        "slate-graphite"
+      ],
+      "defaultTheme": "slate-cobalt",
+      "themeLabels": {
+        "slate-cobalt": "Slate Cobalt",
+        "slate-graphite": "Slate Graphite"
+      }
+    },
+    {
+      "id": "neon",
+      "label": "Neon",
+      "family": "Tech / Modern",
+      "blurb": "Synthwave — dark canvas, magenta–cyan gradients, glow accents, futuristic edge.",
+      "themes": [
+        "neon-cyber",
+        "neon-acid"
+      ],
+      "defaultTheme": "neon-cyber",
+      "themeLabels": {
+        "neon-cyber": "Neon Cyber",
+        "neon-acid": "Neon Acid"
+      }
+    },
+    {
+      "id": "blueprint",
+      "label": "Blueprint",
+      "family": "Tech / Modern",
+      "blurb": "Technical drawing — blueprint blue, grid lines, monospace labels, schematic frames.",
+      "themes": [
+        "blueprint-classic",
+        "blueprint-vellum"
+      ],
+      "defaultTheme": "blueprint-classic",
+      "themeLabels": {
+        "blueprint-classic": "Blueprint Classic",
+        "blueprint-vellum": "Blueprint Vellum"
+      }
+    },
+    {
+      "id": "diner53",
+      "label": "Diner '53",
+      "family": "Warm / Period",
+      "blurb": "1950s diner — cream, cherry red, teal, chrome accents, chunky rounded display.",
+      "themes": [
+        "diner53-cherry",
+        "diner53-midnight"
+      ],
+      "defaultTheme": "diner53-cherry",
+      "themeLabels": {
+        "diner53-cherry": "Diner Cherry",
+        "diner53-midnight": "Diner Midnight"
+      }
+    },
+    {
+      "id": "almanac",
+      "label": "Almanac",
+      "family": "Warm / Period",
+      "blurb": "Vintage field-guide — aged paper, letterpress serif, ochre/forest, botanical restraint.",
+      "themes": [
+        "almanac-forest",
+        "almanac-indigo"
+      ],
+      "defaultTheme": "almanac-forest",
+      "themeLabels": {
+        "almanac-forest": "Almanac Forest",
+        "almanac-indigo": "Almanac Indigo"
+      }
+    },
+    {
+      "id": "polaroid",
+      "label": "Polaroid",
+      "family": "Warm / Period",
+      "blurb": "Analog warmth — soft film tones, photo-print card, friendly handwritten accents.",
+      "themes": [
+        "polaroid-fade",
+        "polaroid-nightflash"
+      ],
+      "defaultTheme": "polaroid-fade",
+      "themeLabels": {
+        "polaroid-fade": "Polaroid Fade",
+        "polaroid-nightflash": "Polaroid Nightflash"
+      }
+    },
+    {
+      "id": "hearth",
+      "label": "Hearth",
+      "family": "Warm / Human",
+      "blurb": "Cozy wellness — warm neutrals, sage & terracotta, generous rounding, soft sans.",
+      "themes": [
+        "hearth-sage",
+        "hearth-ember"
+      ],
+      "defaultTheme": "hearth-sage",
+      "themeLabels": {
+        "hearth-sage": "Hearth Sage",
+        "hearth-ember": "Hearth Ember"
+      }
+    },
+    {
+      "id": "brutalist",
+      "label": "Brutalist",
+      "family": "Bold / Experimental",
+      "blurb": "Raw structure — stark black/white, monospace, hard edges, oversized type, no rounding.",
+      "themes": [
+        "brutalist-paper",
+        "brutalist-hazard"
+      ],
+      "defaultTheme": "brutalist-paper",
+      "themeLabels": {
+        "brutalist-paper": "Brutalist Paper",
+        "brutalist-hazard": "Brutalist Hazard"
+      }
+    },
+    {
+      "id": "riso",
+      "label": "Riso",
+      "family": "Bold / Experimental",
+      "blurb": "Risograph print — two-color overprint, grain, bold flat shapes, playful offset.",
+      "themes": [
+        "riso-sunprint",
+        "riso-nightprint"
+      ],
+      "defaultTheme": "riso-sunprint",
+      "themeLabels": {
+        "riso-sunprint": "Riso Sunprint",
+        "riso-nightprint": "Riso Nightprint"
+      }
+    },
+    {
+      "id": "bauhaus",
+      "label": "Bauhaus",
+      "family": "Bold / Experimental",
+      "blurb": "Geometric modernism — primary blocks, bold grotesque, circles & rules, confident.",
+      "themes": [
+        "bauhaus-primary",
+        "bauhaus-night"
+      ],
+      "defaultTheme": "bauhaus-primary",
+      "themeLabels": {
+        "bauhaus-primary": "Bauhaus Primary",
+        "bauhaus-night": "Bauhaus Night"
+      }
+    },
+    {
+      "id": "vapor",
+      "label": "Vapor",
+      "family": "Bold / Experimental",
+      "blurb": "Dreamy glass — pastel gradients, glassmorphism, airy rounding, soft focus.",
+      "themes": [
+        "vapor-dawn",
+        "vapor-dusk"
+      ],
+      "defaultTheme": "vapor-dawn",
+      "themeLabels": {
+        "vapor-dawn": "Vapor Dawn",
+        "vapor-dusk": "Vapor Dusk"
+      }
+    },
+    {
+      "id": "manuscript",
+      "label": "Manuscript",
+      "family": "Quiet / Accessible",
+      "blurb": "Pure reading mode — high contrast, large readable serif, minimal chrome, a11y-forward.",
+      "themes": [
+        "manuscript-parchment",
+        "manuscript-ink"
+      ],
+      "defaultTheme": "manuscript-parchment",
+      "themeLabels": {
+        "manuscript-parchment": "Manuscript Parchment",
+        "manuscript-ink": "Manuscript Ink"
+      }
+    },
+    {
+      "id": "noir",
+      "label": "Noir",
+      "family": "Quiet / Accessible",
+      "blurb": "High-contrast B&W cinema — deep blacks, stark white type, single hairline accent.",
+      "themes": [
+        "noir-silver",
+        "noir-crimson"
+      ],
+      "defaultTheme": "noir-silver",
+      "themeLabels": {
+        "noir-silver": "Noir Silver",
+        "noir-crimson": "Noir Crimson"
+      }
+    }
+  ]
+}

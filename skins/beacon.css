@@ -1,0 +1,157 @@
+/* ============================================================================
+   SKIN: BEACON — immersive navy cinematic (default product look)
+   Full-bleed photography, translucent chrome, serif editorial type.
+   Refines the base look with readability fixes: token-based scrim (works on
+   every theme incl. paper), blurred card backdrop, higher body contrast.
+   Skins restyle treatment only — brand tokens (amber=CTA-only) are untouched.
+   ========================================================================== */
+
+/* hero scrim derives from the active theme surface, not hardcoded navy —
+   so htim-paper gets a paper scrim and text stays readable on any theme */
+body.skin-beacon .lh-hero {
+  background-image:
+    linear-gradient(90deg,
+      color-mix(in oklab, var(--lh-surface-strong) calc(82% * var(--lh-tint,100)/100), transparent),
+      color-mix(in oklab, var(--lh-surface-strong) calc(22% * var(--lh-tint,100)/100), transparent) 58%,
+      color-mix(in oklab, var(--lh-surface-strong) calc(48% * var(--lh-tint,100)/100), transparent)),
+    var(--lh-hero-bg-image);
+}
+
+/* card: stronger backdrop so text never fights the photo */
+body.skin-beacon {
+  --lh-card-base: var(--lh-surface-strong); --lh-card-opacity: 90%;
+  --lh-card-blur: blur(12px);
+  --lh-card-border: 1px solid color-mix(in oklab, var(--lh-text) 20%, transparent);
+}
+body.skin-beacon .lh-body { color: color-mix(in oklab, var(--lh-text) 92%, transparent); }
+
+/* chrome: translucent, quiet; no chapter title (the hero carries identity) */
+body.skin-beacon .lh-chapter { display: none; }
+body.skin-beacon .lh-brand { letter-spacing: .16em; }
+
+/* fit: intrinsic — type/padding shrink with the CONSTRAINING axis (height on short
+   desktop windows), so the card + CTA always fit without scrolling */
+body.skin-beacon h1 { font-size: clamp(1.6rem, min(5vw, 6vh), 3.9rem); line-height: 1.04; }
+body.skin-beacon .lh-card { width: min(620px, 100%); padding: clamp(16px, min(3.2vw, 3.2vh), 42px); }
+body.skin-beacon .lh-body { font-size: clamp(.9rem, min(1.9vw, 2.2vh), 1.18rem); }
+body.skin-beacon .lh-cta { margin-top: clamp(.5rem, 1.6vh, 1.1rem); }
+
+/* Skin-local theme variants — generated for layout-library exploration.
+   These do not modify the base htim-* themes; each selector is scoped to this skin. */
+body.skin-beacon.theme-beacon-gold {
+  --lh-surface-strong: #081726;
+  --lh-text: #f7efe2;
+  --lh-muted: color-mix(in oklab, #f7efe2 72%, transparent);
+  --lh-card-base: #10263c;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #10263c 92%, transparent);
+  --lh-header: color-mix(in oklab, #10263c 94%, transparent);
+  --lh-border: color-mix(in oklab, #f4a261 55%, transparent);
+  --lh-accent: #f4a261;
+  --htim-cta: #f4a261;
+  --lh-logo-color: #f4a261;
+  --skin-theme-accent-2: #61dafb;
+  background: #081726;
+  color: #f7efe2;
+}
+body.skin-beacon.theme-beacon-gold .lh-header,
+body.skin-beacon.theme-beacon-gold #lh-navbar {
+  background: color-mix(in oklab, #10263c 96%, transparent);
+  color: #f7efe2;
+  border-color: color-mix(in oklab, #f4a261 70%, transparent);
+}
+body.skin-beacon.theme-beacon-gold .lh-card,
+body.skin-beacon.theme-beacon-gold .card,
+body.skin-beacon.theme-beacon-gold .panel {
+  background: color-mix(in oklab, #10263c 94%, transparent);
+  color: #f7efe2;
+  border-color: color-mix(in oklab, #f4a261 70%, transparent);
+}
+body.skin-beacon.theme-beacon-gold h1,
+body.skin-beacon.theme-beacon-gold .display,
+body.skin-beacon.theme-beacon-gold .lh-brand,
+body.skin-beacon.theme-beacon-gold #lh-navlabel { color: #f7efe2; }
+body.skin-beacon.theme-beacon-gold .lh-body,
+body.skin-beacon.theme-beacon-gold .body,
+body.skin-beacon.theme-beacon-gold .navtitle { color: color-mix(in oklab, #f7efe2 78%, transparent); }
+body.skin-beacon.theme-beacon-gold .lh-eyebrow,
+body.skin-beacon.theme-beacon-gold .eyebrow,
+body.skin-beacon.theme-beacon-gold .lh-progress { color: #f4a261; }
+body.skin-beacon.theme-beacon-gold .lh-cta,
+body.skin-beacon.theme-beacon-gold .cta,
+body.skin-beacon.theme-beacon-gold .pill,
+body.skin-beacon.theme-beacon-gold .choice,
+body.skin-beacon.theme-beacon-gold .option,
+body.skin-beacon.theme-beacon-gold #lh-navbar button {
+  color: #f7efe2;
+  background: color-mix(in oklab, #f4a261 16%, transparent);
+  border-color: color-mix(in oklab, #f4a261 70%, transparent);
+}
+body.skin-beacon.theme-beacon-gold .lh-cta,
+body.skin-beacon.theme-beacon-gold .cta {
+  color: #081726;
+  background: #f4a261;
+}
+body.skin-beacon.theme-beacon-gold .mark {
+  background: linear-gradient(135deg, #f4a261, #61dafb);
+  color: #081726;
+}
+
+body.skin-beacon.theme-beacon-aurora {
+  --lh-surface-strong: #071b24;
+  --lh-text: #f3fff8;
+  --lh-muted: color-mix(in oklab, #f3fff8 72%, transparent);
+  --lh-card-base: #0f2d38;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #0f2d38 92%, transparent);
+  --lh-header: color-mix(in oklab, #0f2d38 94%, transparent);
+  --lh-border: color-mix(in oklab, #65d6ad 55%, transparent);
+  --lh-accent: #65d6ad;
+  --htim-cta: #65d6ad;
+  --lh-logo-color: #65d6ad;
+  --skin-theme-accent-2: #b388ff;
+  background: #071b24;
+  color: #f3fff8;
+}
+body.skin-beacon.theme-beacon-aurora .lh-header,
+body.skin-beacon.theme-beacon-aurora #lh-navbar {
+  background: color-mix(in oklab, #0f2d38 96%, transparent);
+  color: #f3fff8;
+  border-color: color-mix(in oklab, #65d6ad 70%, transparent);
+}
+body.skin-beacon.theme-beacon-aurora .lh-card,
+body.skin-beacon.theme-beacon-aurora .card,
+body.skin-beacon.theme-beacon-aurora .panel {
+  background: color-mix(in oklab, #0f2d38 94%, transparent);
+  color: #f3fff8;
+  border-color: color-mix(in oklab, #65d6ad 70%, transparent);
+}
+body.skin-beacon.theme-beacon-aurora h1,
+body.skin-beacon.theme-beacon-aurora .display,
+body.skin-beacon.theme-beacon-aurora .lh-brand,
+body.skin-beacon.theme-beacon-aurora #lh-navlabel { color: #f3fff8; }
+body.skin-beacon.theme-beacon-aurora .lh-body,
+body.skin-beacon.theme-beacon-aurora .body,
+body.skin-beacon.theme-beacon-aurora .navtitle { color: color-mix(in oklab, #f3fff8 78%, transparent); }
+body.skin-beacon.theme-beacon-aurora .lh-eyebrow,
+body.skin-beacon.theme-beacon-aurora .eyebrow,
+body.skin-beacon.theme-beacon-aurora .lh-progress { color: #65d6ad; }
+body.skin-beacon.theme-beacon-aurora .lh-cta,
+body.skin-beacon.theme-beacon-aurora .cta,
+body.skin-beacon.theme-beacon-aurora .pill,
+body.skin-beacon.theme-beacon-aurora .choice,
+body.skin-beacon.theme-beacon-aurora .option,
+body.skin-beacon.theme-beacon-aurora #lh-navbar button {
+  color: #f3fff8;
+  background: color-mix(in oklab, #65d6ad 16%, transparent);
+  border-color: color-mix(in oklab, #65d6ad 70%, transparent);
+}
+body.skin-beacon.theme-beacon-aurora .lh-cta,
+body.skin-beacon.theme-beacon-aurora .cta {
+  color: #071b24;
+  background: #65d6ad;
+}
+body.skin-beacon.theme-beacon-aurora .mark {
+  background: linear-gradient(135deg, #65d6ad, #b388ff);
+  color: #071b24;
+}

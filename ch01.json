@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "0.1.0",
+  "chapterId": "ch01",
+  "title": "Welcome",
+  "slug": "__welcome",
+  "navigation": {
+    "linear": true
+  },
+  "pages": [
+    {
+      "id": "course-open",
+      "title": "The snowstorm hits at 9 p.m. and the lobby fills up anyway",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "course-objectives",
+      "title": "By the end of this course, you will be able to:",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "course-map",
+      "title": "What's ahead",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    }
+  ]
+}

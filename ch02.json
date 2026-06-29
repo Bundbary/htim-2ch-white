@@ -1,0 +1,591 @@
+{
+  "schemaVersion": "0.1.0",
+  "chapterId": "ch02",
+  "title": "Lighthouse Moments: Leading Guests Through Uncertainty",
+  "slug": "lighthouse-moments-leading-guests-through-uncertainty",
+  "navigation": {
+    "linear": true
+  },
+  "pages": [
+    {
+      "id": "lighthouse-moments-leading-guests-through-uncertainty--open",
+      "title": "Lighthouse Moments: Leading Guests Through Uncertainty",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-TO1-RP01-b01",
+      "title": "The boat is late, the lobby is full",
+      "templateId": "lh-s01",
+      "objective": "TO-1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-TO1-RP01-b02",
+      "title": "The room isn't ready and the family is exhausted. Before you fix anything, what comes out of your mouth first?",
+      "templateId": "lh-s01",
+      "objective": "TO-1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-TO1-RP01-b03",
+      "title": "The moment a guest decides whether you've got them",
+      "templateId": "lh-s01",
+      "objective": "TO-1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-TO1-RP01-b04",
+      "title": "You don't need the answer yet. You need to be the one with the wheel.",
+      "templateId": "lh-s01",
+      "objective": "TO-1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-TO1-RP01-b05",
+      "title": "Liz's path through the broken moment",
+      "templateId": "lh-s01",
+      "objective": "TO-1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-TO1-RP01-b06-worked",
+      "title": "A guest's confirmed lake-view room is gone; only a courtyard room remains tonight.",
+      "templateId": "lh-s01",
+      "objective": "TO-1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-TO1-RP01-b06-partial",
+      "title": "The restaurant lost a 7 p.m. reservation and the couple is standing at the host stand, dressed up for an anniversary.",
+      "templateId": "lh-s01",
+      "objective": "TO-1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-TO1-RP01-b06-independent",
+      "title": "A guest arrives on the last boat to find the spa appointment they booked was canceled by mistake.",
+      "templateId": "lh-s01",
+      "objective": "TO-1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-TO1-RP01-b07",
+      "title": "The snowstorm arrival",
+      "templateId": "lh-s01",
+      "objective": "TO-1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-TO1-RP01-b09",
+      "title": "You have one shot: which opening move steadies the guest fastest?",
+      "templateId": "lh-s01",
+      "objective": "TO-1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-TO1-RP01-b10",
+      "title": "Be the light when the system goes dark",
+      "templateId": "lh-s01",
+      "objective": "TO-1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO11-RP02-b01",
+      "title": "Two words decide who's in charge",
+      "templateId": "lh-s01",
+      "objective": "EO-1.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO11-RP02-b02",
+      "title": "A guest asks for something that isn't really your area. Which response keeps you the person in charge?",
+      "templateId": "lh-s01",
+      "objective": "EO-1.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO11-RP02-b03",
+      "title": "Deflection is quiet, and it costs the whole story",
+      "templateId": "lh-s01",
+      "objective": "EO-1.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO11-RP02-b04",
+      "title": "Same facts, different person in charge",
+      "templateId": "lh-s01",
+      "objective": "EO-1.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO11-RP02-b05",
+      "title": "How to keep the wheel in your words",
+      "templateId": "lh-s01",
+      "objective": "EO-1.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO11-RP02-b06-worked",
+      "title": "A guest at the desk asks about a billing question that the accounting office actually handles.",
+      "templateId": "lh-s01",
+      "objective": "EO-1.1",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO11-RP02-b06-partial",
+      "title": "A guest asks the host whether the spa can fit them in later, but the host doesn't book spa.",
+      "templateId": "lh-s01",
+      "objective": "EO-1.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO11-RP02-b06-independent",
+      "title": "A guest asks about a maintenance issue in their room while you're working the dining room.",
+      "templateId": "lh-s01",
+      "objective": "EO-1.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO11-RP02-b07",
+      "title": "The wrong-room-type guest",
+      "templateId": "lh-s01",
+      "objective": "EO-1.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO11-RP02-b09",
+      "title": "Which line keeps you the person in charge without pretending you'll do the office's work?",
+      "templateId": "lh-s01",
+      "objective": "EO-1.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO11-RP02-b10",
+      "title": "Trade deflection for the wheel",
+      "templateId": "lh-s01",
+      "objective": "EO-1.1",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO12-RP03-b01",
+      "title": "\"You have no idea what this trip has been\"",
+      "templateId": "lh-s01",
+      "objective": "EO-1.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO12-RP03-b02",
+      "title": "A guest is venting, fast and frustrated. What does the first thirty seconds need to do?",
+      "templateId": "lh-s01",
+      "objective": "EO-1.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO12-RP03-b03",
+      "title": "A fix delivered while you're rattled never lands",
+      "templateId": "lh-s01",
+      "objective": "EO-1.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO12-RP03-b04",
+      "title": "Thirty seconds that steady you before the fix",
+      "templateId": "lh-s01",
+      "objective": "EO-1.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO12-RP03-b05",
+      "title": "Reset yourself before you reach for the fix",
+      "templateId": "lh-s01",
+      "objective": "EO-1.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO12-RP03-b06-worked",
+      "title": "A guest arrives upset that their early check-in didn't happen and starts venting at the desk.",
+      "templateId": "lh-s01",
+      "objective": "EO-1.2",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO12-RP03-b06-partial",
+      "title": "A guest at dinner is irritated that their order came out wrong and is getting louder.",
+      "templateId": "lh-s01",
+      "objective": "EO-1.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO12-RP03-b06-independent",
+      "title": "A guest is frustrated that the shuttle they expected wasn't there and they had to take a taxi.",
+      "templateId": "lh-s01",
+      "objective": "EO-1.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO12-RP03-b07",
+      "title": "The quietly disappointed guest",
+      "templateId": "lh-s01",
+      "objective": "EO-1.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO12-RP03-b09",
+      "title": "You have the fix ready: what do you do in the first thirty seconds?",
+      "templateId": "lh-s01",
+      "objective": "EO-1.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO12-RP03-b10",
+      "title": "Run the reset first",
+      "templateId": "lh-s01",
+      "objective": "EO-1.2",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO13-RP04-b01",
+      "title": "\"They waited an hour. Now what?\"",
+      "templateId": "lh-s01",
+      "objective": "EO-1.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO13-RP04-b02",
+      "title": "A guest's room wasn't ready and they waited an hour. The fix is done. What makes the gesture work?",
+      "templateId": "lh-s01",
+      "objective": "EO-1.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO13-RP04-b03",
+      "title": "A solved problem isn't a recovered guest",
+      "templateId": "lh-s01",
+      "objective": "EO-1.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO13-RP04-b04",
+      "title": "Sizing the gesture to what was actually lost",
+      "templateId": "lh-s01",
+      "objective": "EO-1.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO13-RP04-b05",
+      "title": "How Liz chooses the right gesture",
+      "templateId": "lh-s01",
+      "objective": "EO-1.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO13-RP04-b06-worked",
+      "title": "A guest waited an hour because their room wasn't ready. The room is now set.",
+      "templateId": "lh-s01",
+      "objective": "EO-1.3",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO13-RP04-b06-partial",
+      "title": "A guest's coffee at breakfast came out cold and was remade quickly with a sincere apology.",
+      "templateId": "lh-s01",
+      "objective": "EO-1.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO13-RP04-b06-independent",
+      "title": "A guest missed a planned anniversary dinner because the kitchen lost their reservation entirely.",
+      "templateId": "lh-s01",
+      "objective": "EO-1.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO13-RP04-b07",
+      "title": "After the wrong-room recovery",
+      "templateId": "lh-s01",
+      "objective": "EO-1.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO13-RP04-b09",
+      "title": "You have one gesture to offer: which one fits and stays within guidelines?",
+      "templateId": "lh-s01",
+      "objective": "EO-1.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO13-RP04-b10",
+      "title": "Close the gap with a fitting gesture",
+      "templateId": "lh-s01",
+      "objective": "EO-1.3",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO14-RP05-b01",
+      "title": "\"But I fixed it perfectly\"",
+      "templateId": "lh-s01",
+      "objective": "EO-1.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO14-RP05-b02",
+      "title": "Same problem, same fix, two guests. One trusts you, one stays cold. What made the difference?",
+      "templateId": "lh-s01",
+      "objective": "EO-1.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO14-RP05-b03",
+      "title": "The fix can be identical and the trust still isn't",
+      "templateId": "lh-s01",
+      "objective": "EO-1.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO14-RP05-b04",
+      "title": "What the acknowledgment actually does",
+      "templateId": "lh-s01",
+      "objective": "EO-1.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO14-RP05-b05",
+      "title": "Why the order works, step by step",
+      "templateId": "lh-s01",
+      "objective": "EO-1.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO14-RP05-b06-worked",
+      "title": "Explain why naming the feeling before the fix made the difference when two guests got the identical solution.",
+      "templateId": "lh-s01",
+      "objective": "EO-1.4",
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO14-RP05-b06-partial",
+      "title": "In one or two sentences, why does leading with the fix sometimes make an upset guest more upset?",
+      "templateId": "lh-s01",
+      "objective": "EO-1.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO14-RP05-b06-independent",
+      "title": "In one or two sentences, why does acknowledgment build trust even before the problem is solved?",
+      "templateId": "lh-s01",
+      "objective": "EO-1.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO14-RP05-b07",
+      "title": "Coaching a teammate",
+      "templateId": "lh-s01",
+      "objective": "EO-1.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO14-RP05-b09",
+      "title": "In one sentence, why does acknowledging the feeling first change whether the guest trusts you?",
+      "templateId": "lh-s01",
+      "objective": "EO-1.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "LH-EO14-RP05-b10",
+      "title": "Lead with the feeling, on purpose",
+      "templateId": "lh-s01",
+      "objective": "EO-1.4",
+      "advance": {
+        "requires": "interaction"
+      },
+      "enabled": true
+    },
+    {
+      "id": "lighthouse-moments-leading-guests-through-uncertainty--close",
+      "title": "Chapter 1 recap",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    },
+    {
+      "id": "bridge-1-2",
+      "title": "Bring your real welcome",
+      "templateId": "lh-s01",
+      "objective": null,
+      "advance": {
+        "requires": "scroll"
+      },
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+/* ============================================================================
+   SKIN: GAZETTE — magazine feature spread (warm, confident, readable)
+   Warm paper, rich ink-brown text, burnt-orange accent. Bold display serif
+   headline; the eyebrow is a filled burnt-orange category TAG (pill). Solid
+   paper card with a soft shadow and moderate 14px rounding over a warm scrim.
+   A rounded burnt-orange CTA. Feels like a feature opener.
+   ========================================================================== */
+
+body.skin-gazette {
+  --lh-surface-strong: #fbf7ee;   /* warm paper */
+  --lh-text: #2b2520;             /* ink-brown */
+  --lh-muted: #6f6457;
+  --lh-border: #e6ddcb;
+  --htim-cta: #c2612f;            /* burnt orange */
+  --lh-card: #fbf7ee;
+  --lh-header: #fbf7ee;
+}
+
+/* chrome: solid warm header with chapter shown + a thin accent rule */
+body.skin-gazette .lh-header {
+  position: fixed;
+  background: var(--lh-surface-strong);
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--lh-border);
+}
+body.skin-gazette .lh-header::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -2px;
+  height: 2px;
+  background: var(--htim-cta);
+}
+body.skin-gazette .lh-brand {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 700; letter-spacing: -.01em;
+}
+body.skin-gazette .lh-chapter {
+  display: block;
+  font-size: .82rem; font-weight: 600;
+  color: var(--htim-cta);
+  padding-left: 12px; margin-left: 4px;
+  border-left: 2px solid var(--htim-cta);
+}
+body.skin-gazette .lh-progress { font-size: .8rem; opacity: .6; }
+body.skin-gazette .lh-menu { border-radius: 999px; font-size: .78rem; }
+
+/* hero: warm gradient scrim, content centered for a feature-opener feel */
+body.skin-gazette .lh-hero {
+  align-items: center; justify-items: start;
+  background-image:
+    linear-gradient(160deg,
+      color-mix(in oklab, var(--htim-cta) calc(20% * var(--lh-tint,100)/100), transparent) 0%,
+      color-mix(in oklab, var(--lh-surface-strong) calc(40% * var(--lh-tint,100)/100), transparent) 38%,
+      color-mix(in oklab, var(--lh-surface-strong) calc(70% * var(--lh-tint,100)/100), transparent) 100%),
+    var(--lh-hero-bg-image);
+}
+
+/* card: SOLID paper, soft shadow, moderate rounding — text never on photo */
+body.skin-gazette {
+  --lh-card-base: var(--lh-surface-strong); --lh-card-opacity: 100%;
+  --lh-card-blur: none;
+  --lh-card-border: 1px solid var(--lh-border);
+  --lh-card-shadow: 0 18px 50px rgba(43, 37, 32, .22);
+}
+body.skin-gazette .lh-card {
+  border-radius: 14px;
+  width: min(620px, 100%);
+  padding: clamp(22px, min(4vw, 4.4vh), 50px);
+}
+/* eyebrow as a filled burnt-orange category tag (pill) */
+body.skin-gazette .lh-eyebrow {
+  display: inline-block;
+  background: var(--htim-cta);
+  color: #fbf7ee;
+  text-transform: uppercase; letter-spacing: .14em;
+  font-weight: 700; font-size: .68rem;
+  padding: .35em .8em; border-radius: 999px;
+}
+body.skin-gazette h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.7rem, min(5vw, 5.8vh), 3.7rem);
+  line-height: 1.08; letter-spacing: -.012em;
+  margin-top: clamp(12px, 2vh, 20px);
+}
+body.skin-gazette .lh-body {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(.97rem, min(1.85vw, 2.25vh), 1.18rem);
+  line-height: 1.55; max-width: 54ch;
+  color: color-mix(in oklab, var(--lh-text) 90%, transparent);
+}
+/* CTA: filled burnt orange, rounded */
+body.skin-gazette .lh-cta {
+  background: var(--htim-cta);
+  color: #fbf7ee;
+  border: none; border-radius: 10px;
+  font-weight: 700; letter-spacing: .02em;
+  padding: .72rem 1.5rem;
+}
+
+/* nav: solid warm footer matching the header */
+body.skin-gazette #lh-navbar {
+  background: var(--lh-surface-strong);
+  backdrop-filter: none;
+  border-top: 1px solid var(--lh-border);
+}
+body.skin-gazette #lh-navbar button {
+  background: transparent;
+  border-color: var(--lh-border);
+  border-radius: 10px;
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+body.skin-gazette #lh-navlabel { font-size: .82rem; opacity: .65; }
+
+/* Skin-local theme variants — generated for layout-library exploration.
+   These do not modify the base htim-* themes; each selector is scoped to this skin. */
+body.skin-gazette.theme-gazette-morning {
+  --lh-surface-strong: #fff3d8;
+  --lh-text: #23170d;
+  --lh-muted: color-mix(in oklab, #23170d 72%, transparent);
+  --lh-card-base: #fffaf0;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #fffaf0 92%, transparent);
+  --lh-header: color-mix(in oklab, #fffaf0 94%, transparent);
+  --lh-border: color-mix(in oklab, #bb5a2e 55%, transparent);
+  --lh-accent: #bb5a2e;
+  --htim-cta: #bb5a2e;
+  --lh-logo-color: #bb5a2e;
+  --skin-theme-accent-2: #2f6d7a;
+  background: #fff3d8;
+  color: #23170d;
+}
+body.skin-gazette.theme-gazette-morning .lh-header,
+body.skin-gazette.theme-gazette-morning #lh-navbar {
+  background: color-mix(in oklab, #fffaf0 96%, transparent);
+  color: #23170d;
+  border-color: color-mix(in oklab, #bb5a2e 70%, transparent);
+}
+body.skin-gazette.theme-gazette-morning .lh-card,
+body.skin-gazette.theme-gazette-morning .card,
+body.skin-gazette.theme-gazette-morning .panel {
+  background: color-mix(in oklab, #fffaf0 94%, transparent);
+  color: #23170d;
+  border-color: color-mix(in oklab, #bb5a2e 70%, transparent);
+}
+body.skin-gazette.theme-gazette-morning h1,
+body.skin-gazette.theme-gazette-morning .display,
+body.skin-gazette.theme-gazette-morning .lh-brand,
+body.skin-gazette.theme-gazette-morning #lh-navlabel { color: #23170d; }
+body.skin-gazette.theme-gazette-morning .lh-body,
+body.skin-gazette.theme-gazette-morning .body,
+body.skin-gazette.theme-gazette-morning .navtitle { color: color-mix(in oklab, #23170d 78%, transparent); }
+body.skin-gazette.theme-gazette-morning .lh-eyebrow,
+body.skin-gazette.theme-gazette-morning .eyebrow,
+body.skin-gazette.theme-gazette-morning .lh-progress { color: #bb5a2e; }
+body.skin-gazette.theme-gazette-morning .lh-cta,
+body.skin-gazette.theme-gazette-morning .cta,
+body.skin-gazette.theme-gazette-morning .pill,
+body.skin-gazette.theme-gazette-morning .choice,
+body.skin-gazette.theme-gazette-morning .option,
+body.skin-gazette.theme-gazette-morning #lh-navbar button {
+  color: #23170d;
+  background: color-mix(in oklab, #bb5a2e 16%, transparent);
+  border-color: color-mix(in oklab, #bb5a2e 70%, transparent);
+}
+body.skin-gazette.theme-gazette-morning .lh-cta,
+body.skin-gazette.theme-gazette-morning .cta {
+  color: #fff3d8;
+  background: #bb5a2e;
+}
+body.skin-gazette.theme-gazette-morning .mark {
+  background: linear-gradient(135deg, #bb5a2e, #2f6d7a);
+  color: #fff3d8;
+}
+
+body.skin-gazette.theme-gazette-evening {
+  --lh-surface-strong: #1e2429;
+  --lh-text: #f2e6cf;
+  --lh-muted: color-mix(in oklab, #f2e6cf 72%, transparent);
+  --lh-card-base: #2b3238;
+  --lh-card-opacity: 96%;
+  --lh-card: color-mix(in oklab, #2b3238 92%, transparent);
+  --lh-header: color-mix(in oklab, #2b3238 94%, transparent);
+  --lh-border: color-mix(in oklab, #d98a4a 55%, transparent);
+  --lh-accent: #d98a4a;
+  --htim-cta: #d98a4a;
+  --lh-logo-color: #d98a4a;
+  --skin-theme-accent-2: #7db9c8;
+  background: #1e2429;
+  color: #f2e6cf;
+}
+body.skin-gazette.theme-gazette-evening .lh-header,
+body.skin-gazette.theme-gazette-evening #lh-navbar {
+  background: color-mix(in oklab, #2b3238 96%, transparent);
+  color: #f2e6cf;
+  border-color: color-mix(in oklab, #d98a4a 70%, transparent);
+}
+body.skin-gazette.theme-gazette-evening .lh-card,
+body.skin-gazette.theme-gazette-evening .card,
+body.skin-gazette.theme-gazette-evening .panel {
+  background: color-mix(in oklab, #2b3238 94%, transparent);
+  color: #f2e6cf;
+  border-color: color-mix(in oklab, #d98a4a 70%, transparent);
+}
+body.skin-gazette.theme-gazette-evening h1,
+body.skin-gazette.theme-gazette-evening .display,
+body.skin-gazette.theme-gazette-evening .lh-brand,
+body.skin-gazette.theme-gazette-evening #lh-navlabel { color: #f2e6cf; }
+body.skin-gazette.theme-gazette-evening .lh-body,
+body.skin-gazette.theme-gazette-evening .body,
+body.skin-gazette.theme-gazette-evening .navtitle { color: color-mix(in oklab, #f2e6cf 78%, transparent); }
+body.skin-gazette.theme-gazette-evening .lh-eyebrow,
+body.skin-gazette.theme-gazette-evening .eyebrow,
+body.skin-gazette.theme-gazette-evening .lh-progress { color: #d98a4a; }
+body.skin-gazette.theme-gazette-evening .lh-cta,
+body.skin-gazette.theme-gazette-evening .cta,
+body.skin-gazette.theme-gazette-evening .pill,
+body.skin-gazette.theme-gazette-evening .choice,
+body.skin-gazette.theme-gazette-evening .option,
+body.skin-gazette.theme-gazette-evening #lh-navbar button {
+  color: #f2e6cf;
+  background: color-mix(in oklab, #d98a4a 16%, transparent);
+  border-color: color-mix(in oklab, #d98a4a 70%, transparent);
+}
+body.skin-gazette.theme-gazette-evening .lh-cta,
+body.skin-gazette.theme-gazette-evening .cta {
+  color: #1e2429;
+  background: #d98a4a;
+}
+body.skin-gazette.theme-gazette-evening .mark {
+  background: linear-gradient(135deg, #d98a4a, #7db9c8);
+  color: #1e2429;
+}
